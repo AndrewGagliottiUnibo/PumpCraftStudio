@@ -1,4 +1,4 @@
-package com.example.pumpcraftstudio
+package com.pumpcraftstudio
 
 import org.junit.Test
 

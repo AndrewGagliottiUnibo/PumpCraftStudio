@@ -1,4 +1,4 @@
-package com.example.pumpcraftstudio
+package com.pumpcraftstudio
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

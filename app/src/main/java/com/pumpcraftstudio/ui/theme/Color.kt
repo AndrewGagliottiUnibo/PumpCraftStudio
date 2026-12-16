@@ -1,4 +1,4 @@
-package com.example.pumpcraftstudio.ui.theme
+package com.pumpcraftstudio.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
