@@ -75,7 +75,7 @@ val Typography = Typography(
         fontFamily = PoppinsFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 26.sp,
-        lineHeight = 24.sp,
+        lineHeight = 34.sp,
     ),
 
 //-------------------------------------------------------------------------------------
