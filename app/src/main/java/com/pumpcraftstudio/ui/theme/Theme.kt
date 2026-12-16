@@ -34,6 +34,30 @@ private val LightColorScheme =
         error = LightError
     )
 
+//Tema Base Scuro
+private val DarkColorScheme =
+    darkColorScheme(
+        primary = DarkPrimary,
+        onPrimary = DarkOnPrimary,
+        primaryContainer = DarkPrimaryContainer,
+        onPrimaryContainer = DarkOnPrimaryContainer,
+        secondaryContainer = DarkSecondaryContainer,
+        onSecondaryContainer = DarkOnSecondaryContainer,
+        tertiary = DarkTertiary,
+        tertiaryContainer = DarkTertiaryContainer,
+        onTertiaryContainer = DarkOnTertiaryContainer,
+        background = DarkSurface,
+        onBackground = DarkOnSurface,
+        surface = DarkSurface,
+        onSurface = DarkOnSurface,
+        surfaceContainer = DarkSurfaceContainer,
+        surfaceContainerLow = DarkSurfaceContainerLow,
+        surfaceContainerHighest = DarkSurfaceContainerHighest,
+        onSurfaceVariant = DarkOnSurfaceVariant,
+        outlineVariant = DarkOutlineVariant,
+        error = DarkError
+    )
+
 @Composable
 fun PumpCraftStudioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
