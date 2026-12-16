@@ -8,6 +8,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
 
 //Tema base Chiaro
@@ -71,9 +72,12 @@ fun PumpCraftStudioTheme(
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
     val specialColorScheme = if (darkTheme) DarkSpecialColours else LightSpecialColours
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    //In questo modo rendo disponibili a material i nuovi colori che abbiamo creato
+    CompositionLocalProvider(LocalSpecialColors provides specialColorScheme) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }
