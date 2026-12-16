@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.pumpcraftstudio"
+    namespace = "com.pumpcraftstudio"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.pumpcraftstudio"
+        applicationId = "com.pumpcraftstudio"
         minSdk = 34
         targetSdk = 37
         versionCode = 1
