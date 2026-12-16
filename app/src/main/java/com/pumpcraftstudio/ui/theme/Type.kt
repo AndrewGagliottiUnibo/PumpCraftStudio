@@ -24,6 +24,16 @@ val InterFonts = FontFamily(
         FontWeight.Medium)
 )
 
+//Testo dei titoli delle sezioni, aggiunto a parte perché non fa
+//parte dei font base di android
+val LabelUpperCase = TextStyle(
+    fontFamily = InterFonts,
+    fontWeight = FontWeight.SemiBold,
+    fontSize = 12.sp,
+    lineHeight = 16.sp,
+    letterSpacing = 0.48.sp
+)
+
 //Sovrascrizione dei font base che sono usati nelle app
 val Typography = Typography(
 //-------------------------------------------------------------------------------------
