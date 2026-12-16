@@ -5,3 +5,5 @@
 - Google Play Services: https://developers.google.com/android/guides/setup?hl=it&device=phone-tablet
 
 - Font e Temi: https://developer.android.com/develop/ui/compose/designsystems/anatomy?hl=it
+
+- GitIgnore setup: https://stackoverflow.com/questions/47856864/ideal-android-studio-kotlin-gitignore
