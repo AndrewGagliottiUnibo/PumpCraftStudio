@@ -26,7 +26,8 @@ val InterFonts = FontFamily(
 
 //Sovrascrizione dei font base che sono usati nelle app
 val Typography = Typography(
-     //Testo dei titoli delle sezioni
+//-------------------------------------------------------------------------------------
+    //Testo dei titoli delle sezioni
     titleLarge = TextStyle(
         fontFamily = PoppinsFont,
         fontWeight = FontWeight.SemiBold,
@@ -50,8 +51,7 @@ val Typography = Typography(
         lineHeight = 20.sp,
     ),
 
-
-
+//-------------------------------------------------------------------------------------
     //Testo dei numeri grandi
     headlineLarge = TextStyle(
         fontFamily = PoppinsFont,
@@ -68,8 +68,7 @@ val Typography = Typography(
         lineHeight = 24.sp,
     ),
 
-
-
+//-------------------------------------------------------------------------------------
     //Testo per i caratteri normali
     bodyLarge = TextStyle(
         fontFamily = InterFonts,
@@ -94,8 +93,7 @@ val Typography = Typography(
         lineHeight = 18.sp,
     ),
 
-
-
+//-------------------------------------------------------------------------------------
     //Testo dei pulsanti
     labelLarge = TextStyle(
         fontFamily = InterFonts,
