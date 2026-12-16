@@ -60,11 +60,63 @@ val Typography = Typography(
         lineHeight = 40.sp,
     ),
 
-    //Testo dei titoli delle schermate
+    //Testo dei titoli delle schermate dell'app
     headlineMedium = TextStyle(
         fontFamily = PoppinsFont,
         fontWeight = FontWeight.SemiBold,
         fontSize = 26.sp,
         lineHeight = 24.sp,
+    ),
+
+
+
+    //Testo per i caratteri normali
+    bodyLarge = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        lineHeight = 22.sp,
+    ),
+
+    //Testo per i caratteri normali
+    bodyMedium = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.Normal,
+        fontSize = 13.sp,
+        lineHeight = 20.sp,
+    ),
+
+    //Testo delle etichette nella compilazione dei campi
+    bodySmall = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+    ),
+
+
+
+    //Testo dei pulsanti
+    labelLarge = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+    ),
+
+    //Testo medio per le etichette
+    labelMedium = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+    ),
+
+    //Testo delle etichette delle icone della navbar
+    labelSmall = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.Medium,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
     ),
 )
