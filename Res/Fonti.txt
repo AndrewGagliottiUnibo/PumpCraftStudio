@@ -1,0 +1,5 @@
+- Fonts: https://fonts.google.com/
+
+- Temi e colori personalizzati in app: https://developer.android.com/develop/ui/compose/designsystems/custom?hl=it
+
+- Google Play Services: https://developers.google.com/android/guides/setup?hl=it&device=phone-tablet
