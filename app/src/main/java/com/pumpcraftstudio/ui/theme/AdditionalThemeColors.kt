@@ -12,3 +12,20 @@ data class AdditionalThemeColors(
     val calorie: Color,
     val track: Color
 )
+
+//Oggetti colori da inserire poi nel rispettivo tema
+val LightSpecialColours = AdditionalThemeColors(
+    successContainer = LightSuccessContainer,
+    onSuccessContainer = LightOnSuccessContainer,
+    calorie = LightCalorie,
+    track = LightTrack
+)
+
+val DarkSpecialColours = AdditionalThemeColors(
+    successContainer = DarkSuccessContainer,
+    onSuccessContainer = DarkOnSuccessContainer,
+    calorie = DarkCalorie,
+    track = DarkTrack
+)
+
+//Altri a seguire
