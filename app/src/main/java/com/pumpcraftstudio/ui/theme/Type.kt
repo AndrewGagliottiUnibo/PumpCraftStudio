@@ -24,14 +24,29 @@ val InterFonts = FontFamily(
         FontWeight.Medium)
 )
 
-// Set of Material typography styles to start with
+//Sovrascrizione dei font base che sono usati nelle app
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
+     //Testo dei titoli delle sezioni
+    titleLarge = TextStyle(
+        fontFamily = PoppinsFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 28.sp,
+    ),
 
+    //Testo dei titoli delle card
+    titleMedium = TextStyle(
+        fontFamily = PoppinsFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 17.sp,
+        lineHeight = 24.sp,
+    ),
+
+    //Testo dei titoli dei paragrafi
+    titleSmall = TextStyle(
+        fontFamily = InterFonts,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+    )
 )
