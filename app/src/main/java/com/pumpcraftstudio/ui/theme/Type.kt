@@ -48,5 +48,23 @@ val Typography = Typography(
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 20.sp,
-    )
+    ),
+
+
+
+    //Testo dei numeri grandi
+    headlineLarge = TextStyle(
+        fontFamily = PoppinsFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 32.sp,
+        lineHeight = 40.sp,
+    ),
+
+    //Testo dei titoli delle schermate
+    headlineMedium = TextStyle(
+        fontFamily = PoppinsFont,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 26.sp,
+        lineHeight = 24.sp,
+    ),
 )
