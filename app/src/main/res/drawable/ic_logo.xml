@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exported from Figma: Logo/Simbolo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="76dp"
+    android:viewportWidth="76"
+    android:viewportHeight="76">
+    <path
+        android:pathData="M45.9167 17.4167C45.9167 21.7889 42.3723 25.3333 38 25.3333C33.6277 25.3333 30.0833 21.7889 30.0833 17.4167C30.0833 13.0444 33.6277 9.5 38 9.5C42.3723 9.5 45.9167 13.0444 45.9167 17.4167Z"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4.75" />
+    <path
+        android:pathData="M38 26.9167V38M38 38V49.0833M38 38L19 31.6667M38 38L57 31.6667M38 49.0833L28.5 64.9167M38 49.0833L47.5 64.9167"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12.6667 25.3333V38M19 22.1667V41.1667M63.3333 25.3333V38M57 22.1667V41.1667"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4.75"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

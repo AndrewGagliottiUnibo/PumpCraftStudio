@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Exported from Figma: Icona/Occhio barrato -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M3 12C3 12 6.5 6 12 6C13.6 6 15 6.5 16.2 7.2M21 12C21 12 17.5 18 12 18C10.4 18 9 17.5 7.8 16.8"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M9.89999 9.9C9.4667 10.4777 9.25635 11.1923 9.30754 11.9127C9.35873 12.633 9.66804 13.3107 10.1787 13.8213C10.6893 14.332 11.367 14.6413 12.0873 14.6925C12.8077 14.7436 13.5223 14.5333 14.1 14.1"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M4 4L20 20"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+</vector>
