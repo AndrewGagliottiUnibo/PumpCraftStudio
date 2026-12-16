@@ -65,15 +65,10 @@ fun PumpCraftStudioTheme(
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+    //Forziamo il colorScheme al tema che vogliamo noi, niente tema dinamico
+    //L'utente decide il tema preferito e lo applica, al primo avvio hai il tema scelto dall'utente
+    //(Sistema)
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,
