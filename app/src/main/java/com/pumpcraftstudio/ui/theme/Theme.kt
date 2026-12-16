@@ -69,6 +69,7 @@ fun PumpCraftStudioTheme(
     //L'utente decide il tema preferito e lo applica, al primo avvio hai il tema scelto dall'utente
     //(Sistema)
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val specialColorScheme = if (darkTheme) DarkSpecialColours else LightSpecialColours
 
     MaterialTheme(
         colorScheme = colorScheme,
