@@ -58,8 +58,6 @@ private val DarkColorScheme =
 @Composable
 fun PumpCraftStudioTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
     //Forziamo il colorScheme al tema che vogliamo noi, niente tema dinamico
