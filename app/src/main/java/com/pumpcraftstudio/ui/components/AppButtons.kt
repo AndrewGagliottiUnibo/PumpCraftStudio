@@ -2,8 +2,11 @@ package com.pumpcraftstudio.ui.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -17,9 +20,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.ui.structure.Spacing
 
@@ -98,8 +103,8 @@ private fun ButtonProperties(
     Text(text)
 }
 
-//I bottoni testuali si possono accorpare per le loro caratteristiche comuni. Non portano avanti la
-//navigazione nella app ma in questo caso risolvono problemi o forniscono istruzioni
+//I bottoni testuali si possono accorpare per le loro caratteristiche comuni.
+//I bold button sono bottoni testuali che portano avanti la navigazione nella app
 @Composable
 private fun BoldButton(
     text: String,
@@ -113,5 +118,36 @@ private fun BoldButton(
         contentPadding = PaddingValues(horizontal = Spacing.sm)
     ) {
         Text(text)
+    }
+}
+
+//I linked button sono bottoni testuali che non portano avanti la navigazione ma in questo caso
+//risolvono problemi o forniscono istruzioni
+@Composable
+private fun LinkedButton(
+    text: String,
+    link: String,
+    linkClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        TextButton(
+            onClick = linkClick,
+            contentPadding = PaddingValues(horizontal = Spacing.xs)
+        ) {
+            Text(
+                text = link,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
+            )
+        }
     }
 }
