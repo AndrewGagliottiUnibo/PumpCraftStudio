@@ -103,7 +103,8 @@ private fun ButtonProperties(
 }
 
 //I bottoni testuali si possono accorpare per le loro caratteristiche comuni.
-//I bold button sono bottoni testuali che portano avanti la navigazione nella app
+//I text button sono bottoni testuali che portano avanti la navigazione nella app e risolvono
+//problemi all'utente
 @Composable
 fun ATextButton(
     text: String,
