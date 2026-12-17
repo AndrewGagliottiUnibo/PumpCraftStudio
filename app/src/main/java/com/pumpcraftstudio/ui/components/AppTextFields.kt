@@ -3,13 +3,14 @@ package com.pumpcraftstudio.ui.components
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.ui.structure.Spacing
 
 
@@ -38,4 +39,14 @@ private fun LabeledField(
         //La funzione disegna ciò che viene passato e gestito come argomento
         field()
     }
+}
+
+//Questo composable gestisce la grandezza delle icone
+@Composable
+private fun FieldIcon(@DrawableRes icon: Int) {
+    Icon(
+        painter = painterResource(icon),
+        contentDescription = null,
+        modifier = Modifier.size(20.dp)
+    )
 }
