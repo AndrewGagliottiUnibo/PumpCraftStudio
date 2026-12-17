@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -58,7 +59,6 @@ fun LoginPage(modifier: Modifier = Modifier) {
     //Variabili usate per il login
     val email = rememberTextFieldState()
     val password = rememberTextFieldState()
-    var isPasswordVisible by rememberSaveable { mutableStateOf(false) }
 
     //Massimi spazi di tutta la pagina per centrare il contenuto
     Column(
@@ -122,7 +122,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
-                //Rimando la creazione del campo alla funzione
+                //Rimando la creazione del campo E-mail alla funzione
                 AppTextField(
                     state = email,
                     label = "E-mail",
@@ -140,58 +140,12 @@ fun LoginPage(modifier: Modifier = Modifier) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
-                Text(
-                    text = "Password",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                //Campo di testo per la password
-                OutlinedSecureTextField(
+                //Rimando alla funzione la creazione del campo della password, solo per migliorare
+                //la leggibilità e incapsulare altrove la logica
+                AppPasswordField(
                     state = password,
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text( "La tua password" ) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_lock),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    },
-                    //Icona occhio alla fine del campo della password
-                    trailingIcon = {
-                        IconButton(onClick =  { isPasswordVisible = !isPasswordVisible }) {
-                            Icon(
-                                painter = painterResource(
-                                    if (!isPasswordVisible) { R.drawable.ic_visibility }
-                                    else { R.drawable.ic_visibility_off }
-                                ),
-                                contentDescription =
-                                    if (!isPasswordVisible) { "Mostra password" }
-                                else { "Nascondi password" },
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    },
-                    //Qui é il cambio di rotta rispetto alla visual transformation
-                    textObfuscationMode =
-                        if (!isPasswordVisible) { TextObfuscationMode.RevealLastTyped }
-                    else { TextObfuscationMode.Visible },
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Password,
-                        //modifico il tasto a destra, così si chiude la tastiera
-                        imeAction = ImeAction.Done
-                    ),
-                    //modifico come apparirà il testo a schermo mentre l'utente scrive
-                    textStyle = MaterialTheme.typography.bodyLarge,
-                    shape = MaterialTheme.shapes.medium,
-                    //adatto il container in base a come si comporta l'utente
-                    colors = OutlinedTextFieldDefaults.colors(
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary
-                    )
+                    label = "Password",
+                    placeholder = "La tua password"
                 )
             }
 
