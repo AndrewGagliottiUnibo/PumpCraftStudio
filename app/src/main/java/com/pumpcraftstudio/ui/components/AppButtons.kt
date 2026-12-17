@@ -112,7 +112,7 @@ fun ATextButton(
 ) {
     TextButton(
         onClick = onClick,
-        //Stringo al minimo l'area di interazione, cercando di limitarla al testo stesso
+        //Dichiaro un minimo per l'area di interazione, cercando di limitarla al testo stesso
         modifier = modifier.heightIn(min = 44.dp),
         contentPadding = PaddingValues(horizontal = Spacing.sm)
     ) {
