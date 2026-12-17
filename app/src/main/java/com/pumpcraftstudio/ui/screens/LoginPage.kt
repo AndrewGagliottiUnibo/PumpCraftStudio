@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -182,7 +184,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
                                 ),
                                 contentDescription =
                                     if (!isPasswordVisible) { "Mostra password" }
-                                else { "Nascondi password" }
+                                else { "Nascondi password" },
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     },
@@ -213,9 +216,17 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = { /* TODO */ }) {
+                TextButton(onClick = { /* TODO Reset Password*/ }) {
                     Text("Password dimenticata?")
                 }
+            }
+            Button(
+                onClick = { /* TODO Accesso */},
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Text( "Accedi" )
             }
         }
 
