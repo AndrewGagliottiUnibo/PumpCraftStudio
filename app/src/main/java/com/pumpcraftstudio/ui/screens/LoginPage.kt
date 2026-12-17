@@ -1,6 +1,9 @@
 package com.pumpcraftstudio.ui.screens
 
+import android.graphics.Paint
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,10 +11,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
@@ -19,7 +24,7 @@ import com.pumpcraftstudio.ui.structure.Spacing
 
 @Composable
 fun LoginPage(modifier: Modifier = Modifier) {
-    //Massimi spazi di tutta la pagina per centra il contenuto
+    //Massimi spazi di tutta la pagina per centrare il contenuto
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -37,12 +42,37 @@ fun LoginPage(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.lg)
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_logo),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(52.dp)
-            )
+            //Box della intestazione, dove ci sono logo e messaggio di benvenuto
+            Box(
+                modifier = Modifier
+                    .size(88.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.extraLarge
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                //Logo dell'app, per il momento a icona, valutare poi una immagine
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(52.dp)
+                )
+
+                Text(
+                    text = "Bentornato",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+
+                Text(
+                    text = "Effettua l'accesso per accedere all'area personale",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
 
     }
