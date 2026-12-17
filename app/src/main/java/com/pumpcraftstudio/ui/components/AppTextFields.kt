@@ -24,7 +24,7 @@ private fun LabeledField(
     label: String,
     modifier: Modifier = Modifier,
     //interfaccia passata come parametro per poter gestire il campo corretto che deve essere
-    //disegnato
+    //disegnato, in input accetta un tipo di field e lo ridisegna
     field: @Composable () -> Unit
 ) {
     Column(
