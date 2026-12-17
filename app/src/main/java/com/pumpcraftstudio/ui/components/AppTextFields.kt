@@ -3,9 +3,14 @@ package com.pumpcraftstudio.ui.components
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldColors
@@ -15,6 +20,35 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.ui.structure.Spacing
 
+//Composable rappresentante il campo di testo classico che è contenuto nella apllicazione, composto
+//da una etichetta sopra e un campo di testo sotto
+@Composable
+fun AppTextField(
+    state: TextFieldState,
+    label: String,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+) {
+    //Definisco le proprietà dei campi
+    LabeledField(label = label, modifier = modifier) {
+        OutlinedTextField(
+            state = state,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text( placeholder ) },
+            //Controllo se l'icona è nulla per precauzione ma nel nostro caso no sarà mai nulla
+            leadingIcon =
+                if (icon != null) { { FieldIcon(icon) } }
+            else { null },
+            lineLimits = TextFieldLineLimits.SingleLine,
+            keyboardOptions = keyboardOptions,
+            textStyle = MaterialTheme.typography.bodyLarge,
+            shape = MaterialTheme.shapes.medium,
+            colors = appTextFieldColors()
+        )
+    }
+}
 
 
 //Questo composable gestisce le etichette dei campi e il campo sottostante perché alcune etichette e
