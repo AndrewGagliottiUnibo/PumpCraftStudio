@@ -1,5 +1,6 @@
 package com.pumpcraftstudio.ui.screens
 
+import android.content.res.Configuration
 import android.graphics.Paint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,16 +12,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 @Composable
 fun LoginPage(modifier: Modifier = Modifier) {
@@ -42,7 +46,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.lg)
         ) {
-            //Box della intestazione, dove ci sono logo e messaggio di benvenuto
+            //Box del logo dell'app, per ricreare l'effetto icona sospesa
             Box(
                 modifier = Modifier
                     .size(88.dp)
@@ -59,21 +63,35 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(52.dp)
                 )
-
-                Text(
-                    text = "Bentornato",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-
-                Text(
-                    text = "Effettua l'accesso per accedere all'area personale",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
             }
+
+            //Seguono i testi principali
+            Text(
+                text = "Bentornato",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Text(
+                text = "Effettua l'accesso per accedere all'area personale",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
 
     }
 }
+
+/*
+@Preview(name = "Light", showSystemUi = true)
+@Preview(name = "Dark", showSystemUi = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun LoginScreenPreview() {
+    PumpCraftStudioTheme {
+        Surface {
+            LoginPage()
+        }
+    }
+}
+*/
