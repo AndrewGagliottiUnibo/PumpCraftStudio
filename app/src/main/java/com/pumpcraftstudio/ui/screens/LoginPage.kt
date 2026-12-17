@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -117,45 +118,20 @@ fun LoginPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-
             //Etichetta Email
             Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
-                Text(
-                    text = "E-mail",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                //Campo di testo per la email
-                OutlinedTextField(
+                //Rimando la creazione del campo alla funzione
+                AppTextField(
                     state = email,
-                    modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text( "nome@esempio.com" ) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_mail),
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    },
-                    lineLimits = TextFieldLineLimits.SingleLine,
-                    //modifichiamo come appare la tastiera per garantire un input migliore
+                    label = "E-mail",
+                    placeholder = "nome@esempio.it",
+                    icon = R.drawable.ic_mail,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
                         //modifico il tasto a destra, così si passa direttamente alla password
                         imeAction = ImeAction.Next
-                    ),
-                    //modifico come apparirà il testo a schermo mentre l'utente scrive
-                    textStyle = MaterialTheme.typography.bodyLarge,
-                    shape = MaterialTheme.shapes.medium,
-                    //adatto il container in base a come si comporta l'utente
-                    colors = OutlinedTextFieldDefaults.colors(
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary
                     )
                 )
             }

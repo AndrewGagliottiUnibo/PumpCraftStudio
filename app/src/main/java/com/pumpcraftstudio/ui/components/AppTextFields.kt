@@ -42,6 +42,7 @@ fun AppTextField(
                 if (icon != null) { { FieldIcon(icon) } }
             else { null },
             lineLimits = TextFieldLineLimits.SingleLine,
+            //modifichiamo come appare la tastiera per garantire un input migliore
             keyboardOptions = keyboardOptions,
             textStyle = MaterialTheme.typography.bodyLarge,
             shape = MaterialTheme.shapes.medium,
@@ -87,9 +88,11 @@ private fun FieldIcon(@DrawableRes icon: Int) {
     )
 }
 
-//Questo composable incapsula le caratteristiche dei colori dei textfield
+//Questo composable incapsula le caratteristiche dei colori dei textfield:
+//modifico come apparirà il testo a schermo mentre l'utente scrive
 @Composable
 private fun appTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    //adatto il container in base a come si comporta l'utente
     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
