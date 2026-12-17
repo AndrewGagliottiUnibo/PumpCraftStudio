@@ -7,3 +7,5 @@
 - Font e Temi: https://developer.android.com/develop/ui/compose/designsystems/anatomy?hl=it
 
 - GitIgnore setup: https://stackoverflow.com/questions/47856864/ideal-android-studio-kotlin-gitignore
+
+- Input Types: https://medium.com/@kemal_codes/jetpack-compose-textfield-keyboardoptions-6a7d040a6601
