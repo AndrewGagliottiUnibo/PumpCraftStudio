@@ -47,7 +47,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
     //Variabili usate per il login
     val email = rememberTextFieldState()
     val password = rememberTextFieldState()
-    var isPasswordVisible by rememberSaveable { mutableStateOf(true) }
+    var isPasswordVisible by rememberSaveable { mutableStateOf(false) }
 
     //Massimi spazi di tutta la pagina per centrare il contenuto
     Column(
@@ -118,7 +118,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                //Campo di testo
+                //Campo di testo per la email
                 OutlinedTextField(
                     state = email,
                     modifier = Modifier.fillMaxWidth(),
@@ -150,7 +150,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 )
             }
 
-            //Password
+            //Etichetta Password
             Column(
                 verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
@@ -160,6 +160,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
+                //Campo di testo per la password
                 OutlinedSecureTextField(
                     state = password,
                     modifier = Modifier.fillMaxWidth(),
@@ -170,7 +171,9 @@ fun LoginPage(modifier: Modifier = Modifier) {
                             contentDescription = null,
                             modifier = Modifier.size(20.dp)
                         )
-                    }, trailingIcon = {
+                    },
+                    //Icona occhio alla fine del campo della password
+                    trailingIcon = {
                         IconButton(onClick =  { isPasswordVisible = !isPasswordVisible }) {
                             Icon(
                                 painter = painterResource(
@@ -181,8 +184,9 @@ fun LoginPage(modifier: Modifier = Modifier) {
                             )
                         }
                     },
+                    //Qui é il cambio di rotta rispetto alla visual transformation
                     textObfuscationMode =
-                        if (isPasswordVisible) { TextObfuscationMode.RevealLastTyped }
+                        if (!isPasswordVisible) { TextObfuscationMode.RevealLastTyped }
                     else { TextObfuscationMode.Visible },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
