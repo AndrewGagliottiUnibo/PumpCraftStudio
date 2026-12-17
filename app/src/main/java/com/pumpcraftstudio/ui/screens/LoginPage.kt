@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.NormalButton
-import com.pumpcraftstudio.ui.components.OutlinedButton
+import com.pumpcraftstudio.ui.components.SpecialButton
 import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
@@ -168,7 +168,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
         }
 
         //Login button per gli account google
-        OutlinedButton(
+        SpecialButton(
             text = "Accedi con Google",
             onClick = { /* TODO Accesso con Google */ },
             modifier = Modifier.fillMaxWidth(),

@@ -44,7 +44,7 @@ fun NormalButton(
 //Alcuni bottoni risaltano azioni secondarie oppure sono speciali perché hanno icone diverse, quindi
 //li gestisco a parte con il proprio stile
 @Composable
-fun OutlinedButton(
+fun SpecialButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
