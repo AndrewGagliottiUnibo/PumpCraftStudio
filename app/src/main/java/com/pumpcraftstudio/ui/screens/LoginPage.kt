@@ -287,6 +287,9 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 Text( "Accedi con Google" )
             }
 
+            //Spingo più in basso la sezione successiva
+            Spacer( Modifier.weight(1f) )
+
             //Link alla registrazione
             Row(
                 modifier = Modifier.fillMaxWidth(),
