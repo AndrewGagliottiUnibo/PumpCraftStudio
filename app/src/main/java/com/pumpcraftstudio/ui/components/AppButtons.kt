@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -106,7 +105,7 @@ private fun ButtonProperties(
 //I bottoni testuali si possono accorpare per le loro caratteristiche comuni.
 //I bold button sono bottoni testuali che portano avanti la navigazione nella app
 @Composable
-private fun BoldButton(
+fun BoldButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -124,7 +123,7 @@ private fun BoldButton(
 //I linked button sono bottoni testuali che non portano avanti la navigazione ma in questo caso
 //risolvono problemi o forniscono istruzioni
 @Composable
-private fun LinkedButton(
+fun LinkedButton(
     text: String,
     link: String,
     linkClick: () -> Unit,

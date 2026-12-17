@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -33,7 +32,9 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.NormalButton
 import com.pumpcraftstudio.ui.components.SpecialButton
 import com.pumpcraftstudio.ui.components.AppPasswordField
+import com.pumpcraftstudio.ui.components.LinkedButton
 import com.pumpcraftstudio.ui.components.AppTextField
+import com.pumpcraftstudio.ui.components.BoldButton
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -127,14 +128,11 @@ fun LoginPage(modifier: Modifier = Modifier) {
             )
 
             //Se la password viene dimenticata si rimanda al reset password
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                TextButton(onClick = { /* TODO Reset Password */ }) {
-                    Text("Password dimenticata?")
-                }
-            }
+            BoldButton(
+                text = "Password dimenticata?",
+                onClick = { /* TODO Reset Password */ },
+                modifier = Modifier.align( Alignment.End )
+            )
 
             //Login button per gli account in locale
             NormalButton(
@@ -180,23 +178,12 @@ fun LoginPage(modifier: Modifier = Modifier) {
         Spacer( Modifier.weight(1f) )
 
         //Link alla registrazione
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "Non hai un account?",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            TextButton(onClick = { /* TODO Registrazione in locale */ } ) {
-                Text(
-                    text = "Registrati!",
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
-                )
-            }
-        }
+        LinkedButton(
+            text = "Non hai un account?",
+            link = "Registrati!",
+            linkClick =  {/* TODO registrazione in locale */},
+            modifier = Modifier.fillMaxWidth()
+        )
 
     }
 }
