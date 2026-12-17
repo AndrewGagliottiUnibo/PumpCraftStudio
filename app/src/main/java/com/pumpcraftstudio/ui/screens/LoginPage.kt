@@ -15,27 +15,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -119,35 +109,27 @@ fun LoginPage(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             //Etichetta Email
-            Column(
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-            ) {
-                //Rimando la creazione del campo E-mail alla funzione
-                AppTextField(
-                    state = email,
-                    label = "E-mail",
-                    placeholder = "nome@esempio.it",
-                    icon = R.drawable.ic_mail,
-                    keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Email,
-                        //modifico il tasto a destra, così si passa direttamente alla password
-                        imeAction = ImeAction.Next
-                    )
+            //Rimando la creazione del campo E-mail alla funzione
+            AppTextField(
+                state = email,
+                label = "E-mail",
+                placeholder = "nome@esempio.it",
+                icon = R.drawable.ic_mail,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    //modifico il tasto a destra, così si passa direttamente alla password
+                    imeAction = ImeAction.Next
                 )
-            }
+            )
 
             //Etichetta Password
-            Column(
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-            ) {
-                //Rimando alla funzione la creazione del campo della password, solo per migliorare
-                //la leggibilità e incapsulare altrove la logica
-                AppPasswordField(
-                    state = password,
-                    label = "Password",
-                    placeholder = "La tua password"
-                )
-            }
+            //Rimando alla funzione la creazione del campo della password, solo per migliorare
+            //la leggibilità e incapsulare altrove la logica
+            AppPasswordField(
+                state = password,
+                label = "Password",
+                placeholder = "La tua password"
+            )
 
             //Se la password viene dimenticata si rimanda al reset password
             Row(
