@@ -29,21 +29,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        //Color testing
-        //color = MaterialTheme.additionalThemeColors.track,
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    PumpCraftStudioTheme {
-        Greeting("Android")
-    }
-}

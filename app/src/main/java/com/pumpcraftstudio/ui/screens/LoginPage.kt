@@ -24,6 +24,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -237,76 +238,76 @@ fun LoginPage(modifier: Modifier = Modifier) {
             ) {
                 Text( "Accedi" )
             }
+        }
 
-            //Separatore per stile grafico
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy( Spacing.md )
-            ) {
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
+        //Separatore per stile grafico
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy( Spacing.md )
+        ) {
+            HorizontalDivider(
+                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
 
+            Text(
+                text = "oppure",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
+        }
+
+        //Login button per gli account google
+        OutlinedButton(
+            onClick = { /* TODO Accesso con Google */ },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            border = BorderStroke(
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant
+            ),
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.onSurface
+            )
+        ) {
+            //Icona google e testo
+            Icon(
+                painter = painterResource( R.drawable.ic_google ),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.size(20.dp)
+            )
+            //Distanzio logo e testo
+            Spacer( Modifier.width( Spacing.sm ))
+            Text( "Accedi con Google" )
+        }
+
+        //Spingo più in basso la sezione successiva
+        Spacer( Modifier.weight(1f) )
+
+        //Link alla registrazione
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Text(
+                text = "Non hai un account?",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            TextButton(onClick = { /* TODO Registrazione in locale */ } ) {
                 Text(
-                    text = "oppure",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "Registrati!",
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
                 )
-
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
-            }
-
-            //Login button per gli account google
-            Button(
-                onClick = { /* TODO Accesso con Google */ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant
-                ),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                )
-            ) {
-                //Icona google e testo
-                Icon(
-                    painter = painterResource( R.drawable.ic_google ),
-                    contentDescription = "Logo Google",
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(20.dp)
-                )
-                //Distanzio logo e testo
-                Spacer( Modifier.width( Spacing.sm ))
-                Text( "Accedi con Google" )
-            }
-
-            //Spingo più in basso la sezione successiva
-            Spacer( Modifier.weight(1f) )
-
-            //Link alla registrazione
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = "Non hai un Account?",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                TextButton(onClick = { /* TODO Registrazione in locale */ } ) {
-                    Text(
-                        text = "Registrati!",
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
-                    )
-                }
             }
         }
 
