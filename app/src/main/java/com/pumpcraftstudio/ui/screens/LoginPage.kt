@@ -37,6 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.AppNormalButton
+import com.pumpcraftstudio.ui.components.AppOutlinedButton
 import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
@@ -142,14 +144,11 @@ fun LoginPage(modifier: Modifier = Modifier) {
             }
 
             //Login button per gli account in locale
-            Button(
-                onClick = { /* TODO Accesso con account locale */},
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-            ) {
-                Text( "Accedi" )
-            }
+            AppNormalButton(
+                text = "Accedi",
+                onClick = { /* TODO Accesso con account locale */ },
+                modifier = Modifier.fillMaxWidth()
+            )
         }
 
         //Separatore per stile grafico
@@ -176,30 +175,13 @@ fun LoginPage(modifier: Modifier = Modifier) {
         }
 
         //Login button per gli account google
-        OutlinedButton(
+        AppOutlinedButton(
+            text = "Accedi con Google",
             onClick = { /* TODO Accesso con Google */ },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
-            border = BorderStroke(
-                1.dp,
-                MaterialTheme.colorScheme.outlineVariant
-            ),
-            colors = ButtonDefaults.outlinedButtonColors(
-                contentColor = MaterialTheme.colorScheme.onSurface
-            )
-        ) {
-            //Icona google e testo
-            Icon(
-                painter = painterResource( R.drawable.ic_google ),
-                contentDescription = null,
-                tint = Color.Unspecified,
-                modifier = Modifier.size(20.dp)
-            )
-            //Distanzio logo e testo
-            Spacer( Modifier.width( Spacing.sm ))
-            Text( "Accedi con Google" )
-        }
+            modifier = Modifier.fillMaxWidth(),
+            icon = R.drawable.ic_google,
+            isColored = true
+        )
 
         //Spingo più in basso la sezione successiva
         Spacer( Modifier.weight(1f) )

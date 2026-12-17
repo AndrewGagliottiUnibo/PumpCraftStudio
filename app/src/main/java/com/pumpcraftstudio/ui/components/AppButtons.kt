@@ -28,14 +28,12 @@ fun AppNormalButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    @DrawableRes icon: Int?,
+    @DrawableRes icon: Int? = null,
     isEnabled: Boolean = true
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp),
+        modifier = Modifier.height(52.dp),
         //Controlla se è interagibile o meno
         enabled = isEnabled
     ) {
@@ -57,9 +55,7 @@ fun AppOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp),
+        modifier = Modifier.height(52.dp),
         //Controlla se è interagibile o meno
         enabled = isEnabled,
 
