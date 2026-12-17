@@ -2,8 +2,10 @@ package com.pumpcraftstudio.ui.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
@@ -13,6 +15,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -93,4 +96,22 @@ private fun ButtonProperties(
     }
 
     Text(text)
+}
+
+//I bottoni testuali si possono accorpare per le loro caratteristiche comuni. Non portano avanti la
+//navigazione nella app ma in questo caso risolvono problemi o forniscono istruzioni
+@Composable
+private fun BoldButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    TextButton(
+        onClick = onClick,
+        //Stringo al minimo l'area di interazione, cercando di limitarla al testo stesso
+        modifier = modifier.heightIn(min = 44.dp),
+        contentPadding = PaddingValues(horizontal = Spacing.sm)
+    ) {
+        Text(text)
+    }
 }
