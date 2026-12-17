@@ -183,7 +183,22 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     },
                     textObfuscationMode =
                         if (isPasswordVisible) { TextObfuscationMode.RevealLastTyped }
-                    else { TextObfuscationMode.Visible }
+                    else { TextObfuscationMode.Visible },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password,
+                        //modifico il tasto a destra, così si passa direttamente alla password
+                        imeAction = ImeAction.Done
+                    ),
+                    //modifico come apparirà il testo a schermo mentre l'utente scrive
+                    textStyle = MaterialTheme.typography.bodyLarge,
+                    shape = MaterialTheme.shapes.medium,
+                    //adatto il container in base a come si comporta l'utente
+                    colors = OutlinedTextFieldDefaults.colors(
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary
+                    )
                 )
             }
 
