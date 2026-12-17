@@ -130,8 +130,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
                             modifier = Modifier.size(20.dp)
                         )
                     },
-                    //modifichiamo come appare la tastiera per garantire un input migliore
                     lineLimits = TextFieldLineLimits.SingleLine,
+                    //modifichiamo come appare la tastiera per garantire un input migliore
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
                         //modifico il tasto a destra, così si passa direttamente alla password
@@ -164,7 +164,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 OutlinedSecureTextField(
                     state = password,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text( "la tua password" ) },
+                    placeholder = { Text( "La tua password" ) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(R.drawable.ic_lock),
@@ -177,10 +177,12 @@ fun LoginPage(modifier: Modifier = Modifier) {
                         IconButton(onClick =  { isPasswordVisible = !isPasswordVisible }) {
                             Icon(
                                 painter = painterResource(
-                                    if (!isPasswordVisible) { R.drawable.ic_visibility_off }
-                                    else { R.drawable.ic_visibility }
+                                    if (!isPasswordVisible) { R.drawable.ic_visibility }
+                                    else { R.drawable.ic_visibility_off }
                                 ),
-                                contentDescription = null
+                                contentDescription =
+                                    if (!isPasswordVisible) { "Mostra password" }
+                                else { "Nascondi password" }
                             )
                         }
                     },
@@ -190,7 +192,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     else { TextObfuscationMode.Visible },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
-                        //modifico il tasto a destra, così si passa direttamente alla password
+                        //modifico il tasto a destra, così si chiude la tastiera
                         imeAction = ImeAction.Done
                     ),
                     //modifico come apparirà il testo a schermo mentre l'utente scrive
