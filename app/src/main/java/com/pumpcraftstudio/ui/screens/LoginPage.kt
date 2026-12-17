@@ -1,7 +1,6 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
-import android.graphics.Paint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,8 +11,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -22,7 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,9 +45,9 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 fun LoginPage(modifier: Modifier = Modifier) {
 
     //Variabili usate per il login
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var isPasswordVisible by remember { mutableStateOf(false) }
+    val email = rememberTextFieldState()
+    val password = rememberTextFieldState()
+    var isPasswordVisible by rememberSaveable { mutableStateOf(true) }
 
     //Massimi spazi di tutta la pagina per centrare il contenuto
     Column(
@@ -116,8 +120,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
 
                 //Campo di testo
                 OutlinedTextField(
-                    value = email,
-                    onValueChange = {email = it},
+                    state = email,
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text( "nome@esempio.com" ) },
                     leadingIcon = {
@@ -128,7 +131,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                         )
                     },
                     //modifichiamo come appare la tastiera per garantire un input migliore
-                    singleLine = true,
+                    lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
                         //modifico il tasto a destra, così si passa direttamente alla password
@@ -157,9 +160,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = {password = it},
+                OutlinedSecureTextField(
+                    state = password,
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text( "la tua password" ) },
                     leadingIcon = {
@@ -168,7 +170,20 @@ fun LoginPage(modifier: Modifier = Modifier) {
                             contentDescription = null,
                             modifier = Modifier.size(20.dp)
                         )
-                    }
+                    }, trailingIcon = {
+                        IconButton(onClick =  { isPasswordVisible = !isPasswordVisible }) {
+                            Icon(
+                                painter = painterResource(
+                                    if (!isPasswordVisible) { R.drawable.ic_visibility_off }
+                                    else { R.drawable.ic_visibility }
+                                ),
+                                contentDescription = null
+                            )
+                        }
+                    },
+                    textObfuscationMode =
+                        if (isPasswordVisible) { TextObfuscationMode.RevealLastTyped }
+                    else { TextObfuscationMode.Visible }
                 )
             }
 

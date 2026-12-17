@@ -9,3 +9,5 @@
 - GitIgnore setup: https://stackoverflow.com/questions/47856864/ideal-android-studio-kotlin-gitignore
 
 - Input Types: https://medium.com/@kemal_codes/jetpack-compose-textfield-keyboardoptions-6a7d040a6601
+
+- Password da 11/2026: https://developer.android.com/reference/kotlin/androidx/compose/material/OutlinedSecureTextField.composable
