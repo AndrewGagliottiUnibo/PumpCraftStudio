@@ -30,7 +30,7 @@ import com.pumpcraftstudio.ui.structure.Spacing
 //I bottoni più comuni dell'app hanno quasi tutte le stesse caratteristiche in comune - bottone
 //tutto colorato pieno con testo bianco o opposto
 @Composable
-fun NormalButton(
+fun AFilledButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -51,11 +51,11 @@ fun NormalButton(
 //Alcuni bottoni risaltano azioni secondarie oppure sono speciali perché hanno icone diverse, quindi
 //li gestisco a parte con il proprio stile
 @Composable
-fun SpecialButton(
+fun AOutlinedButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    @DrawableRes icon: Int?,
+    @DrawableRes icon: Int? = null,
     isEnabled: Boolean = true,
     isColored: Boolean = false
 ) {
@@ -105,7 +105,7 @@ private fun ButtonProperties(
 //I bottoni testuali si possono accorpare per le loro caratteristiche comuni.
 //I bold button sono bottoni testuali che portano avanti la navigazione nella app
 @Composable
-fun BoldButton(
+fun ATextButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -120,10 +120,10 @@ fun BoldButton(
     }
 }
 
-//I linked button sono bottoni testuali che non portano avanti la navigazione ma in questo caso
+//I linked button sono bottoni testuali che portano avanti la navigazione, ma in questo caso
 //risolvono problemi o forniscono istruzioni
 @Composable
-fun LinkedButton(
+fun ALinkedTextButton(
     text: String,
     link: String,
     linkClick: () -> Unit,
@@ -141,6 +141,7 @@ fun LinkedButton(
         )
         TextButton(
             onClick = linkClick,
+            //stesso concetto, restringo al massimo l'area di click in modo che combaci con il testo
             contentPadding = PaddingValues(horizontal = Spacing.xs)
         ) {
             Text(

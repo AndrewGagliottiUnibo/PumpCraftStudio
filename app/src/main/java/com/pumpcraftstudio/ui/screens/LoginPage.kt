@@ -18,7 +18,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,12 +28,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
-import com.pumpcraftstudio.ui.components.NormalButton
-import com.pumpcraftstudio.ui.components.SpecialButton
 import com.pumpcraftstudio.ui.components.AppPasswordField
-import com.pumpcraftstudio.ui.components.LinkedButton
 import com.pumpcraftstudio.ui.components.AppTextField
-import com.pumpcraftstudio.ui.components.BoldButton
+import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.ALinkedTextButton
+import com.pumpcraftstudio.ui.components.AFilledButton
+import com.pumpcraftstudio.ui.components.AOutlinedButton
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -128,14 +127,14 @@ fun LoginPage(modifier: Modifier = Modifier) {
             )
 
             //Se la password viene dimenticata si rimanda al reset password
-            BoldButton(
+            ATextButton(
                 text = "Password dimenticata?",
                 onClick = { /* TODO Reset Password */ },
                 modifier = Modifier.align( Alignment.End )
             )
 
             //Login button per gli account in locale
-            NormalButton(
+            AFilledButton(
                 text = "Accedi",
                 onClick = { /* TODO Accesso con account locale */ },
                 modifier = Modifier.fillMaxWidth()
@@ -166,7 +165,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
         }
 
         //Login button per gli account google
-        SpecialButton(
+        AOutlinedButton(
             text = "Accedi con Google",
             onClick = { /* TODO Accesso con Google */ },
             modifier = Modifier.fillMaxWidth(),
@@ -178,7 +177,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
         Spacer( Modifier.weight(1f) )
 
         //Link alla registrazione
-        LinkedButton(
+        ALinkedTextButton(
             text = "Non hai un account?",
             link = "Registrati!",
             linkClick =  {/* TODO registrazione in locale */},
