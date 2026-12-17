@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -98,13 +99,13 @@ fun LoginPage(modifier: Modifier = Modifier) {
 
                 //Seguono i testi principali
                 Text(
-                    text = "Bentornato",
+                    text = stringResource(R.string.login_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Text(
-                    text = "Effettua l'accesso per accedere all'area personale",
+                    text = stringResource(R.string.login_subtitle),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -120,8 +121,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 //Rimando la creazione del campo E-mail alla funzione
                 AppTextField(
                     state = email,
-                    label = "E-mail",
-                    placeholder = "nome@esempio.it",
+                    label = stringResource(R.string.email_label),
+                    placeholder = stringResource(R.string.email_placeholder),
                     icon = R.drawable.ic_mail,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Email,
@@ -135,20 +136,20 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 //la leggibilità e incapsulare altrove la logica
                 AppPasswordField(
                     state = password,
-                    label = "Password",
-                    placeholder = "La tua password"
+                    label = stringResource(R.string.password_label),
+                    placeholder = stringResource(R.string.password_placeholder)
                 )
 
                 //Se la password viene dimenticata si rimanda al reset password
                 ATextButton(
-                    text = "Password dimenticata?",
+                    text = stringResource(R.string.login_forgot_password),
                     onClick = { /* TODO Reset Password */ },
                     modifier = Modifier.align(Alignment.End)
                 )
 
                 //Login button per gli account in locale
                 AFilledButton(
-                    text = "Accedi",
+                    text = stringResource(R.string.login_button),
                     onClick = { /* TODO Accesso con account locale */ },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -166,7 +167,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 )
 
                 Text(
-                    text = "oppure",
+                    text = stringResource(R.string.login_divider),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -179,7 +180,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
 
             //Login button per gli account google
             AOutlinedButton(
-                text = "Accedi con Google",
+                text = stringResource(R.string.login_google),
                 onClick = { /* TODO Accesso con Google */ },
                 modifier = Modifier.fillMaxWidth(),
                 icon = R.drawable.ic_google,
@@ -191,8 +192,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
 
             //Link alla registrazione
             ALinkedTextButton(
-                text = "Non hai un account?",
-                link = "Registrati!",
+                text = stringResource(R.string.login_no_account),
+                link = stringResource(R.string.login_register),
                 linkClick = {/* TODO registrazione in locale */ },
                 modifier = Modifier.fillMaxWidth()
             )
