@@ -1,3 +1,23 @@
 <resources>
+    <!-- Definiamo qui tutte le stringhe del linguaggio di default dell'app -->
+    <!-- App name -->
     <string name="app_name">PumpCraftStudio</string>
+
+    <!-- Login strings -->
+    <string name="login_title">Bentornato</string>
+    <string name="login_subtitle">Effettua l\'accesso per accedere all\'area personale</string>
+    <string name="login_forgot_password">Password dimenticata?</string>
+    <string name="login_button">Accedi</string>
+    <string name="login_divider">oppure</string>
+    <string name="login_google">Accedi con Google</string>
+    <string name="login_no_account">Non hai un account?</string>
+    <string name="login_register">Registrati!</string>
+
+    <!-- Textfield strings -->
+    <string name="email_label">E-mail</string>
+    <string name="email_placeholder">nome@esempio.com</string>
+    <string name="password_label">Password</string>
+    <string name="password_placeholder">La tua password</string>
+    <string name="password_show">Mostra password</string>
+    <string name="password_hide">Nascondi password</string>
 </resources>
