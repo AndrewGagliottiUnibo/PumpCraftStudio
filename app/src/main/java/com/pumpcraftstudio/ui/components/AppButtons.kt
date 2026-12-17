@@ -3,7 +3,6 @@ package com.pumpcraftstudio.ui.components
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -24,7 +23,7 @@ import com.pumpcraftstudio.ui.structure.Spacing
 //I bottoni più comuni dell'app hanno quasi tutte le stesse caratteristiche in comune - bottone
 //tutto colorato pieno con testo bianco o opposto
 @Composable
-fun AppNormalButton(
+fun NormalButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -33,7 +32,7 @@ fun AppNormalButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier.height(52.dp),
+        modifier = modifier.height(52.dp),
         //Controlla se è interagibile o meno
         enabled = isEnabled
     ) {
@@ -45,7 +44,7 @@ fun AppNormalButton(
 //Alcuni bottoni risaltano azioni secondarie oppure sono speciali perché hanno icone diverse, quindi
 //li gestisco a parte con il proprio stile
 @Composable
-fun AppOutlinedButton(
+fun OutlinedButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -55,7 +54,7 @@ fun AppOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = Modifier.height(52.dp),
+        modifier = modifier.height(52.dp),
         //Controlla se è interagibile o meno
         enabled = isEnabled,
 
