@@ -15,6 +15,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -28,6 +32,12 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 @Composable
 fun LoginPage(modifier: Modifier = Modifier) {
+
+    //Variabili usate per il login
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var isPasswordVisible by remember { mutableStateOf(false) }
+
     //Massimi spazi di tutta la pagina per centrare il contenuto
     Column(
         modifier = modifier
@@ -40,6 +50,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
             ),
         verticalArrangement = Arrangement.spacedBy(Spacing.uxl)
     ) {
+
         //Dentro la pagina ho tutte le varie sezioni e parti della pagina
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -83,7 +94,6 @@ fun LoginPage(modifier: Modifier = Modifier) {
     }
 }
 
-/*
 @Preview(name = "Light", showSystemUi = true)
 @Preview(name = "Dark", showSystemUi = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
@@ -94,4 +104,3 @@ private fun LoginScreenPreview() {
         }
     }
 }
-*/
