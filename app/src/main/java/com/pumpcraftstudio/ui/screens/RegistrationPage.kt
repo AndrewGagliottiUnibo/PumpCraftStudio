@@ -32,18 +32,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
-//Variabili usate per la registrazione
-val email = rememberTextFieldState()
-val password = rememberTextFieldState()
-val confirmPassword = rememberTextFieldState()
-
 @Composable
 fun RegistrationPage(modifier: Modifier = Modifier) {
+
+//Variabili usate per la registrazione
+    val email = rememberTextFieldState()
+    val password = rememberTextFieldState()
+    val confirmPassword = rememberTextFieldState()
 
     //Elementi della pagina sempre disposti incolonnati
     Column(
@@ -174,6 +175,18 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     //modifico il tasto a destra, così si passa direttamente alla password
                     imeAction = ImeAction.Next
                 )
+            )
+
+            AppPasswordField(
+                state = password,
+                label = stringResource(R.string.password_label),
+                placeholder = stringResource(R.string.registration_password_placeholder)
+            )
+
+            AppPasswordField(
+                state = confirmPassword,
+                label = stringResource(R.string.confirm_password_label),
+                placeholder = stringResource(R.string.confirm_password_placeholder)
             )
         }
     }
