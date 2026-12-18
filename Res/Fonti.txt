@@ -11,3 +11,6 @@
 - Input Types: https://medium.com/@kemal_codes/jetpack-compose-textfield-keyboardoptions-6a7d040a6601
 
 - Password da 11/2026: https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedSecureTextField.composable
+
+- Date Picker: https://developer.android.com/develop/ui/compose/components/datepickers?hl=it
+		https://developer.android.com/reference/kotlin/androidx/compose/material3/DatePickerDialog.composable
