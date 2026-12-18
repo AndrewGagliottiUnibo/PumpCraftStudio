@@ -333,7 +333,9 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     TextButton(onClick = {
                         selectedDate = datePickerState.selectedDateMillis
                         showDatePicker = false
-                    }) {
+                    },
+                        //Un piccolo controllo che l'utente non faccia cavolate
+                        enabled = datePickerState.selectedDateMillis !=null) {
                         Text(stringResource(R.string.date_picker_confirm))
                     }
                 },
