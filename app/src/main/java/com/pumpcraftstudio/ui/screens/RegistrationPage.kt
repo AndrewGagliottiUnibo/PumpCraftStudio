@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -87,6 +88,13 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
+
+            //Divider per stile grafico, da valutare se spostare in una Row personale
+            //per miglior spaziamento
+            HorizontalDivider(
+                modifier = Modifier.weight(1f),
+                color = MaterialTheme.colorScheme.outlineVariant
+            )
         }
 
         //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
@@ -130,6 +138,20 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
 //                color = MaterialTheme.colorScheme.onSurfaceVariant,
 //                textAlign = TextAlign.Center
 //            )
+        }
+
+        //Inserimento email e password, conferma password e controllo su caratteri da inserire:
+        //almeno 8 caratteri, valutare poi eventuali controlli aggiuntivi
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
+        ) {
+            Text(
+                text = stringResource(R.string.registration_section_account),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
         }
     }
 }
