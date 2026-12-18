@@ -15,10 +15,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
@@ -52,13 +55,13 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
         ) {
             //Box del logo dell'app, per ricreare l'effetto icona sospesa
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(88.dp)
                     .background(
                         color = MaterialTheme.colorScheme.primary,
                         shape = MaterialTheme.shapes.extraLarge
                     ),
-                contentAlignment = Alignment.Center
             ) {
                 //Logo dell'app, per il momento a icona, valutare poi una immagine
                 Icon(
@@ -68,7 +71,29 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     modifier = Modifier.size(52.dp)
                 )
             }
+
+            //Seguono i testi principali
+            Text(
+                text = stringResource(R.string.registration_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Text(
+                text = stringResource(R.string.registration_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
+
+        //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
+        //sul momento
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+        ) { }
     }
 }
 
