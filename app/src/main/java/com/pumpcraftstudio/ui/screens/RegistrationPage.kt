@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -23,14 +25,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+
+//Variabili usate per la registrazione
+val email = rememberTextFieldState()
+val password = rememberTextFieldState()
+val confirmPassword = rememberTextFieldState()
 
 @Composable
 fun RegistrationPage(modifier: Modifier = Modifier) {
@@ -151,6 +161,19 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center
+            )
+
+            //Da qui, i campi che devono essere compilati: email, password, conferma password
+            AppTextField(
+                state = email,
+                label = stringResource(R.string.email_label),
+                placeholder = stringResource(R.string.email_placeholder),
+                icon = R.drawable.ic_mail,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    //modifico il tasto a destra, così si passa direttamente alla password
+                    imeAction = ImeAction.Next
+                )
             )
         }
     }
