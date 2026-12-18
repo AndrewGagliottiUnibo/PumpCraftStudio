@@ -276,7 +276,7 @@ private fun appTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.co
 
 //Isolo questo oggetto evitando così di sprecare risorse nel creare oggetti per ogni volta che viene
 //scelta una data
-private object DateChecker: SelectableDates {
+private object DateChecker : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean =
         utcTimeMillis <= System.currentTimeMillis()
 }

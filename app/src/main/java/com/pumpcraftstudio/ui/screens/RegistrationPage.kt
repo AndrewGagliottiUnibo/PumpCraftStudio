@@ -16,7 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -134,7 +133,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-            ASectionTitle( title = stringResource(R.string.registration_section_account) )
+            ASectionTitle(title = stringResource(R.string.registration_section_account))
 
             //Da qui, i campi che devono essere compilati: email, password, conferma password
             AppTextField(
@@ -167,7 +166,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-            ASectionTitle( title = stringResource(R.string.registration_section_personal_data) )
+            ASectionTitle(title = stringResource(R.string.registration_section_personal_data))
 
             //Adatto i campi già precedentemente fatti perché venga un interfaccia più compatta
             //incasellando in modo più stretto i campi dei dati
@@ -272,6 +271,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     ) {
                         append(stringResource(R.string.registration_terms_link))
                     }
+                    append(stringResource(R.string.registration_terms_middle))
                     append(stringResource(R.string.registration_terms_middle))
                     withLink(
                         LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
