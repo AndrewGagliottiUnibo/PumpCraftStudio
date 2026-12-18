@@ -18,14 +18,19 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +49,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -178,158 +184,195 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-//            Text(
-//                text = stringResource(R.string.registration_section_account),
-//                style = MaterialTheme.typography.titleMedium,
-//                color = MaterialTheme.colorScheme.onSurface,
-//                textAlign = TextAlign.Center
-//            )
-//
-//            //Da qui, i campi che devono essere compilati: email, password, conferma password
-//            AppTextField(
-//                state = email,
-//                label = stringResource(R.string.email_label),
-//                placeholder = stringResource(R.string.email_placeholder),
-//                icon = R.drawable.ic_mail,
-//                keyboardOptions = KeyboardOptions(
-//                    keyboardType = KeyboardType.Email,
-//                    //modifico il tasto a destra, così si passa direttamente alla password
-//                    imeAction = ImeAction.Next
-//                )
-//            )
-//
-//            AppPasswordField(
-//                state = password,
-//                label = stringResource(R.string.password_label),
-//                placeholder = stringResource(R.string.registration_password_placeholder)
-//            )
-//
-//            AppPasswordField(
-//                state = confirmPassword,
-//                label = stringResource(R.string.confirm_password_label),
-//                placeholder = stringResource(R.string.confirm_password_placeholder)
-//            )
+            Text(
+                text = stringResource(R.string.registration_section_account),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
 
-            //Sezione dedicata ai dati personali
-            Column(
+            //Da qui, i campi che devono essere compilati: email, password, conferma password
+            AppTextField(
+                state = email,
+                label = stringResource(R.string.email_label),
+                placeholder = stringResource(R.string.email_placeholder),
+                icon = R.drawable.ic_mail,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Email,
+                    //modifico il tasto a destra, così si passa direttamente alla password
+                    imeAction = ImeAction.Next
+                )
+            )
+
+            AppPasswordField(
+                state = password,
+                label = stringResource(R.string.password_label),
+                placeholder = stringResource(R.string.registration_password_placeholder)
+            )
+
+            AppPasswordField(
+                state = confirmPassword,
+                label = stringResource(R.string.confirm_password_label),
+                placeholder = stringResource(R.string.confirm_password_placeholder)
+            )
+        }
+
+        //Sezione dedicata ai dati personali
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
+        ) {
+            Text(
+                text = stringResource(R.string.registration_section_personal_data),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            //Adatto i campi già precedentemente fatti perché venga un interfaccia più compatta
+            //incasellando in modo più stretto i campi dei dati
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                Text(
-                    text = stringResource(R.string.registration_section_personal_data),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                //Nome e cognome sono da inserire qui
+                AppTextField(
+                    state = firstName,
+                    label = stringResource(R.string.first_name_label),
+                    placeholder = stringResource(R.string.first_name_placeholder),
+                    modifier = Modifier.weight(1f),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Words,
+                        //modifico il tasto a destra, così si passa direttamente al cognome
+                        imeAction = ImeAction.Next
+                    )
                 )
 
-                //Adatto i campi già precedentemente fatti perché venga un interfaccia più compatta
-                //incasellando in modo più stretto i campi dei dati
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+                AppTextField(
+                    state = lastName,
+                    label = stringResource(R.string.last_name_label),
+                    placeholder = stringResource(R.string.last_name_placeholder),
+                    modifier = Modifier.weight(1f),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Words,
+                        //modifico il tasto a destra, così si chiude il campo e l'utente vede
+                        //cosa altro deve inserire, blocco la continuità apposta
+                        imeAction = ImeAction.Done
+                    )
+                )
+            }
+
+            //Altra riga per il peso e la data di nascita
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                 ) {
-                    //Nome e cognome sono da inserire qui
-                    AppTextField(
-                        state = firstName,
-                        label = stringResource(R.string.first_name_label),
-                        placeholder = stringResource(R.string.first_name_placeholder),
-                        modifier = Modifier.weight(1f),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
-                            //modifico il tasto a destra, così si passa direttamente al cognome
-                            imeAction = ImeAction.Next
-                        )
+                    Text(
+                        text = stringResource(R.string.birth_date_label),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
-                    AppTextField(
-                        state = lastName,
-                        label = stringResource(R.string.last_name_label),
-                        placeholder = stringResource(R.string.last_name_placeholder),
-                        modifier = Modifier.weight(1f),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
-                            //modifico il tasto a destra, così si chiude il campo e l'utente vede
-                            //cosa altro deve inserire, blocco la continuità apposta
-                            imeAction = ImeAction.Done
+                    //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
+                    //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
+                    //data che non è stata ancora scelta
+                    val text = selectedDate?.let {
+                        Instant.ofEpochMilli(it)
+                            .atZone(ZoneOffset.UTC)
+                            .toLocalDate()
+                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                        //La chiamata avviene in modo safe
+                    } ?: ""
+
+                    OutlinedTextField(
+                        //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
+                        //con la data inserita una volta che l'utente ha scelto il valore corretto
+                        //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
+                        //scrivere ma il sistema stesso una volta scelta la data e quindi la
+                        //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
+                        //nel caso di un errore nel picking della data. Sostanzialmente ricorda
+                        //il valore ma lo cambia se cambia la chiave text (selectedDate).
+                        //Avviene la conversione da numero Long in testo
+                        state = remember(text) { TextFieldState(text) },
+                        modifier = Modifier.fillMaxWidth(),
+                        readOnly = true,
+                        placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
+                        trailingIcon = {
+                            IconButton(onClick = { showDatePicker = true }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_calendar),
+                                    contentDescription = stringResource(R.string.date_picker_open),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        },
+                        //Altre regole di stile che dovranno essere eliminate, DRY
+                        lineLimits = TextFieldLineLimits.SingleLine,
+                        textStyle = MaterialTheme.typography.bodyLarge,
+                        shape = MaterialTheme.shapes.medium,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            //Gestione dei colori per come interagisce l'utente
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary
                         )
                     )
                 }
 
-                //Altra riga per il peso e la data di nascita
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-                ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.birth_date_label),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                //Campo dedicato alla scelta del peso
+                AppTextField(
+                    state = weight,
+                    label = stringResource(R.string.weight_label),
+                    placeholder = stringResource(R.string.weight_placeholder),
+                    modifier = Modifier.weight(1f),
+                    icon = R.drawable.ic_scale,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Decimal,
+                        //modifico il tasto a destra, così si chiude la tastiera
+                        imeAction = ImeAction.Done
+                    )
+                )
+            }
+        }
 
-                        //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
-                        //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
-                        //data che nn è stata ancora scelta
-                        val text = selectedDate?.let {
-                            Instant.ofEpochMilli(it)
-                                .atZone(ZoneOffset.UTC)
-                                .toLocalDate()
-                                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                            //La chiamata avviene in modo safe
-                        } ?: ""
+        //Qui inserisco il disegno del date picker, fuori dalle column dei campi ma sempre nella
+        //pagina, questo perché voglio che vada in primo piano e copra tutto il resto della pagina
+        //o quasi
+        if (showDatePicker) {
+            val datePickerState = rememberDatePickerState(
+                initialSelectedDateMillis = selectedDate,
+                selectableDates = object : SelectableDates {
+                    override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                        utcTimeMillis <= System.currentTimeMillis()
+                }
+            )
 
-                        OutlinedTextField(
-                            //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
-                            //con la data inserita una volta che l'utente ha scelto il valore corretto
-                            //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
-                            //scrivere ma il sistema stesso una volta scelta la data e quindi la
-                            //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
-                            //nel caso di un errore nel picking della data. Sostanzialmente ricorda
-                            //il valore ma lo cambia se cambia la chiave selectedDate.
-                            //Avviene la conversione da numero Long in testo
-                            state = remember(text) { TextFieldState(text) },
-                            modifier = Modifier.fillMaxWidth(),
-                            readOnly = true,
-                            placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
-                            trailingIcon = {
-                                IconButton(onClick = { showDatePicker = true }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_calendar),
-                                        contentDescription = stringResource(R.string.date_picker_open),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            },
-                            //Altre regole di stile che dovranno essere eliminate, DRY
-                            lineLimits = TextFieldLineLimits.SingleLine,
-                            textStyle = MaterialTheme.typography.bodyLarge,
-                            shape = MaterialTheme.shapes.medium,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                //Gestione dei colori per come interagisce l'utente
-                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                                focusedBorderColor = MaterialTheme.colorScheme.primary
-                            )
-                        )
+            //Dalla guida di compose: Un selettore della data modale mostra una finestra di dialogo
+            //che fluttua sullo schermo.
+            //Adotto questa scelta per evitare di dover controllare che l'input sia corretto, in
+            //questo modo la data scelta sarà sempre corretta e android esclude in automatico le
+            //date future
+            DatePickerDialog(
+                onDismissRequest = { showDatePicker = false },
+                confirmButton = {
+                    TextButton(onClick = {
+                        selectedDate = datePickerState.selectedDateMillis
+                        showDatePicker = false
+                    }) {
+                        Text(stringResource(R.string.date_picker_confirm))
                     }
-
-                    //Campo dedicato alla scelta del peso
-                    AppTextField(
-                        state = weight,
-                        label = stringResource(R.string.weight_label),
-                        placeholder = stringResource(R.string.weight_placeholder),
-                        modifier = Modifier.weight(1f),
-                        icon = R.drawable.ic_scale,
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Decimal,
-                            //modifico il tasto a destra, così si chiude la tastiera
-                            imeAction = ImeAction.Done
-                        )
-                    )
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDatePicker = false }) {
+                        Text(stringResource(R.string.date_picker_cancel))
+                    }
                 }
+            ) {
+                DatePicker(state = datePickerState)
             }
         }
     }
