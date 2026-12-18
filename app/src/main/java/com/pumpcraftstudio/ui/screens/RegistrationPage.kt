@@ -106,6 +106,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         shape = CircleShape
                     )
             ) {
+                //L'icona andrà poi a sostituirsi facoltativamente alla immagine
                 Icon(
                     painter = painterResource(R.drawable.ic_user),
                     contentDescription = null,
