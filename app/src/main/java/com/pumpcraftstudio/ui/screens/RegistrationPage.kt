@@ -41,10 +41,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
@@ -381,7 +387,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
         //Sezione finale in cui si conferma la registrazione e si visiona l'informativa privacy
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(Spacing.md),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             //Il bottone per la registrazione in locale
@@ -397,6 +403,40 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 link = stringResource(R.string.to_login),
                 linkClick = {/* TODO ritorna al login */},
                 modifier = Modifier.fillMaxWidth()
+            )
+
+            //Definisco uno stile solo dei link solo perché si tratta di una informativa a parte e
+            //di testo che non ha a che fare con l'app, ma si tratta di informazioni legali
+            val linkStyles = TextLinkStyles(
+                style = SpanStyle(
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+
+            Text(
+                text = buildAnnotatedString {
+                    append(stringResource(R.string.registration_terms_start))
+                    withLink(
+                        LinkAnnotation.Clickable(tag = "terms", styles = linkStyles) {
+                            /* TODO apertura termini di servizio */
+                        }
+                    ) {
+                        append(stringResource(R.string.registration_terms_link))
+                    }
+                    append(stringResource(R.string.registration_terms_middle))
+                    withLink(
+                        LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
+                            /* TODO apertura privacy */
+                        }
+                    ) {
+                        append(stringResource(R.string.registration_privacy_link))
+                    }
+                },
+                //Stile del testo ma non dei link testuali
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
         }
     }
