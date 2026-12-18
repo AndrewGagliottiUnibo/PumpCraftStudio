@@ -11,39 +11,45 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ATextButton
-import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 @Composable
 fun RegistrationPage(modifier: Modifier = Modifier) {
@@ -172,37 +178,37 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-            Text(
-                text = stringResource(R.string.registration_section_account),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
-            )
-
-            //Da qui, i campi che devono essere compilati: email, password, conferma password
-            AppTextField(
-                state = email,
-                label = stringResource(R.string.email_label),
-                placeholder = stringResource(R.string.email_placeholder),
-                icon = R.drawable.ic_mail,
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
-                    //modifico il tasto a destra, così si passa direttamente alla password
-                    imeAction = ImeAction.Next
-                )
-            )
-
-            AppPasswordField(
-                state = password,
-                label = stringResource(R.string.password_label),
-                placeholder = stringResource(R.string.registration_password_placeholder)
-            )
-
-            AppPasswordField(
-                state = confirmPassword,
-                label = stringResource(R.string.confirm_password_label),
-                placeholder = stringResource(R.string.confirm_password_placeholder)
-            )
+//            Text(
+//                text = stringResource(R.string.registration_section_account),
+//                style = MaterialTheme.typography.titleMedium,
+//                color = MaterialTheme.colorScheme.onSurface,
+//                textAlign = TextAlign.Center
+//            )
+//
+//            //Da qui, i campi che devono essere compilati: email, password, conferma password
+//            AppTextField(
+//                state = email,
+//                label = stringResource(R.string.email_label),
+//                placeholder = stringResource(R.string.email_placeholder),
+//                icon = R.drawable.ic_mail,
+//                keyboardOptions = KeyboardOptions(
+//                    keyboardType = KeyboardType.Email,
+//                    //modifico il tasto a destra, così si passa direttamente alla password
+//                    imeAction = ImeAction.Next
+//                )
+//            )
+//
+//            AppPasswordField(
+//                state = password,
+//                label = stringResource(R.string.password_label),
+//                placeholder = stringResource(R.string.registration_password_placeholder)
+//            )
+//
+//            AppPasswordField(
+//                state = confirmPassword,
+//                label = stringResource(R.string.confirm_password_label),
+//                placeholder = stringResource(R.string.confirm_password_placeholder)
+//            )
 
             //Sezione dedicata ai dati personali
             Column(
@@ -244,6 +250,69 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                             //modifico il tasto a destra, così si chiude il campo e l'utente vede
                             //cosa altro deve inserire, blocco la continuità apposta
                             imeAction = ImeAction.Done
+                        )
+                    )
+                }
+            }
+
+            //Altra riga per il peso e la data di nascita
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                ) {
+                    Text(
+                        text = stringResource(R.string.birth_date_label),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
+                    //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
+                    //data che nn è stata ancora scelta
+                    val text = selectedDate?.let {
+                        Instant.ofEpochMilli(it)
+                            .atZone(ZoneOffset.UTC)
+                            .toLocalDate()
+                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                        //La chiamata avviene in modo safe
+                    } ?: ""
+
+                    OutlinedTextField(
+                        //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
+                        //con la data inserita una volta che l'utente ha scelto il valore corretto
+                        //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
+                        //scrivere ma il sistema stesso una volta scelta la data e quindi la
+                        //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
+                        //nel caso di un errore nel picking della data. Sostanzialmente ricorda
+                        //il valore ma lo cambia se cambia la chiave selectedDate.
+                        //Avviiene la conversione da numero Long in testo
+                        state = remember(selectedDate) { TextFieldState(text) },
+                        modifier = Modifier.fillMaxWidth(),
+                        readOnly = true,
+                        placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
+                        trailingIcon = {
+                            IconButton(onClick = { showDatePicker = true }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_calendar),
+                                    contentDescription = stringResource(R.string.date_picker_open),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        },
+                        //Altre regole di stile che dovranno essere eliminate, DRY
+                        lineLimits = TextFieldLineLimits.SingleLine,
+                        textStyle = MaterialTheme.typography.bodyLarge,
+                        shape = MaterialTheme.shapes.medium,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            //Gestione dei colori per come interagisce l'utente
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                            focusedBorderColor = MaterialTheme.colorScheme.primary
                         )
                     )
                 }
