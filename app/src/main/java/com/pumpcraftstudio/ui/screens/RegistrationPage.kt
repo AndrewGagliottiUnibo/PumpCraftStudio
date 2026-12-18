@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -112,6 +113,22 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     modifier = Modifier.size(40.dp)
                 )
             }
+
+            //Bottone per aggiunta foto
+            ATextButton(
+                text = stringResource(R.string.registration_add_photo),
+                onClick = { /* TODO photo pick da galleria oppure scattata al momento */ },
+                icon = R.drawable.ic_camera
+            )
+
+            //Da valutare, non è che mi piaccia tanto perché alla fine quando un utente clicca
+            //sul pulsante, ha direttamente la scelta davanti agli occhi
+//            Text(
+//                text = stringResource(R.string.registration_photo_caption),
+//                style = MaterialTheme.typography.bodyLarge,
+//                color = MaterialTheme.colorScheme.onSurfaceVariant,
+//                textAlign = TextAlign.Center
+//            )
         }
     }
 }
