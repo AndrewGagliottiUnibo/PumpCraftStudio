@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.pumpcraftstudio.ui.screens.LoginPage
+import com.pumpcraftstudio.ui.screens.RegistrationPage
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PumpCraftStudioTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LoginPage(
+                    RegistrationPage(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

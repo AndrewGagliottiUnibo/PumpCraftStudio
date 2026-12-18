@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -225,10 +226,10 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         state = firstName,
                         label = stringResource(R.string.first_name_label),
                         placeholder = stringResource(R.string.first_name_placeholder),
-                        icon = R.drawable.ic_mail,
+                        modifier = Modifier.weight(1f),
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            //modifico il tasto a destra, così si passa direttamente alla password
+                            capitalization = KeyboardCapitalization.Words,
+                            //modifico il tasto a destra, così si passa direttamente al cognome
                             imeAction = ImeAction.Next
                         )
                     )
@@ -237,11 +238,12 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         state = lastName,
                         label = stringResource(R.string.last_name_label),
                         placeholder = stringResource(R.string.last_name_placeholder),
-                        icon = R.drawable.ic_mail,
+                        modifier = Modifier.weight(1f),
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            //modifico il tasto a destra, così si passa direttamente alla password
-                            imeAction = ImeAction.Next
+                            capitalization = KeyboardCapitalization.Words,
+                            //modifico il tasto a destra, così si chiude il campo e l'utente vede
+                            //cosa altro deve inserire, blocco la continuità apposta
+                            imeAction = ImeAction.Done
                         )
                     )
                 }
