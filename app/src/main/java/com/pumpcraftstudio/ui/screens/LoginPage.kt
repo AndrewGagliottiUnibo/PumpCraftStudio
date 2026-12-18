@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.AFilledButton
+import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.AOutlinedButton
 import com.pumpcraftstudio.ui.components.ATextButton
@@ -72,45 +73,12 @@ fun LoginPage(modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(Spacing.uxl)
         ) {
 
-            //Dentro la pagina ho tutte le varie sezioni e parti della pagina
-            Column(
+            AHeader(
+                title = stringResource(R.string.login_title),
+                subtitle = stringResource(R.string.login_subtitle),
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.lg)
-            ) {
-                //Box del logo dell'app, per ricreare l'effetto icona sospesa
-                Box(
-                    modifier = Modifier
-                        .size(88.dp)
-                        .background(
-                            color = MaterialTheme.colorScheme.primary,
-                            shape = MaterialTheme.shapes.extraLarge
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    //Logo dell'app, per il momento a icona, valutare poi una immagine
-                    Icon(
-                        painter = painterResource(R.drawable.ic_logo),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(52.dp)
-                    )
-                }
-
-                //Seguono i testi principali
-                Text(
-                    text = stringResource(R.string.login_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-
-                Text(
-                    text = stringResource(R.string.login_subtitle),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-            }
+                hasDivider = true
+            )
 
             //Blocco dei campi di testo
             Column(

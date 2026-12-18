@@ -44,6 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.AFilledButton
+import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AppDateField
@@ -85,50 +86,12 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             ),
     ) {
         //Design simile al login, quindi intestazione che contiene logo, e informazioni
-        Column(
+        AHeader(
+            title = stringResource(R.string.registration_title),
+            subtitle = stringResource(R.string.registration_subtitle),
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.lg)
-        ) {
-            //Box del logo dell'app, per ricreare l'effetto icona sospesa
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(88.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = MaterialTheme.shapes.extraLarge
-                    )
-            ) {
-                //Logo dell'app, per il momento a icona, valutare poi una immagine
-                Icon(
-                    painter = painterResource(R.drawable.ic_logo),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(52.dp)
-                )
-            }
-
-            //Seguono i testi principali
-            Text(
-                text = stringResource(R.string.registration_title),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Text(
-                text = stringResource(R.string.registration_subtitle),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-
-            //Divider per stile grafico, da valutare se spostare in una Row personale
-            //per miglior spaziamento
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.outlineVariant
-            )
-        }
+            hasDivider = true
+        )
 
         //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
         //sul momento
