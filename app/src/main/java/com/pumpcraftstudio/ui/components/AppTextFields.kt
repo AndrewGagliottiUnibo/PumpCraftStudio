@@ -156,7 +156,6 @@ fun AppDateField(
 ) {
     //Variabile per controllare se la finestra di scelta della data è aperta o chiusa
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
-    var selectedDate by rememberSaveable { mutableStateOf<Long?>(null) }
 
     //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
     //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
@@ -196,10 +195,7 @@ fun AppDateField(
     if (showDatePicker) {
         val datePickerState = rememberDatePickerState(
             initialSelectedDateMillis = selectedDate,
-            selectableDates = object : SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-                    utcTimeMillis <= System.currentTimeMillis()
-            }
+            selectableDates = DateChecker
         )
 
         //Adotto questa scelta per evitare di dover controllare che l'input sia corretto, in
@@ -210,7 +206,8 @@ fun AppDateField(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        selectedDate = datePickerState.selectedDateMillis
+                        //Modo pulito di salvare la data
+                        onDate(datePickerState.selectedDateMillis)
                         showDatePicker = false
                     },
                     //Un piccolo controllo che l'utente non faccia cavolate
@@ -276,3 +273,10 @@ private fun appTextFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.co
     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
     focusedBorderColor = MaterialTheme.colorScheme.primary
 )
+
+//Isolo questo oggetto evitando così di sprecare risorse nel creare oggetti per ogni volta che viene
+//scelta una data
+private object DateChecker: SelectableDates {
+    override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+        utcTimeMillis <= System.currentTimeMillis()
+}
