@@ -9,17 +9,23 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -28,8 +34,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.structure.Spacing
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 
 //Composable rappresentante il campo di testo classico che è contenuto nella applicazione, composto
 //da una etichetta sopra e un campo di testo sotto
@@ -51,11 +60,14 @@ fun AppTextField(
         OutlinedTextField(
             state = state,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text( placeholder ) },
+            placeholder = { Text(placeholder) },
             //Controllo se l'icona è nulla per precauzione
             leadingIcon =
-                if (icon != null) { { FieldIcon(icon) } }
-            else { null },
+                if (icon != null) {
+                    { FieldIcon(icon) }
+                } else {
+                    null
+                },
             //Alcuni valori come i seguenti due sono molto spesso a null, quindi non creano problemi
             trailingIcon = trailing,
             readOnly = readOnly,
@@ -129,6 +141,92 @@ fun AppPasswordField(
             //adatto il container in base a come si comporta l'utente
             colors = appTextFieldColors()
         )
+    }
+}
+
+//Funziona che permette la scelta di una data da un calendario, nel formato gg/mm/aaaa. Principio
+//dello state Hoisting: il composable non deve avere stati dei suoi elementi, principio SST
+@Composable
+fun AppDateField(
+    selectedDate: Long?,
+    onDate: (Long?) -> Unit,
+    label: String,
+    placeholder: String,
+    modifier: Modifier = Modifier
+) {
+    //Variabile per controllare se la finestra di scelta della data è aperta o chiusa
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var selectedDate by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
+    //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
+    //data che non è stata ancora scelta
+    val text = selectedDate?.let {
+        Instant.ofEpochMilli(it)
+            .atZone(ZoneOffset.UTC)
+            .toLocalDate()
+            //Avviene la conversione da numero Long in testo
+            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        //La chiamata avviene in modo safe
+    } ?: ""
+
+    //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
+    //correttamente il campo e inoltre in questo modo non devo gestire gli
+    //errori di picking nella data.
+    AppTextField(
+        state = remember(text) { TextFieldState(text) },
+        label = label,
+        placeholder = placeholder,
+        modifier = modifier,
+        readOnly = true,
+        trailing = {
+            IconButton(onClick = { showDatePicker = true }) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_calendar),
+                    contentDescription = stringResource(R.string.date_picker_open),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    )
+
+    //Qui inserisco il disegno del date picker, fuori dalle column dei campi ma sempre nella
+    //pagina, questo perché voglio che vada in primo piano e copra tutto il resto della pagina
+    //o quasi
+    if (showDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = selectedDate,
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                    utcTimeMillis <= System.currentTimeMillis()
+            }
+        )
+
+        //Adotto questa scelta per evitare di dover controllare che l'input sia corretto, in
+        //questo modo la data scelta sarà sempre corretta e android esclude in automatico le
+        //date future
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        selectedDate = datePickerState.selectedDateMillis
+                        showDatePicker = false
+                    },
+                    //Un piccolo controllo che l'utente non faccia cavolate
+                    enabled = datePickerState.selectedDateMillis != null
+                ) {
+                    Text(stringResource(R.string.date_picker_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text(stringResource(R.string.date_picker_cancel))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
     }
 }
 
