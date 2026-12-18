@@ -1,0 +1,84 @@
+package com.pumpcraftstudio.ui.screens
+
+import android.content.res.Configuration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.structure.Margin
+import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+
+@Composable
+fun RegistrationPage(modifier: Modifier = Modifier) {
+
+    //Elementi della pagina sempre disposti incolonnati
+    Column(
+        verticalArrangement = Arrangement.spacedBy(Spacing.uxl),
+        modifier = modifier
+            .fillMaxSize()
+            .imePadding()
+            //Aggiungo la possibilità di scrollare la pagina
+            .verticalScroll(rememberScrollState())
+            .padding(
+                start = Spacing.xxl,
+                end = Spacing.xxl,
+                top = Margin.top,
+                bottom = Spacing.uxl
+            ),
+    ) {
+        //Design simile al login, quindi intestazione che contiene logo, e informazioni
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.lg)
+        ) {
+            //Box del logo dell'app, per ricreare l'effetto icona sospesa
+            Box(
+                modifier = Modifier
+                    .size(88.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.extraLarge
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                //Logo dell'app, per il momento a icona, valutare poi una immagine
+                Icon(
+                    painter = painterResource(R.drawable.ic_logo),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(52.dp)
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "Light", showSystemUi = true)
+@Preview(name = "Dark", showSystemUi = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun RegistrationScreenPreview() {
+    PumpCraftStudioTheme {
+        Surface {
+            RegistrationPage()
+        }
+    }
+}
