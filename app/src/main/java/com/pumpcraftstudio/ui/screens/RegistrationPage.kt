@@ -259,67 +259,74 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
-                    Text(
-                        text = stringResource(R.string.birth_date_label),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
-                    //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
-                    //data che nn è stata ancora scelta
-                    val text = selectedDate?.let {
-                        Instant.ofEpochMilli(it)
-                            .atZone(ZoneOffset.UTC)
-                            .toLocalDate()
-                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                        //La chiamata avviene in modo safe
-                    } ?: ""
-
-                    OutlinedTextField(
-                        //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
-                        //con la data inserita una volta che l'utente ha scelto il valore corretto
-                        //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
-                        //scrivere ma il sistema stesso una volta scelta la data e quindi la
-                        //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
-                        //nel caso di un errore nel picking della data. Sostanzialmente ricorda
-                        //il valore ma lo cambia se cambia la chiave selectedDate.
-                        //Avviiene la conversione da numero Long in testo
-                        state = remember(selectedDate) { TextFieldState(text) },
-                        modifier = Modifier.fillMaxWidth(),
-                        readOnly = true,
-                        placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
-                        trailingIcon = {
-                            IconButton(onClick = { showDatePicker = true }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_calendar),
-                                    contentDescription = stringResource(R.string.date_picker_open),
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        },
-                        //Altre regole di stile che dovranno essere eliminate, DRY
-                        lineLimits = TextFieldLineLimits.SingleLine,
-                        textStyle = MaterialTheme.typography.bodyLarge,
-                        shape = MaterialTheme.shapes.medium,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            //Gestione dei colori per come interagisce l'utente
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                            focusedBorderColor = MaterialTheme.colorScheme.primary
-                        )
-                    )
-
-                    AppTextField(
-                        state = firstName,
-                        label = stringResource(R.string.first_name_label),
-                        placeholder = stringResource(R.string.first_name_placeholder),
+                    Column(
                         modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.birth_date_label),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
+                        //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
+                        //data che nn è stata ancora scelta
+                        val text = selectedDate?.let {
+                            Instant.ofEpochMilli(it)
+                                .atZone(ZoneOffset.UTC)
+                                .toLocalDate()
+                                .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                            //La chiamata avviene in modo safe
+                        } ?: ""
+
+                        OutlinedTextField(
+                            //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
+                            //con la data inserita una volta che l'utente ha scelto il valore corretto
+                            //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
+                            //scrivere ma il sistema stesso una volta scelta la data e quindi la
+                            //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
+                            //nel caso di un errore nel picking della data. Sostanzialmente ricorda
+                            //il valore ma lo cambia se cambia la chiave selectedDate.
+                            //Avviiene la conversione da numero Long in testo
+                            state = remember(selectedDate) { TextFieldState(text) },
+                            modifier = Modifier.fillMaxWidth(),
+                            readOnly = true,
+                            placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
+                            trailingIcon = {
+                                IconButton(onClick = { showDatePicker = true }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_calendar),
+                                        contentDescription = stringResource(R.string.date_picker_open),
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            },
+                            //Altre regole di stile che dovranno essere eliminate, DRY
+                            lineLimits = TextFieldLineLimits.SingleLine,
+                            textStyle = MaterialTheme.typography.bodyLarge,
+                            shape = MaterialTheme.shapes.medium,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                //Gestione dei colori per come interagisce l'utente
+                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+                                focusedBorderColor = MaterialTheme.colorScheme.primary
+                            )
+                        )
+                    }
+
+                    //Campo dedicato alla scelta del peso
+                    AppTextField(
+                        state = weight,
+                        label = stringResource(R.string.weight_label),
+                        placeholder = stringResource(R.string.weight_placeholder),
+                        modifier = Modifier.weight(1f),
+                        icon = R.drawable.ic_scale,
                         keyboardOptions = KeyboardOptions(
                             capitalization = KeyboardCapitalization.Words,
-                            //modifico il tasto a destra, così si passa direttamente al cognome
-                            imeAction = ImeAction.Next
+                            //modifico il tasto a destra, così si chiude la tastiera
+                            imeAction = ImeAction.Done
                         )
                     )
                 }
