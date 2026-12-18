@@ -34,6 +34,14 @@
     <string name="date_picker_open">Scegli la data</string>
     <string name="date_picker_confirm">OK</string>
     <string name="date_picker_cancel">Annulla</string>
+    <string name="registration_button">Registrati</string>
+    <string name="have_account">Hai già un account?</string>
+    <string name="to_login">Accedi</string>
+    <!-- Frase dei termini divisa a pezzi per i due link -->
+    <string name="registration_terms_start">"Registrandoti accetti i "</string>
+    <string name="registration_terms_link">Termini di utilizzo</string>
+    <string name="registration_terms_middle">" e la "</string>
+    <string name="registration_privacy_link">Privacy</string>
 
     <!-- Textfield strings -->
     <string name="email_label">E-mail</string>

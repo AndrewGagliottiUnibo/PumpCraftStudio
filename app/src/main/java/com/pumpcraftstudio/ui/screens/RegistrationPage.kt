@@ -48,6 +48,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.AFilledButton
+import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
@@ -374,6 +376,28 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             ) {
                 DatePicker(state = datePickerState)
             }
+        }
+
+        //Sezione finale in cui si conferma la registrazione e si visiona l'informativa privacy
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            //Il bottone per la registrazione in locale
+            AFilledButton(
+                text = stringResource(R.string.registration_button),
+                onClick = {/* TODO registrazione in locale tramite Firebase */},
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            //Se l'utente ha sbagliato a cliccare, diamo la possibilità di tornare al login
+            ALinkedTextButton(
+                text = stringResource(R.string.have_account),
+                link = stringResource(R.string.to_login),
+                linkClick = {/* TODO ritorna al login */},
+                modifier = Modifier.fillMaxWidth()
+            )
         }
     }
 }
