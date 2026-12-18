@@ -40,7 +40,11 @@ fun AppTextField(
     placeholder: String,
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    //I seguenti due campi opzionali mi aiutano a rendere più leggibile il file di date o eventuali
+    //campi futuri in cui è previsto un picking
+    readOnly: Boolean = false,
+    trailing: (@Composable () -> Unit)? = null
 ) {
     //Definisco le proprietà dei campi
     LabeledField(label = label, modifier = modifier) {
@@ -48,10 +52,13 @@ fun AppTextField(
             state = state,
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text( placeholder ) },
-            //Controllo se l'icona è nulla per precauzione ma nel nostro caso no sarà mai nulla
+            //Controllo se l'icona è nulla per precauzione
             leadingIcon =
                 if (icon != null) { { FieldIcon(icon) } }
             else { null },
+            //Alcuni valori come i seguenti due sono molto spesso a null, quindi non creano problemi
+            trailingIcon = trailing,
+            readOnly = readOnly,
             lineLimits = TextFieldLineLimits.SingleLine,
             //modifichiamo come appare la tastiera per garantire un input migliore
             keyboardOptions = keyboardOptions,
