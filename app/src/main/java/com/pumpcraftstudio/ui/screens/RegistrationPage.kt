@@ -175,15 +175,6 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 onClick = { /* TODO photo pick da galleria oppure scattata al momento */ },
                 icon = R.drawable.ic_camera
             )
-
-            //Da valutare, non è che mi piaccia tanto perché alla fine quando un utente clicca
-            //sul pulsante, ha direttamente la scelta davanti agli occhi
-//            Text(
-//                text = stringResource(R.string.registration_photo_caption),
-//                style = MaterialTheme.typography.bodyLarge,
-//                color = MaterialTheme.colorScheme.onSurfaceVariant,
-//                textAlign = TextAlign.Center
-//            )
         }
 
         //Inserimento email e password, conferma password e controllo su caratteri da inserire:
@@ -291,19 +282,15 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         Instant.ofEpochMilli(it)
                             .atZone(ZoneOffset.UTC)
                             .toLocalDate()
+                            //Avviene la conversione da numero Long in testo
                             .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
                         //La chiamata avviene in modo safe
                     } ?: ""
 
                     OutlinedTextField(
-                        //Il contenitore di testo contiene il placeholder ma poi si deve rigenerare
-                        //con la data inserita una volta che l'utente ha scelto il valore corretto
-                        //Gestisco il campo di testo diversamente perché non è l'utente a doverlo
-                        //scrivere ma il sistema stesso una volta scelta la data e quindi la
-                        //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
-                        //nel caso di un errore nel picking della data. Sostanzialmente ricorda
-                        //il valore ma lo cambia se cambia la chiave text (selectedDate).
-                        //Avviene la conversione da numero Long in testo
+                        //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
+                        //correttamente il campo e inoltre in questo modo non devo gestire gli
+                        //errori di picking nella data.
                         state = remember(text) { TextFieldState(text) },
                         modifier = Modifier.fillMaxWidth(),
                         readOnly = true,
