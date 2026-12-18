@@ -253,9 +253,6 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
 
-                //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
-                //correttamente il campo e inoltre in questo modo non devo gestire gli
-                //errori di picking nella data.
                 AppDateField(
                     selectedDate = selectedDate,
                     onDate = { selectedDate = it },
