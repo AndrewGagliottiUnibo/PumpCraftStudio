@@ -109,7 +109,8 @@ private fun ButtonProperties(
 fun ATextButton(
     text: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null
 ) {
     TextButton(
         onClick = onClick,
@@ -117,7 +118,8 @@ fun ATextButton(
         modifier = modifier.heightIn(min = 44.dp),
         contentPadding = PaddingValues(horizontal = Spacing.sm)
     ) {
-        Text(text)
+        //Adattamento per possibilità di inserire link testuali usando anche solo immagini
+        ButtonProperties(text, icon)
     }
 }
 
