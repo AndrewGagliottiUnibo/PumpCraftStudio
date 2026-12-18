@@ -253,16 +253,11 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         )
                     )
                 }
-            }
 
-            //Altra riga per il peso e la data di nascita
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.md)
-            ) {
-                Column(
+                //Altra riga per il peso e la data di nascita
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
                     Text(
                         text = stringResource(R.string.birth_date_label),
@@ -313,6 +308,18 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                             focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
                             focusedBorderColor = MaterialTheme.colorScheme.primary
+                        )
+                    )
+
+                    AppTextField(
+                        state = firstName,
+                        label = stringResource(R.string.first_name_label),
+                        placeholder = stringResource(R.string.first_name_placeholder),
+                        modifier = Modifier.weight(1f),
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Words,
+                            //modifico il tasto a destra, così si passa direttamente al cognome
+                            imeAction = ImeAction.Next
                         )
                     )
                 }
