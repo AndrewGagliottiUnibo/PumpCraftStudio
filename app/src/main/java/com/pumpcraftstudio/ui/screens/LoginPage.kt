@@ -76,8 +76,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
             AHeader(
                 title = stringResource(R.string.login_title),
                 subtitle = stringResource(R.string.login_subtitle),
-                modifier = Modifier.fillMaxWidth(),
-                hasDivider = true
+                modifier = Modifier.fillMaxWidth()
             )
 
             //Blocco dei campi di testo
