@@ -13,6 +13,12 @@
     <string name="login_no_account">Non hai un account?</string>
     <string name="login_register">Registrati!</string>
 
+    <!-- Registration strings -->
+    <string name="registration_title">Iniziamo</string>
+    <string name="registration_subtitle">Registrati per poter accedere all\'area personale</string>
+    <string name="registration_add_photo">Aggiungi foto profilo</string>
+    <string name="registration_photo_caption">Facoltativa: da fotocamera o da galleria</string>
+
     <!-- Textfield strings -->
     <string name="email_label">E-mail</string>
     <string name="email_placeholder">nome@esempio.com</string>
