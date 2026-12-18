@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -124,7 +125,6 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             //Divider per stile grafico, da valutare se spostare in una Row personale
             //per miglior spaziamento
             HorizontalDivider(
-                modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.outlineVariant
             )
         }
@@ -261,7 +261,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 ) {
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                     ) {
                         Text(
                             text = stringResource(R.string.birth_date_label),
@@ -288,8 +288,8 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                             //funzione rememberTextFieldState() non aggiornerebbe correttamente il campo
                             //nel caso di un errore nel picking della data. Sostanzialmente ricorda
                             //il valore ma lo cambia se cambia la chiave selectedDate.
-                            //Avviiene la conversione da numero Long in testo
-                            state = remember(selectedDate) { TextFieldState(text) },
+                            //Avviene la conversione da numero Long in testo
+                            state = remember(text) { TextFieldState(text) },
                             modifier = Modifier.fillMaxWidth(),
                             readOnly = true,
                             placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
@@ -324,7 +324,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         modifier = Modifier.weight(1f),
                         icon = R.drawable.ic_scale,
                         keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
+                            keyboardType = KeyboardType.Decimal,
                             //modifico il tasto a destra, così si chiude la tastiera
                             imeAction = ImeAction.Done
                         )
