@@ -46,6 +46,7 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
+import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AppDateField
 import com.pumpcraftstudio.ui.components.AppPasswordField
@@ -133,12 +134,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-            Text(
-                text = stringResource(R.string.registration_section_account),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
-            )
+            ASectionTitle( title = stringResource(R.string.registration_section_account) )
 
             //Da qui, i campi che devono essere compilati: email, password, conferma password
             AppTextField(
@@ -171,11 +167,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
-            Text(
-                text = stringResource(R.string.registration_section_personal_data),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            ASectionTitle( title = stringResource(R.string.registration_section_personal_data) )
 
             //Adatto i campi già precedentemente fatti perché venga un interfaccia più compatta
             //incasellando in modo più stretto i campi dei dati
