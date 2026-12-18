@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -24,8 +23,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -265,58 +262,37 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                Column(
+                //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
+                //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
+                //data che non è stata ancora scelta
+                val text = selectedDate?.let {
+                    Instant.ofEpochMilli(it)
+                        .atZone(ZoneOffset.UTC)
+                        .toLocalDate()
+                        //Avviene la conversione da numero Long in testo
+                        .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                    //La chiamata avviene in modo safe
+                } ?: ""
+
+                //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
+                //correttamente il campo e inoltre in questo modo non devo gestire gli
+                //errori di picking nella data.
+                AppTextField(
+                    state = remember(text) { TextFieldState(text) },
+                    label = stringResource(R.string.birth_date_label),
+                    placeholder = stringResource(R.string.birth_date_placeholder),
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                ) {
-                    Text(
-                        text = stringResource(R.string.birth_date_label),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
-                    //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
-                    //data che non è stata ancora scelta
-                    val text = selectedDate?.let {
-                        Instant.ofEpochMilli(it)
-                            .atZone(ZoneOffset.UTC)
-                            .toLocalDate()
-                            //Avviene la conversione da numero Long in testo
-                            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                        //La chiamata avviene in modo safe
-                    } ?: ""
-
-                    OutlinedTextField(
-                        //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
-                        //correttamente il campo e inoltre in questo modo non devo gestire gli
-                        //errori di picking nella data.
-                        state = remember(text) { TextFieldState(text) },
-                        modifier = Modifier.fillMaxWidth(),
-                        readOnly = true,
-                        placeholder = { Text(stringResource(R.string.birth_date_placeholder)) },
-                        trailingIcon = {
-                            IconButton(onClick = { showDatePicker = true }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_calendar),
-                                    contentDescription = stringResource(R.string.date_picker_open),
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        },
-                        //Altre regole di stile che dovranno essere eliminate, DRY
-                        lineLimits = TextFieldLineLimits.SingleLine,
-                        textStyle = MaterialTheme.typography.bodyLarge,
-                        shape = MaterialTheme.shapes.medium,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            //Gestione dei colori per come interagisce l'utente
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                            focusedBorderColor = MaterialTheme.colorScheme.primary
-                        )
-                    )
-                }
+                    readOnly = true,
+                    trailing = {
+                        IconButton(onClick = { showDatePicker = true }) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_calendar),
+                                contentDescription = stringResource(R.string.date_picker_open),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                )
 
                 //Campo dedicato alla scelta del peso
                 AppTextField(
@@ -380,7 +356,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             //Il bottone per la registrazione in locale
             AFilledButton(
                 text = stringResource(R.string.registration_button),
-                onClick = {/* TODO registrazione in locale tramite Firebase */},
+                onClick = {/* TODO registrazione in locale tramite Firebase */ },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -388,7 +364,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             ALinkedTextButton(
                 text = stringResource(R.string.have_account),
                 link = stringResource(R.string.to_login),
-                linkClick = {/* TODO ritorna al login */},
+                linkClick = {/* TODO ritorna al login */ },
                 modifier = Modifier.fillMaxWidth()
             )
 
