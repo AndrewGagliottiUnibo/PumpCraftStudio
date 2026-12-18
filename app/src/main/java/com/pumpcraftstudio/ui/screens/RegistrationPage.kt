@@ -5,11 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -41,10 +47,18 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 @Composable
 fun RegistrationPage(modifier: Modifier = Modifier) {
 
-//Variabili usate per la registrazione
+    //Variabili usate per la registrazione
     val email = rememberTextFieldState()
     val password = rememberTextFieldState()
     val confirmPassword = rememberTextFieldState()
+
+    //Variabili da usare invece per salvare i dati personali dell'utente
+    val firstName = rememberTextFieldState()
+    val lastName = rememberTextFieldState()
+    val weight = rememberTextFieldState()
+    //Data di nascita
+    var selectedDate by rememberSaveable { mutableStateOf<Long?>(null) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
     //Elementi della pagina sempre disposti incolonnati
     Column(
@@ -188,6 +202,50 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 label = stringResource(R.string.confirm_password_label),
                 placeholder = stringResource(R.string.confirm_password_placeholder)
             )
+
+            //Sezione dedicata ai dati personali
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
+            ) {
+                Text(
+                    text = stringResource(R.string.registration_section_personal_data),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                //Adatto i campi già precedentemente fatti perché venga un interfaccia più compatta
+                //incasellando in modo più stretto i campi dei dati
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+                ) {
+                    //Nome e cognome sono da inserire qui
+                    AppTextField(
+                        state = firstName,
+                        label = stringResource(R.string.first_name_label),
+                        placeholder = stringResource(R.string.first_name_placeholder),
+                        icon = R.drawable.ic_mail,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Email,
+                            //modifico il tasto a destra, così si passa direttamente alla password
+                            imeAction = ImeAction.Next
+                        )
+                    )
+
+                    AppTextField(
+                        state = lastName,
+                        label = stringResource(R.string.last_name_label),
+                        placeholder = stringResource(R.string.last_name_placeholder),
+                        icon = R.drawable.ic_mail,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Email,
+                            //modifico il tasto a destra, così si passa direttamente alla password
+                            imeAction = ImeAction.Next
+                        )
+                    )
+                }
+            }
         }
     }
 }
