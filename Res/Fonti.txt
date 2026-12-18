@@ -14,3 +14,19 @@
 
 - Date Picker: https://developer.android.com/develop/ui/compose/components/datepickers?hl=it
 		https://developer.android.com/reference/kotlin/androidx/compose/material3/DatePickerDialog.composable
+
+- Kotlin – Null safety (?., ?:, let): https://kotlinlang.org/docs/null-safety.html
+
+- Compose – Configure text fields (state-based, TextFieldState: https://developer.android.com/develop/ui/compose/text/user-input
+
+- TextFieldState (riferimento API): https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldState
+
+- OutlinedTextField / TextField (readOnly, placeholder, trailingIcon):
+	https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedTextField.composable
+	https://developer.android.com/reference/kotlin/androidx/compose/material3/TextField.composable
+
+- Compose – Best practices (remember con chiavi): https://developer.android.com/develop/ui/compose/performance/bestpractices
+
+- Compose – Accessibilità, API defaults (contentDescription): https://developer.android.com/develop/ui/compose/accessibility/api-defaults
+
+- Compose – Date pickers: https://developer.android.com/develop/ui/compose/components/datepickers
