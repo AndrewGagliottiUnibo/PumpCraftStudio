@@ -30,3 +30,5 @@
 - Compose – Accessibilità, API defaults (contentDescription): https://developer.android.com/develop/ui/compose/accessibility/api-defaults
 
 - Compose – Date pickers: https://developer.android.com/develop/ui/compose/components/datepickers
+	https://www.youtube.com/watch?v=VQMtV-Co5iY
+	https://m3.material.io/components/date-pickers/guidelines
