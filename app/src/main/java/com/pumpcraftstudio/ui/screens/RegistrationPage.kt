@@ -14,24 +14,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -54,14 +46,12 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.AppDateField
 import com.pumpcraftstudio.ui.components.AppPasswordField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
-import java.time.Instant
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun RegistrationPage(modifier: Modifier = Modifier) {
@@ -75,9 +65,9 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
     val firstName = rememberTextFieldState()
     val lastName = rememberTextFieldState()
     val weight = rememberTextFieldState()
-    //Data di nascita
+
+    //Variabile per la data di nascita
     var selectedDate by rememberSaveable { mutableStateOf<Long?>(null) }
-    var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
     //Elementi della pagina sempre disposti incolonnati
     Column(
@@ -262,36 +252,16 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-                //Siccome il campo di testo pretende che ci sia inserito qualcosa al suo interno
-                //o si inserisce un Long, la data scelta, oppure un null o testo vuoto per una
-                //data che non è stata ancora scelta
-                val text = selectedDate?.let {
-                    Instant.ofEpochMilli(it)
-                        .atZone(ZoneOffset.UTC)
-                        .toLocalDate()
-                        //Avviene la conversione da numero Long in testo
-                        .format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                    //La chiamata avviene in modo safe
-                } ?: ""
 
                 //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
                 //correttamente il campo e inoltre in questo modo non devo gestire gli
                 //errori di picking nella data.
-                AppTextField(
-                    state = remember(text) { TextFieldState(text) },
+                AppDateField(
+                    selectedDate = selectedDate,
+                    onDate = { selectedDate = it },
                     label = stringResource(R.string.birth_date_label),
                     placeholder = stringResource(R.string.birth_date_placeholder),
                     modifier = Modifier.weight(1f),
-                    readOnly = true,
-                    trailing = {
-                        IconButton(onClick = { showDatePicker = true }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_calendar),
-                                contentDescription = stringResource(R.string.date_picker_open),
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
                 )
 
                 //Campo dedicato alla scelta del peso
@@ -307,45 +277,6 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         imeAction = ImeAction.Done
                     )
                 )
-            }
-        }
-
-        //Qui inserisco il disegno del date picker, fuori dalle column dei campi ma sempre nella
-        //pagina, questo perché voglio che vada in primo piano e copra tutto il resto della pagina
-        //o quasi
-        if (showDatePicker) {
-            val datePickerState = rememberDatePickerState(
-                initialSelectedDateMillis = selectedDate,
-                selectableDates = object : SelectableDates {
-                    override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-                        utcTimeMillis <= System.currentTimeMillis()
-                }
-            )
-
-            //Dalla guida di compose: Un selettore della data modale mostra una finestra di dialogo
-            //che fluttua sullo schermo.
-            //Adotto questa scelta per evitare di dover controllare che l'input sia corretto, in
-            //questo modo la data scelta sarà sempre corretta e android esclude in automatico le
-            //date future
-            DatePickerDialog(
-                onDismissRequest = { showDatePicker = false },
-                confirmButton = {
-                    TextButton(onClick = {
-                        selectedDate = datePickerState.selectedDateMillis
-                        showDatePicker = false
-                    },
-                        //Un piccolo controllo che l'utente non faccia cavolate
-                        enabled = datePickerState.selectedDateMillis !=null) {
-                        Text(stringResource(R.string.date_picker_confirm))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showDatePicker = false }) {
-                        Text(stringResource(R.string.date_picker_cancel))
-                    }
-                }
-            ) {
-                DatePicker(state = datePickerState)
             }
         }
 
