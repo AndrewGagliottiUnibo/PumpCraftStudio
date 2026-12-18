@@ -18,6 +18,10 @@
     <string name="registration_subtitle">Registrati per poter accedere all\'area personale</string>
     <string name="registration_add_photo">Aggiungi foto profilo</string>
     <string name="registration_photo_caption">Facoltativa: da fotocamera o da galleria</string>
+    <string name="registration_account_headline">Account</string>
+    <string name="registration_password_placeholder">Almeno 8 caratteri</string>
+    <string name="confirm_password_label">Conferma password</string>
+    <string name="confirm_password_placeholder">Ripeti la password</string>
 
     <!-- Textfield strings -->
     <string name="email_label">E-mail</string>
