@@ -76,7 +76,7 @@ fun ATextField(
             keyboardOptions = keyboardOptions,
             textStyle = MaterialTheme.typography.bodyLarge,
             shape = MaterialTheme.shapes.medium,
-            colors = appTextFieldColors()
+            colors = appTextFieldColors(),
         )
     }
 }

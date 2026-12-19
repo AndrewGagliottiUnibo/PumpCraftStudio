@@ -82,7 +82,7 @@ fun AHeader(
     }
 }
 
-//DRY: creo una SSF per caricare e gestire lo stile del testo della sezione legale
+//DRY: creo una fun per caricare e gestire lo stile del testo della sezione legale
 @Composable
 fun ALegalText(
     onTermsClick: () -> Unit,
@@ -125,7 +125,7 @@ fun ALegalText(
     )
 }
 
-//DRY: creo una SSF per la rappresentazione della foto profilo
+//DRY: creo una fun per la rappresentazione della foto profilo
 @Composable
 fun AProfilePhoto(
     onAddPhoto: () -> Unit,
@@ -166,7 +166,7 @@ fun AProfilePhoto(
     }
 }
 
-//DRY un po' tirato: creo una SSF per cambiare lo stile dei testi
+//DRY un po' tirato: creo una fun per cambiare lo stile dei testi
 @Composable
 fun ASectionTitle(
     title: String,
