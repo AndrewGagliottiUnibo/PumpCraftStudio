@@ -35,7 +35,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
@@ -47,8 +46,8 @@ import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
-import com.pumpcraftstudio.ui.components.AppDateField
-import com.pumpcraftstudio.ui.components.AppTextField
+import com.pumpcraftstudio.ui.components.ADateField
+import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -57,7 +56,7 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 //gli altri dati vengono recuperati dal profilo Google
 @Composable
 fun CompleteProfilePage(
-    gEmail: String,
+    gMail: String,
     gFirstName: String,
     gLastName: String,
     modifier: Modifier = Modifier
@@ -142,10 +141,8 @@ fun CompleteProfilePage(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
-
-                var pippo: Boolean = gLastName.isNotBlank()
                 //Nome e cognome sono da inserire qui
-                AppTextField(
+                ATextField(
                     state = firstName,
                     label = stringResource(R.string.first_name_label),
                     placeholder = stringResource(R.string.first_name_placeholder),
@@ -154,7 +151,7 @@ fun CompleteProfilePage(
                     readOnly = gFirstName.isNotBlank()
                 )
 
-                AppTextField(
+                ATextField(
                     state = lastName,
                     label = stringResource(R.string.last_name_label),
                     placeholder = stringResource(R.string.last_name_placeholder),
@@ -171,7 +168,7 @@ fun CompleteProfilePage(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
 
-                AppDateField(
+                ADateField(
                     selectedDate = selectedDate,
                     onDate = { selectedDate = it },
                     label = stringResource(R.string.birth_date_label),
@@ -180,7 +177,7 @@ fun CompleteProfilePage(
                 )
 
                 //Campo dedicato alla scelta del peso
-                AppTextField(
+                ATextField(
                     state = weight,
                     label = stringResource(R.string.weight_label),
                     placeholder = stringResource(R.string.weight_placeholder),
