@@ -272,7 +272,6 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                         append(stringResource(R.string.registration_terms_link))
                     }
                     append(stringResource(R.string.registration_terms_middle))
-                    append(stringResource(R.string.registration_terms_middle))
                     withLink(
                         LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
                             /* TODO apertura privacy */
