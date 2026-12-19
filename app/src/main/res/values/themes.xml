@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.PumpCraftStudio" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.PumpCraftStudio" parent="android:Theme.Material.Light.NoActionBar">
+        <!--- Aggiungo qui i dettagli su come Android deve ridisegnare lo splash screen -->
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_base</item>
+    </style>
 </resources>
