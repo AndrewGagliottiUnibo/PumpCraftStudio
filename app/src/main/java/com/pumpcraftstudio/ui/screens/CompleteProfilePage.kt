@@ -142,17 +142,16 @@ fun CompleteProfilePage(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
+
+                var pippo: Boolean = gLastName.isNotBlank()
                 //Nome e cognome sono da inserire qui
                 AppTextField(
                     state = firstName,
                     label = stringResource(R.string.first_name_label),
                     placeholder = stringResource(R.string.first_name_placeholder),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Words,
-                        //modifico il tasto a destra, così si passa direttamente al cognome
-                        imeAction = ImeAction.Next
-                    )
+                    //Il nome viene da Google, quindi non deve essere modificato
+                    readOnly = gFirstName.isNotBlank()
                 )
 
                 AppTextField(
@@ -160,12 +159,9 @@ fun CompleteProfilePage(
                     label = stringResource(R.string.last_name_label),
                     placeholder = stringResource(R.string.last_name_placeholder),
                     modifier = Modifier.weight(1f),
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Words,
-                        //modifico il tasto a destra, così si chiude il campo e l'utente vede
-                        //cosa altro deve inserire, blocco la continuità apposta
-                        imeAction = ImeAction.Done
-                    )
+                    //Il cognome viene da Google, quindi non deve essere modificato. Può capitare
+                    //però che questo valore non esista, quindi il testo torna a essere modificabile
+                    readOnly = gLastName.isNotBlank()
                 )
             }
 
@@ -263,7 +259,7 @@ fun CompleteProfilePage(
 private fun RegistrationScreenPreview() {
     PumpCraftStudioTheme {
         Surface {
-            CompleteProfilePage("mario.rossi@gmail.com", "Mario", "Rossi")
+            CompleteProfilePage("mario.rossi@gmail.com", "Mario", "")
         }
     }
 }

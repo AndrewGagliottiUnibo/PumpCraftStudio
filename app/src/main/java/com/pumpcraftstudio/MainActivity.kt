@@ -8,8 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.pumpcraftstudio.ui.screens.LoginPage
-import com.pumpcraftstudio.ui.screens.RegistrationPage
+import com.pumpcraftstudio.ui.screens.CompleteProfilePage
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PumpCraftStudioTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RegistrationPage(
+                    CompleteProfilePage("mario.rossi@gmail.com", "Mario", "",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
