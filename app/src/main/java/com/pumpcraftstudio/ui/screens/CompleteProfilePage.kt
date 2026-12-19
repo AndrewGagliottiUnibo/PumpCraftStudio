@@ -1,17 +1,22 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -22,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -34,11 +40,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ASectionTitle
+import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AppDateField
 import com.pumpcraftstudio.ui.components.AppTextField
 import com.pumpcraftstudio.ui.structure.Margin
@@ -78,12 +86,47 @@ fun CompleteProfilePage(
         AHeader(
             title = stringResource(R.string.complete_profile_title),
             subtitle = stringResource(R.string.complete_profile_subtitle),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            hasDivider = true
         )
 
         //Mostro poi una piccola card che riporta quale account Google l'utente ha usato per
         //effettuare l'accesso
         // TODO
+
+        //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
+        //sul momento
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+        ) {
+            //Icona di aggiunta foto profilo
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(96.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        shape = CircleShape
+                    )
+            ) {
+                //L'icona andrà poi a sostituirsi facoltativamente alla immagine
+                Icon(
+                    painter = painterResource(R.drawable.ic_user),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(40.dp)
+                )
+            }
+
+            //Bottone per aggiunta foto
+            ATextButton(
+                text = stringResource(R.string.registration_add_photo),
+                onClick = { /* TODO photo pick da galleria oppure scattata al momento */ },
+                icon = R.drawable.ic_camera
+            )
+        }
 
 
         //Sezione dedicata ai dati personali
