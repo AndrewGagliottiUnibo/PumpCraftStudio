@@ -43,6 +43,12 @@
     <string name="registration_terms_middle">" e la "</string>
     <string name="registration_privacy_link">Privacy</string>
 
+    <!-- Complete profile strings -->
+    <string name="complete_profile_title">Completa il profilo</string>
+    <string name="complete_profile_subtitle">Mancano solo pochi dati</string>
+    <string name="complete_profile_google">Accesso effettuato con Google</string>
+    <string name="complete_profile_button">Continua</string>
+
     <!-- Textfield strings -->
     <string name="email_label">E-mail</string>
     <string name="email_placeholder">nome@esempio.com</string>
