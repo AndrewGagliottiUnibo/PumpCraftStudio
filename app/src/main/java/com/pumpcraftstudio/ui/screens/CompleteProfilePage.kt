@@ -18,18 +18,16 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,12 +43,11 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
-import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
-import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -64,7 +61,7 @@ fun CompleteProfilePage(
     gFirstName: String,
     gLastName: String,
     modifier: Modifier = Modifier
-){
+) {
     //Nome e cognome vengono forniti dall'account Google
     val firstName = rememberTextFieldState(initialText = gFirstName)
     val lastName = rememberTextFieldState(initialText = gLastName)
@@ -250,15 +247,7 @@ fun CompleteProfilePage(
             //Il bottone per la registrazione in locale
             AFilledButton(
                 text = stringResource(R.string.complete_profile_button),
-                onClick = {/* TODO registrazione in locale tramite Firebase */ },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            //Se l'utente ha sbagliato a cliccare, diamo la possibilità di tornare al login
-            ALinkedTextButton(
-                text = stringResource(R.string.have_account),
-                link = stringResource(R.string.to_login),
-                linkClick = {/* TODO ritorna al login */ },
+                onClick = {/* TODO salvataggio dei dati personali */ },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -302,7 +291,7 @@ fun CompleteProfilePage(
 @Preview(name = "Light", showSystemUi = true)
 @Preview(name = "Dark", showSystemUi = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
-private fun RegistrationScreenPreview() {
+private fun CompletePageScreenPreview() {
     PumpCraftStudioTheme {
         Surface {
             CompleteProfilePage("mario.rossi@gmail.com", "Mario", "")
