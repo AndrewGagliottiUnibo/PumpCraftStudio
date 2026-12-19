@@ -131,7 +131,7 @@ fun AProfilePhoto(
     onAddPhoto: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
+    //Sezione foto profilo, gestione aggiunta foto da galleria o scattata
     //sul momento
     Column(
         modifier = modifier,
