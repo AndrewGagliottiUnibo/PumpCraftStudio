@@ -76,7 +76,7 @@ fun CompleteProfilePage(
             .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(
-                start = Spacing.uxl,
+                start = Spacing.xxl,
                 end = Spacing.xxl,
                 top = Margin.top,
                 bottom = Spacing.uxl
@@ -207,7 +207,7 @@ fun CompleteProfilePage(
         ) {
             //Il bottone per la registrazione in locale
             AFilledButton(
-                text = stringResource(R.string.registration_button),
+                text = stringResource(R.string.complete_profile_button),
                 onClick = {/* TODO registrazione in locale tramite Firebase */ },
                 modifier = Modifier.fillMaxWidth()
             )

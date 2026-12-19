@@ -38,7 +38,7 @@
     <string name="have_account">Hai già un account?</string>
     <string name="to_login">Accedi</string>
     <!-- Frase dei termini divisa a pezzi per i due link -->
-    <string name="registration_terms_start">"Registrandoti accetti i "</string>
+    <string name="registration_terms_start">"Procedendo accetti i "</string>
     <string name="registration_terms_link">Termini di utilizzo</string>
     <string name="registration_terms_middle">" e la "</string>
     <string name="registration_privacy_link">Privacy</string>
