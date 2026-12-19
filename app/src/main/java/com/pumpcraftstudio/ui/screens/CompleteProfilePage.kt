@@ -127,7 +127,7 @@ fun CompleteProfilePage(
             //Google e la conferma di quale account è stato scelto
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Spacing.md)
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
                 Text(
                     text = stringResource(R.string.complete_profile_google),
