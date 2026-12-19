@@ -13,7 +13,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -74,11 +81,54 @@ fun AHeader(
     }
 }
 
+//DRY: creo una SSF per caricare e gestire lo stile del testo della sezione legale
+@Composable
+fun ALegalText(
+    onTermsClick: () -> Unit,
+    onPrivacyClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    //Definisco uno stile solo dei link solo perché si tratta di una informativa a parte e
+    //di testo che non ha a che fare con l'app, ma si tratta di informazioni legali
+    val linkStyles = TextLinkStyles(
+        style = SpanStyle(
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.SemiBold
+        )
+    )
+
+    Text(
+        text = buildAnnotatedString {
+            append(stringResource(R.string.registration_terms_start))
+            withLink(
+                LinkAnnotation.Clickable(tag = "terms", styles = linkStyles) {
+                    onTermsClick()
+                }
+            ) {
+                append(stringResource(R.string.registration_terms_link))
+            }
+            append(stringResource(R.string.registration_terms_middle))
+            withLink(
+                LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
+                    onPrivacyClick()
+                }
+            ) {
+                append(stringResource(R.string.registration_privacy_link))
+            }
+        },
+        //Stile del testo ma non dei link testuali
+        modifier = modifier,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center
+    )
+}
+
 //DRY un po' tirato: creo una SSF per cambiare lo stile dei testi
 @Composable
 fun ASectionTitle(
     title: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     Text(
         text = title,

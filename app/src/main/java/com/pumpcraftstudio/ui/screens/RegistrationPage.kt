@@ -48,6 +48,7 @@ import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ADateField
+import com.pumpcraftstudio.ui.components.ALegalText
 import com.pumpcraftstudio.ui.components.APasswordField
 import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
@@ -252,38 +253,10 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            //Definisco uno stile solo dei link solo perché si tratta di una informativa a parte e
-            //di testo che non ha a che fare con l'app, ma si tratta di informazioni legali
-            val linkStyles = TextLinkStyles(
-                style = SpanStyle(
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold
-                )
-            )
-
-            Text(
-                text = buildAnnotatedString {
-                    append(stringResource(R.string.registration_terms_start))
-                    withLink(
-                        LinkAnnotation.Clickable(tag = "terms", styles = linkStyles) {
-                            /* TODO apertura termini di servizio */
-                        }
-                    ) {
-                        append(stringResource(R.string.registration_terms_link))
-                    }
-                    append(stringResource(R.string.registration_terms_middle))
-                    withLink(
-                        LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
-                            /* TODO apertura privacy */
-                        }
-                    ) {
-                        append(stringResource(R.string.registration_privacy_link))
-                    }
-                },
-                //Stile del testo ma non dei link testuali
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+            //Sezione finale con Termini e Privacy
+            ALegalText(
+                onTermsClick = { /* TODO apertura Termini di servizio */ },
+                onPrivacyClick = { /* TODO apertura Privacy */ }
             )
         }
     }

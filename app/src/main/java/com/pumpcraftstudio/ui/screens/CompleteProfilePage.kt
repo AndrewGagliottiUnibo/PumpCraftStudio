@@ -31,21 +31,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
+import com.pumpcraftstudio.ui.components.ALegalText
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
@@ -82,7 +76,7 @@ fun CompleteProfilePage(
                 bottom = Spacing.uxl
             )
     ) {
-        //Intestazione usata senza il divisore
+        //Intestazione usata con il divisore
         AHeader(
             title = stringResource(R.string.complete_profile_title),
             subtitle = stringResource(R.string.complete_profile_subtitle),
@@ -117,7 +111,7 @@ fun CompleteProfilePage(
                 contentDescription = null,
                 //Così rimane staccata rispetto al design dell'app
                 tint = Color.Unspecified,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(26.dp)
             )
 
             //Questa card contiene al suo interno due testi: la conferma di accesso con account
@@ -128,7 +122,7 @@ fun CompleteProfilePage(
             ) {
                 Text(
                     text = stringResource(R.string.complete_profile_google),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
@@ -251,38 +245,10 @@ fun CompleteProfilePage(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            //Definisco uno stile solo dei link solo perché si tratta di una informativa a parte e
-            //di testo che non ha a che fare con l'app, ma si tratta di informazioni legali
-            val linkStyles = TextLinkStyles(
-                style = SpanStyle(
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold
-                )
-            )
-
-            Text(
-                text = buildAnnotatedString {
-                    append(stringResource(R.string.registration_terms_start))
-                    withLink(
-                        LinkAnnotation.Clickable(tag = "terms", styles = linkStyles) {
-                            /* TODO apertura termini di servizio */
-                        }
-                    ) {
-                        append(stringResource(R.string.registration_terms_link))
-                    }
-                    append(stringResource(R.string.registration_terms_middle))
-                    withLink(
-                        LinkAnnotation.Clickable(tag = "privacy", styles = linkStyles) {
-                            /* TODO apertura privacy */
-                        }
-                    ) {
-                        append(stringResource(R.string.registration_privacy_link))
-                    }
-                },
-                //Stile del testo ma non dei link testuali
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+            //Sezione finale con Termini e Privacy
+            ALegalText(
+                onTermsClick = { /* TODO apertura Termini di servizio */ },
+                onPrivacyClick = { /* TODO apertura Privacy */ }
             )
         }
     }
