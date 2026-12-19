@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -122,6 +123,47 @@ fun ALegalText(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center
     )
+}
+
+//DRY: creo una SSF per la rappresentazione della foto profilo
+@Composable
+fun AProfilePhoto(
+    onAddPhoto: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
+    //sul momento
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+    ) {
+        //Icona di aggiunta foto profilo
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(96.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    shape = CircleShape
+                )
+        ) {
+            //L'icona andrà poi a sostituirsi facoltativamente alla immagine
+            Icon(
+                painter = painterResource(R.drawable.ic_user),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(40.dp)
+            )
+        }
+
+        //Bottone per aggiunta foto
+        ATextButton(
+            text = stringResource(R.string.registration_add_photo),
+            onClick = onAddPhoto,
+            icon = R.drawable.ic_camera
+        )
+    }
 }
 
 //DRY un po' tirato: creo una SSF per cambiare lo stile dei testi

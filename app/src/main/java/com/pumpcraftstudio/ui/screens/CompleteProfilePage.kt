@@ -4,7 +4,6 @@ import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -40,8 +38,8 @@ import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALegalText
+import com.pumpcraftstudio.ui.components.AProfilePhoto
 import com.pumpcraftstudio.ui.components.ASectionTitle
-import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -135,37 +133,10 @@ fun CompleteProfilePage(
 
         //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
         //sul momento
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
-        ) {
-            //Icona di aggiunta foto profilo
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(96.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        shape = CircleShape
-                    )
-            ) {
-                //L'icona andrà poi a sostituirsi facoltativamente alla immagine
-                Icon(
-                    painter = painterResource(R.drawable.ic_user),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(40.dp)
-                )
-            }
-
-            //Bottone per aggiunta foto
-            ATextButton(
-                text = stringResource(R.string.registration_add_photo),
-                onClick = { /* TODO photo pick da galleria oppure scattata al momento */ },
-                icon = R.drawable.ic_camera
-            )
-        }
+        AProfilePhoto(
+            onAddPhoto = { /* TODO photo pick da galleria oppure scattata al momento */ },
+            modifier = Modifier.fillMaxWidth()
+        )
 
 
         //Sezione dedicata ai dati personali
