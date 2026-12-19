@@ -32,8 +32,8 @@ import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.AOutlinedButton
 import com.pumpcraftstudio.ui.components.ATextButton
-import com.pumpcraftstudio.ui.components.AppPasswordField
-import com.pumpcraftstudio.ui.components.AppTextField
+import com.pumpcraftstudio.ui.components.APasswordField
+import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -79,7 +79,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
             ) {
                 //Etichetta Email
                 //Rimando la creazione del campo E-mail alla funzione
-                AppTextField(
+                ATextField(
                     state = email,
                     label = stringResource(R.string.email_label),
                     placeholder = stringResource(R.string.email_placeholder),
@@ -94,7 +94,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
                 //Etichetta Password
                 //Rimando alla funzione la creazione del campo della password, solo per migliorare
                 //la leggibilità e incapsulare altrove la logica
-                AppPasswordField(
+                APasswordField(
                     state = password,
                     label = stringResource(R.string.password_label),
                     placeholder = stringResource(R.string.password_placeholder)

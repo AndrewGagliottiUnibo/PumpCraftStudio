@@ -43,7 +43,7 @@ import java.time.format.DateTimeFormatter
 //Composable rappresentante il campo di testo classico che è contenuto nella applicazione, composto
 //da una etichetta sopra e un campo di testo sotto
 @Composable
-fun AppTextField(
+fun ATextField(
     state: TextFieldState,
     label: String,
     placeholder: String,
@@ -84,7 +84,7 @@ fun AppTextField(
 //Composable rappresentante il campo di testo password che è contenuto nella applicazione, composto
 //da una etichetta sopra e un campo di testo sotto
 @Composable
-fun AppPasswordField(
+fun APasswordField(
     state: TextFieldState,
     label: String,
     placeholder: String,
@@ -147,7 +147,7 @@ fun AppPasswordField(
 //Funziona che permette la scelta di una data da un calendario, nel formato gg/mm/aaaa. Principio
 //dello state Hoisting: il composable non deve avere stati dei suoi elementi, principio SST
 @Composable
-fun AppDateField(
+fun ADateField(
     selectedDate: Long?,
     onDate: (Long?) -> Unit,
     label: String,
@@ -172,7 +172,7 @@ fun AppDateField(
     //Qui non si usa rememberTextFieldState() perché non si aggiornerebbe
     //correttamente il campo e inoltre in questo modo non devo gestire gli
     //errori di picking nella data.
-    AppTextField(
+    ATextField(
         state = remember(text) { TextFieldState(text) },
         label = label,
         placeholder = placeholder,

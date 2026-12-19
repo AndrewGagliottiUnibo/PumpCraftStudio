@@ -47,9 +47,9 @@ import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
-import com.pumpcraftstudio.ui.components.AppDateField
-import com.pumpcraftstudio.ui.components.AppPasswordField
-import com.pumpcraftstudio.ui.components.AppTextField
+import com.pumpcraftstudio.ui.components.ADateField
+import com.pumpcraftstudio.ui.components.APasswordField
+import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -136,7 +136,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
             ASectionTitle(title = stringResource(R.string.registration_section_account))
 
             //Da qui, i campi che devono essere compilati: email, password, conferma password
-            AppTextField(
+            ATextField(
                 state = email,
                 label = stringResource(R.string.email_label),
                 placeholder = stringResource(R.string.email_placeholder),
@@ -148,13 +148,13 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 )
             )
 
-            AppPasswordField(
+            APasswordField(
                 state = password,
                 label = stringResource(R.string.password_label),
                 placeholder = stringResource(R.string.registration_password_placeholder)
             )
 
-            AppPasswordField(
+            APasswordField(
                 state = confirmPassword,
                 label = stringResource(R.string.confirm_password_label),
                 placeholder = stringResource(R.string.confirm_password_placeholder)
@@ -175,7 +175,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
                 //Nome e cognome sono da inserire qui
-                AppTextField(
+                ATextField(
                     state = firstName,
                     label = stringResource(R.string.first_name_label),
                     placeholder = stringResource(R.string.first_name_placeholder),
@@ -187,7 +187,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                     )
                 )
 
-                AppTextField(
+                ATextField(
                     state = lastName,
                     label = stringResource(R.string.last_name_label),
                     placeholder = stringResource(R.string.last_name_placeholder),
@@ -207,7 +207,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
 
-                AppDateField(
+                ADateField(
                     selectedDate = selectedDate,
                     onDate = { selectedDate = it },
                     label = stringResource(R.string.birth_date_label),
@@ -216,7 +216,7 @@ fun RegistrationPage(modifier: Modifier = Modifier) {
                 )
 
                 //Campo dedicato alla scelta del peso
-                AppTextField(
+                ATextField(
                     state = weight,
                     label = stringResource(R.string.weight_label),
                     placeholder = stringResource(R.string.weight_placeholder),
