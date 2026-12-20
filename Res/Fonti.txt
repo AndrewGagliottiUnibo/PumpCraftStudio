@@ -12,17 +12,15 @@
 
 - Password da 11/2026: https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedSecureTextField.composable
 
-- Null safety (?., ?:, let): https://kotlinlang.org/docs/null-safety.html
+- Null safety: https://kotlinlang.org/docs/null-safety.html
 
-- Configure text fields (state-based, TextFieldState: https://developer.android.com/develop/ui/compose/text/user-input
+- Configure text fields: https://developer.android.com/develop/ui/compose/text/user-input
 
 - TextFieldState (riferimento API): https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/input/TextFieldState
 
-- OutlinedTextField, TextField (readOnly, placeholder, trailingIcon):
+- OutlinedTextField, TextField:
 	https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedTextField.composable
 	https://developer.android.com/reference/kotlin/androidx/compose/material3/TextField.composable
-
-- Best practices (remember con chiavi): https://developer.android.com/develop/ui/compose/performance/bestpractices
 
 - Accessibilità, API defaults (contentDescription): https://developer.android.com/develop/ui/compose/accessibility/api-defaults
 
@@ -40,3 +38,9 @@
 - Formattazione di stringhe: https://developer.android.com/guide/topics/resources/string-resource?hl=it#formatting-strings
 
 - Pager: https://developer.android.com/develop/ui/compose/layouts/pager
+
+- Navigation: https://developer.android.com/guide/navigation
+	https://developer.android.com/guide/navigation/design/type-safety
+
+
+- Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
