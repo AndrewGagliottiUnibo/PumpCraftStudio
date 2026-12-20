@@ -49,6 +49,11 @@
     <string name="complete_profile_google">Accesso effettuato con Google</string>
     <string name="complete_profile_button">Continua</string>
 
+    <!-- Tutorial -->
+    <string name="tutorial_skip">Salta</string>
+    <string name="tutorial_next">Avanti</string>
+    <string name="tutorial_start">Inizia</string>
+
     <!-- Textfield strings -->
     <string name="email_label">E-mail</string>
     <string name="email_placeholder">nome@esempio.com</string>
