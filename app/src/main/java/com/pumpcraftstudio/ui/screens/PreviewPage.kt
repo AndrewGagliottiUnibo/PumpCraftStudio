@@ -31,7 +31,7 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 fun PreviewPage(
     onFinish: () -> Unit,
     modifier: Modifier = Modifier
- ) {
+) {
     //Conteggio delle pagine: lo segno qui e nel caso in cui in futuro si vogliano cambiare o
     //aggiungere schermate di tutorial
     val current = 0
@@ -61,7 +61,8 @@ fun PreviewPage(
 
         //Per testing
         Box(
-            modifier = Modifier.size(260.dp)
+            modifier = Modifier
+                .size(260.dp)
                 .background(
                     color = MaterialTheme.colorScheme.primaryContainer,
                     shape = CircleShape
@@ -82,15 +83,22 @@ fun PreviewPage(
                 //Sezione dei puntini: spaghetti code ma funziona, quindi ok
                 Box(
                     modifier = Modifier
-                        .size(width =
-                                if(isActive) { 24.dp }
-                            else { 8.dp },
+                        .size(
+                            width =
+                                if (isActive) {
+                                    24.dp
+                                } else {
+                                    8.dp
+                                },
                             height = 8.dp
                         )
                         .background(
                             color =
-                                if (isActive) { MaterialTheme.colorScheme.primary }
-                            else { MaterialTheme.colorScheme.outlineVariant },
+                                if (isActive) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
                             shape = CircleShape
                         )
                 )
