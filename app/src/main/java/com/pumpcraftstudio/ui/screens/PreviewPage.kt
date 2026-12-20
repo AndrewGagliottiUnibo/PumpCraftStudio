@@ -80,7 +80,7 @@ fun PreviewPage(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.weight(1f)
-            //page è la variabile che dice
+            //page è la variabile del parametro lambda che rappresenta la pagina corrente
         ) { page ->
             //Contenuto del pager con le sue regole
             Column(
@@ -176,7 +176,7 @@ fun PreviewPage(
                     onFinish()
                 } else {
                     //Uso una coroutine perché le funzioni di animazione sono di tipo suspend e
-                    //possono bloccare l'app, andorid non ti permette di usarle dentro un onClick()
+                    //possono bloccare l'app, android non ti permette di usarle dentro un onClick()
                     scope.launch {
                         pagerState.animateScrollToPage(pagerState.currentPage + 1)
                     }
