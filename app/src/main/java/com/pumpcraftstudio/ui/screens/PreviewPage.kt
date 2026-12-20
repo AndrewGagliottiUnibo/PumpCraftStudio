@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,6 +67,35 @@ fun PreviewPage(
                     shape = CircleShape
                 )
         )
+
+        //Spazio che distanzia il contenuto dall centro, isolando la card con i tutorial
+        Spacer(modifier = Modifier.weight(1f))
+
+        //Indicatore della pagina di tutorial: schema puntini con quello della pagina in evidenza
+        //più colorato e grande
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+        ) {
+            repeat(pages) { index ->
+                val isActive = index == current
+
+                //Sezione dei puntini: spaghetti code ma funziona, quindi ok
+                Box(
+                    modifier = Modifier
+                        .size(width =
+                                if(isActive) { 24.dp }
+                            else { 8.dp },
+                            height = 8.dp
+                        )
+                        .background(
+                            color =
+                                if (isActive) { MaterialTheme.colorScheme.primary }
+                            else { MaterialTheme.colorScheme.outlineVariant },
+                            shape = CircleShape
+                        )
+                )
+            }
+        }
 
         AFilledButton(
             text = stringResource(R.string.tutorial_next),
