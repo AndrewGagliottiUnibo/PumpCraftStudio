@@ -34,3 +34,7 @@
 
 - SplashScreen: https://developer.android.com/develop/ui/views/launch/splash-screen?hl=it
 	https://www.youtube.com/watch?v=bvQym_hszeI
+
+- Personalizzazione icone: https://developer.android.com/studio/write/create-app-icons?hl=it
+
+- Formattazione di stringhe: https://developer.android.com/guide/topics/resources/string-resource?hl=it#formatting-strings
