@@ -80,12 +80,13 @@ fun PreviewPage(
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.weight(1f)
+            //page è la variabile che dice
         ) { page ->
             //Contenuto del pager con le sue regole
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.md, Alignment.CenterVertically)
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxl, Alignment.CenterVertically)
             ) {
                 //Sfondo delle illustrazioni del tutorial
                 Box(
@@ -174,6 +175,8 @@ fun PreviewPage(
                 if (isLast) {
                     onFinish()
                 } else {
+                    //Uso una coroutine perché le funzioni di animazione sono di tipo suspend e
+                    //possono bloccare l'app, andorid non ti permette di usarle dentro un onClick()
                     scope.launch {
                         pagerState.animateScrollToPage(pagerState.currentPage + 1)
                     }
