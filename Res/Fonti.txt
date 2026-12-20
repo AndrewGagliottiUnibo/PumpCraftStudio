@@ -38,3 +38,5 @@
 - Personalizzazione icone: https://developer.android.com/studio/write/create-app-icons?hl=it
 
 - Formattazione di stringhe: https://developer.android.com/guide/topics/resources/string-resource?hl=it#formatting-strings
+
+- Pager: https://developer.android.com/develop/ui/compose/layouts/pager
