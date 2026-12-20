@@ -29,6 +29,7 @@ import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import kotlinx.coroutines.launch
 
 //Pagina del tutorial dell'app in cui si mostrano le funzioni e le caratteristiche principali
 @Composable
@@ -159,8 +160,25 @@ fun PreviewPage(
 
         //Bottone avanzamento del tutorial
         AFilledButton(
-            text = stringResource(R.string.tutorial_next),
-            onClick = { /* TODO Avanzamento pagina */ },
+            //Testo del bottone dinamico in base alla pagina del tutorial
+            text = stringResource(
+                if (isLast) {
+                    R.string.tutorial_start
+                } else {
+                    R.string.tutorial_next
+
+                }
+            ),
+            //Comportamento dinamico in base alla pagina del tutorial
+            onClick = {
+                if (isLast) {
+                    onFinish()
+                } else {
+                    scope.launch {
+                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth()
         )
     }
