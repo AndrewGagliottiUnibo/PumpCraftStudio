@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
@@ -69,6 +71,33 @@ fun PreviewPage(
                 )
         )
 
+        //Testi del tutorial che spiegano come funziona la app
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
+        ) {
+            //Numero pagina
+            Text(
+                text = stringResource(R.string.tutorial_step, current + 1, pages),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            //Titolo del tutorial
+            Text(
+                text = stringResource(R.string.tutorial_1_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
+            //Testo del tutorial
+            Text(
+                text = stringResource(R.string.tutorial_1_text),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
+        }
+
         //Spazio che distanzia il contenuto dall centro, isolando la card con i tutorial
         Spacer(modifier = Modifier.weight(1f))
 
@@ -105,6 +134,7 @@ fun PreviewPage(
             }
         }
 
+        //Bottone avanzamento del tutorial
         AFilledButton(
             text = stringResource(R.string.tutorial_next),
             onClick = { /* TODO Avanzamento pagina */ },
