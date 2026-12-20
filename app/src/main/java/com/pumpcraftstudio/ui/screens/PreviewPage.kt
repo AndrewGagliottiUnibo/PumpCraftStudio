@@ -93,7 +93,7 @@ fun PreviewPage(
             Text(
                 text = stringResource(R.string.tutorial_1_text),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
             )
         }
