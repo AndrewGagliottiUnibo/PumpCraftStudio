@@ -167,7 +167,6 @@ fun PreviewPage(
                     R.string.tutorial_start
                 } else {
                     R.string.tutorial_next
-
                 }
             ),
             //Comportamento dinamico in base alla pagina del tutorial
