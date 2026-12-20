@@ -1,6 +1,7 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -47,6 +49,13 @@ fun PreviewPage(
         R.string.tutorial_1_text,
         R.string.tutorial_2_text,
         R.string.tutorial_3_text
+    )
+
+    //Variabili per le immagini del tutorial, android poi le carica autonomamente a seconda del tema
+    val images = listOf(
+        R.drawable.tutorial_1,
+        R.drawable.tutorial_2,
+        R.drawable.tutorial_3
     )
 
     //Implementando HorizontalPager per lo scorrimento del tutorial, devo tenere traccia dello stato
@@ -82,21 +91,22 @@ fun PreviewPage(
             modifier = Modifier.weight(1f)
             //page è la variabile del parametro lambda che rappresenta la pagina corrente
         ) { page ->
+
             //Contenuto del pager con le sue regole
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.xxl, Alignment.CenterVertically)
             ) {
-                //Sfondo delle illustrazioni del tutorial
-                Box(
-                    modifier = Modifier
-                        .size(260.dp)
-                        .background(
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            shape = CircleShape
-                        )
+                //Immagini di illustrazione del tutorial: la descrizione della immagine è nulla
+                //perché sono immagini decorative e la spiegazione comunque è già presente
+                //testualmente
+                Image(
+                    painter = painterResource(images[page]),
+                    contentDescription = null,
+                    modifier = Modifier.size(260.dp)
                 )
+
                 //Testi del tutorial che spiegano come funziona la app
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
