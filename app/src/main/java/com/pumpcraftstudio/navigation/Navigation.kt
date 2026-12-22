@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.pumpcraftstudio.ui.screens.PreviewPage
 import kotlinx.serialization.Serializable
 
 //Per la navigazione, uso un object per tutorial e login perché nel ciclo di vita della app sono
@@ -32,6 +33,19 @@ fun AppNavHost(
         modifier = modifier
     ) {
         //Tutorial
+        composable<TutorialRoute> {
+            PreviewPage(
+                onFinish = {
+                    //Finito il tutorial, si passa al login
+                    navController.navigate(LoginRoute) {
+                        //Una volta visualizzato il tutorial, viene rimosso dalla pila di schermate
+                        //presenti perché al primo avvio deve essere visualizzato solo e soltanto
+                        //una volta. Premere indietro da Login chiuderà l'applicazione.
+                        popUpTo<TutorialRoute> { inclusive = true }
+                    }
+                }
+            )
+        }
 
         //Login
         composable<LoginRoute> { LoginRoute }
