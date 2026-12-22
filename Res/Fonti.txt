@@ -13,7 +13,6 @@
 - Password da 11/2026: https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedSecureTextField.composable
 
 - Null safety: https://kotlinlang.org/docs/null-safety.html
-	https://developer.android.com/guide/navigation/design/type-safety?hl=it
 
 - Configure text fields: https://developer.android.com/develop/ui/compose/text/user-input
 
@@ -42,8 +41,6 @@
 
 - Navigation: https://developer.android.com/guide/navigation
 	https://developer.android.com/guide/navigation/design/type-safety
-
-- Navigation: https://developer.android.com/develop/ui/views/launch/splash-screen?hl=it
 	https://developer.android.com/develop/ui/views/launch/splash-screen/migrate?hl=it
 	https://developer.android.com/develop/ui/compose/components/app-bars?hl=it
 	https://developer.android.com/guide/navigation/backstack?hl=it
@@ -51,6 +48,7 @@
 	https://developer.android.com/jetpack/androidx/releases/navigation?hl=it
 	https://developer.android.com/guide/navigation/use-graph/pass-data?hl=it
 	https://developer.android.com/topic/libraries/architecture/coroutines?hl=it#lifecyclescope
+	https://developer.android.com/guide/navigation/design/type-safety?hl=it
 
 - Datastore: https://developer.android.com/topic/libraries/architecture/datastore?hl=it
 	https://developer.android.com/kotlin/flow
