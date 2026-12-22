@@ -2,6 +2,7 @@ package com.pumpcraftstudio.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,7 +24,7 @@ object TutorialRoute
 @Serializable
 object LoginRoute
 
-//Pagina di Login
+//Pagina di Registrazione
 @Serializable
 object RegistrationRoute
 
@@ -40,14 +41,18 @@ data class CompleteProfileRoute(
 //Creo la mappa di navigazione
 @Composable
 fun AppNavHost(
-    modifier: Modifier = Modifier,
-    navController: NavHostController = rememberNavController()
+    //La prima schermata la si decide in base al contenuto di Datastore
+    startDestination: Any,
+    //Se il tutorial è finito, si salva il completamento così non si ripete ad ogni avvio
+    onTutorialFinished: () -> Unit,
+modifier: Modifier = Modifier,
+navController: NavHostController = rememberNavController()
 ) {
     //NavHost che si occupa della gestione delle schermate e tiene traccia della pila di queste
     NavHost(
         navController = navController,
         //Prima schermata
-        startDestination = TutorialRoute,
+        startDestination = startDestination,
         modifier = modifier
     ) {
         //Tutorial
@@ -55,11 +60,11 @@ fun AppNavHost(
             PreviewPage(
                 onFinish = {
                     //Finito il tutorial, si passa al login
+                    onTutorialFinished()
                     navController.navigate(LoginRoute) {
                         //Una volta visualizzato il tutorial, viene rimosso dalla pila di schermate
                         //presenti perché al primo avvio deve essere visualizzato solo e soltanto
                         //una volta. Premere indietro da Login chiuderà l'applicazione.
-                        // TODO ciclo di vita in cui non compare più se non dalle impostazioni
                         popUpTo<TutorialRoute> { inclusive = true }
                     }
                 }
