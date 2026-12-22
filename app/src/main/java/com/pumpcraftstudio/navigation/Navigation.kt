@@ -2,7 +2,6 @@ package com.pumpcraftstudio.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -45,8 +44,8 @@ fun AppNavHost(
     startDestination: Any,
     //Se il tutorial è finito, si salva il completamento così non si ripete ad ogni avvio
     onTutorialFinished: () -> Unit,
-modifier: Modifier = Modifier,
-navController: NavHostController = rememberNavController()
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController()
 ) {
     //NavHost che si occupa della gestione delle schermate e tiene traccia della pila di queste
     NavHost(
@@ -59,7 +58,7 @@ navController: NavHostController = rememberNavController()
         composable<TutorialRoute> {
             PreviewPage(
                 onFinish = {
-                    //Finito il tutorial, si passa al login
+                    //Finito il tutorial, si passa al login, salva lo stato
                     onTutorialFinished()
                     navController.navigate(LoginRoute) {
                         //Una volta visualizzato il tutorial, viene rimosso dalla pila di schermate
