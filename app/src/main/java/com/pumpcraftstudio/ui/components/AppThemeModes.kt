@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.DarkOutlineVariant
+import com.pumpcraftstudio.ui.theme.DarkPrimary
+import com.pumpcraftstudio.ui.theme.DarkSurface
 import com.pumpcraftstudio.ui.theme.LightOutlineVariant
 import com.pumpcraftstudio.ui.theme.LightPrimary
 import com.pumpcraftstudio.ui.theme.LightSurface
@@ -32,12 +35,12 @@ import com.pumpcraftstudio.ui.theme.LightSurface
 private val optionPadding = 10.dp
 private val previewHeight = 64.dp
 private val previewLineTop = 10.dp
-private val previeLineGap = 5.dp
+private val previewLineGap = 5.dp
 private val previewLineHeight = 7.dp
 private val previewLineRadius = 4.dp
 
 //Larghezza delle righe dell'anteprima delle modalità dei temi
-private val previewLineWidth = listOf(29.dp, 36.dp, 18.dp)
+private val previewLinesWidth = listOf(29.dp, 36.dp, 18.dp)
 
 //Scelta della modalità del sistema
 @Composable
@@ -46,6 +49,7 @@ fun AModeOption(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    //FF - Light mode, VV - Dark Mode, FV - Sistema
     isLeftDark: Boolean = false,
     isRightDark: Boolean = false
 ) {
@@ -69,7 +73,8 @@ fun AModeOption(
                 },
                 shape = MaterialTheme.shapes.large
             )
-            //La card è selezionabile in tutta la sua grandezza
+            //La card è selezionabile in tutta la sua grandezza, quindi in tutto il suo contenuto
+            //é interattiva
             .selectable(
                 selected = isSelected,
                 onClick = onClick,
@@ -117,41 +122,49 @@ private fun HalfPreview(
     endPadding: Dp,
     modifier: Modifier = Modifier
 ) {
-    val surface = ,
+    val surface = if (isDark) {
+        DarkSurface
+    } else {
+        LightSurface
+    }
+    val primaryPreviewColor = if (isDark) {
+        DarkPrimary
+    } else {
+        LightPrimary
+    }
+    val linePreviewColor = if (isDark) {
+        DarkOutlineVariant
+    } else {
+        LightOutlineVariant
+    }
 
-        //Sezione dimostrativa dei colori del tema
-        Column(
-            modifier = modifier
-                .fillMaxHeight()
-                .background(surface)
-                .padding(
-                    start = startPadding,
-                    end = endPadding,
-                    top = previewLineTop
-                ),
-            verticalArrangement = Arrangement.spacedBy(previeLineGap)
-        ) {
-            //Dimostrazioni dei colori - TODO
+    //Sezione dimostrativa dei colori del tema
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .background(color = surface)
+            .padding(
+                start = startPadding,
+                end = endPadding,
+                top = previewLineTop
+            ),
+        verticalArrangement = Arrangement.spacedBy(previewLineGap)
+    ) {
+        //Dimostrazioni dei colori della modalità del tema, la prima è ben in risalto, le altre sono
+        //grigie o comunque più scure
+        previewLinesWidth.forEachIndexed { index, width ->
             Box(
                 Modifier
-                    .size(width = 29.dp, height = 7.dp)
-                    .background(LightPrimary, RoundedCornerShape(4.dp))
-            )
-            Box(
-                Modifier
-                    .size(width = 36.dp, height = 7.dp)
+                    .size(width = width, height = previewLineHeight)
                     .background(
-                        LightOutlineVariant,
-                        RoundedCornerShape(4.dp)
-                    )
-            )
-            Box(
-                Modifier
-                    .size(width = 18.dp, height = 7.dp)
-                    .background(
-                        LightOutlineVariant,
-                        RoundedCornerShape(4.dp)
+                        color = if (index == 0) {
+                            primaryPreviewColor
+                        } else {
+                            linePreviewColor
+                        },
+                        shape = RoundedCornerShape(previewLineRadius)
                     )
             )
         }
+    }
 }
