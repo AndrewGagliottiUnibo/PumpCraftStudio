@@ -56,3 +56,5 @@
 
 
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
+	https://kotlinlang.org/docs/coding-conventions.html#names-for-test-methods
+	https://developer.android.com/develop/ui/compose/accessibility/semantics
