@@ -41,6 +41,7 @@ import com.pumpcraftstudio.ui.components.ALegalText
 import com.pumpcraftstudio.ui.components.AProfilePhoto
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextField
+import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
@@ -78,8 +79,7 @@ fun CompleteProfilePage(
         AHeader(
             title = stringResource(R.string.complete_profile_title),
             subtitle = stringResource(R.string.complete_profile_subtitle),
-            modifier = Modifier.fillMaxWidth(),
-            hasDivider = true
+            modifier = Modifier.fillMaxWidth()
         )
 
         //Mostro poi una piccola card che riporta quale account Google l'utente ha usato per
@@ -94,7 +94,7 @@ fun CompleteProfilePage(
                     shape = MaterialTheme.shapes.medium
                 )
                 .border(
-                    width = 1.dp,
+                    width = BorderSizes.normal,
                     color = MaterialTheme.colorScheme.outlineVariant,
                     shape = MaterialTheme.shapes.medium
                 )

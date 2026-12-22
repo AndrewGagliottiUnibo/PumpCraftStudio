@@ -33,8 +33,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.structure.IconSizes
 import com.pumpcraftstudio.ui.structure.Spacing
 import java.time.Instant
 import java.time.ZoneOffset
@@ -119,7 +119,7 @@ fun APasswordField(
                             } else {
                                 stringResource(R.string.password_hide)
                             },
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(IconSizes.small)
                     )
                 }
             },
@@ -183,7 +183,7 @@ fun ADateField(
                 Icon(
                     painter = painterResource(R.drawable.ic_calendar),
                     contentDescription = stringResource(R.string.date_picker_open),
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(IconSizes.small)
                 )
             }
         }
@@ -259,7 +259,7 @@ private fun FieldIcon(@DrawableRes icon: Int) {
     Icon(
         painter = painterResource(icon),
         contentDescription = null,
-        modifier = Modifier.size(20.dp)
+        modifier = Modifier.size(IconSizes.small)
     )
 }
 

@@ -77,8 +77,7 @@ fun RegistrationPage(
         AHeader(
             title = stringResource(R.string.registration_title),
             subtitle = stringResource(R.string.registration_subtitle),
-            modifier = Modifier.fillMaxWidth(),
-            hasDivider = true
+            modifier = Modifier.fillMaxWidth()
         )
 
         //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata

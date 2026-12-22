@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pumpcraftstudio.ui.structure.BorderSizes
+import com.pumpcraftstudio.ui.structure.IconSizes
 import com.pumpcraftstudio.ui.structure.Spacing
 
 //I bottoni più comuni dell'app hanno quasi tutte le stesse caratteristiche in comune - bottone
@@ -62,14 +64,17 @@ fun AOutlinedButton(
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.height(52.dp),
-        //Controlla se è interagibile o meno
+        //Controlla se è interattiva o meno
         enabled = isEnabled,
 
         //Override delle caratteristiche che material da alle icone su testo e bordo
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        border = BorderStroke(
+            BorderSizes.normal,
+            MaterialTheme.colorScheme.outlineVariant
+        )
     ) {
         //Rimando la specifica delle proprietà comuni a un'altra funzione
         ButtonProperties(text, icon, isColored)
@@ -89,11 +94,10 @@ private fun ButtonProperties(
             contentDescription = null,
             tint = if (isColored) {
                 Color.Unspecified
-            }
-            else {
+            } else {
                 LocalContentColor.current
             },
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(IconSizes.small)
         )
 
         Spacer(Modifier.width(Spacing.sm))
