@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PumpCraftStudio" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- Il tema scelto dopo lo Splashscreen -->
+    <style name="Theme.PumpCraftStudio" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Tema dello Splashscreen-->
+    <style name="Theme.PumpCraftStudio.Splash" parent="Theme.SplashScreen">
         <!--- Aggiungo qui i dettagli su come Android deve ridisegnare lo splash screen
                 non serve aggiornare il manifest -->
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_base</item>
+        <item name="postSplashScreenTheme">@style/Theme.PumpCraftStudio</item>
     </style>
 </resources>
