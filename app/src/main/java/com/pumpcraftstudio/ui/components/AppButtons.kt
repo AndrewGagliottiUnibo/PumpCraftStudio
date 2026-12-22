@@ -64,7 +64,7 @@ fun AOutlinedButton(
     OutlinedButton(
         onClick = onClick,
         modifier = modifier.height(52.dp),
-        //Controlla se è interattiva o meno
+        //Controlla se è interattivo o meno
         enabled = isEnabled,
 
         //Override delle caratteristiche che material da alle icone su testo e bordo
