@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.pumpcraftstudio.ui.screens.LoginPage
 import com.pumpcraftstudio.ui.screens.PreviewPage
+import com.pumpcraftstudio.ui.screens.RegistrationPage
 import kotlinx.serialization.Serializable
 
 //Per la navigazione, uso un object per tutorial e login perché nel ciclo di vita della app sono
@@ -55,6 +56,18 @@ fun AppNavHost(
         }
 
         //Login
-        composable<LoginRoute> { LoginPage() }
+        composable<LoginRoute> {
+            LoginPage(
+                onRegistration = { navController.navigate(RegistrationRoute) }
+            )
+        }
+
+        //Registrazione
+        composable<RegistrationRoute> {
+            RegistrationPage(
+                //Lo rimuovo dallo stack per evitare circoli viziosi, torno indietro
+                onLogin = { navController.popBackStack() }
+            )
+        }
     }
 }
