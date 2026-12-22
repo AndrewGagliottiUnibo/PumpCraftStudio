@@ -13,7 +13,6 @@ import kotlinx.serialization.Serializable
 
 //Per la navigazione, uso un object per tutorial e login perché nel ciclo di vita della app sono
 //schermate che non ricevono dei dati per poter funzionare e sono fisse nel loro funzionamento.
-
 //Tutorial al primo avvio
 @Serializable
 object TutorialRoute
@@ -25,6 +24,16 @@ object LoginRoute
 //Pagina di Login
 @Serializable
 object RegistrationRoute
+
+//Per la navigazione verso pagine che ricevono dati
+//Completa profilo - Accesso effettuato con account Google+
+@Serializable
+data class CompleteProfileRoute(
+    val email: String,
+    val firstName: String,
+    val lastName: String
+)
+
 
 //Creo la mappa di navigazione
 @Composable
