@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -12,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,10 +35,12 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.LightOutlineVariant
+import com.pumpcraftstudio.ui.theme.LightPrimary
 import com.pumpcraftstudio.ui.theme.LightSurface
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
-//Schermata di personalizzazione, in cui l'utente interagisce con temi, avatar e unità di misura
+//Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
 @Composable
 fun PersonalizationPage(
     onBack: () -> Unit,
@@ -70,7 +75,7 @@ fun PersonalizationPage(
                     top = Spacing.sm,
                     bottom = Spacing.uxl
                 ),
-            verticalArrangement = Arrangement.spacedBy(Spacing.xl)
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxl)
         ) {
             //Sezione dedicata alla modalità della app: chiaro, scuro, sistema
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
@@ -89,7 +94,7 @@ fun PersonalizationPage(
                             )
                             .border(
                                 width = 1.dp,
-                                MaterialTheme.colorScheme.outlineVariant,
+                                color = MaterialTheme.colorScheme.outlineVariant,
                                 shape = MaterialTheme.shapes.large
                             )
                             .padding(10.dp),
@@ -104,8 +109,8 @@ fun PersonalizationPage(
                                 .clip(MaterialTheme.shapes.medium)
                                 .border(
                                     width = 1.dp,
-                                    MaterialTheme.colorScheme.outlineVariant,
-                                    shape = MaterialTheme.shapes.large
+                                    color = MaterialTheme.colorScheme.outlineVariant,
+                                    shape = MaterialTheme.shapes.medium
                                 )
                         ) {
 
@@ -123,7 +128,30 @@ fun PersonalizationPage(
                                 verticalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 //Altre dimostrazioni dei colori
-
+                                Box(
+                                    Modifier
+                                        .size(width = 29.dp, height = 7.dp)
+                                        .background(
+                                            LightPrimary,
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                )
+                                Box(
+                                    Modifier
+                                        .size(width = 36.dp, height = 7.dp)
+                                        .background(
+                                            LightOutlineVariant,
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                )
+                                Box(
+                                    Modifier
+                                        .size(width = 18.dp, height = 7.dp)
+                                        .background(
+                                            LightOutlineVariant,
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                )
                             }
 
                             //Sezione destra dimostrativa dei colori del tema
@@ -140,6 +168,27 @@ fun PersonalizationPage(
                                 verticalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 //Altre dimostrazioni dei colori
+                                Box(
+                                    Modifier
+                                        .size(width = 29.dp, height = 7.dp)
+                                        .background(LightPrimary, RoundedCornerShape(4.dp))
+                                )
+                                Box(
+                                    Modifier
+                                        .size(width = 36.dp, height = 7.dp)
+                                        .background(
+                                            LightOutlineVariant,
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                )
+                                Box(
+                                    Modifier
+                                        .size(width = 18.dp, height = 7.dp)
+                                        .background(
+                                            LightOutlineVariant,
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                )
                             }
                         }
 
@@ -153,7 +202,6 @@ fun PersonalizationPage(
                 }
             }
         }
-
     }
 }
 
