@@ -31,16 +31,17 @@ import com.pumpcraftstudio.ui.theme.LightOutlineVariant
 import com.pumpcraftstudio.ui.theme.LightPrimary
 import com.pumpcraftstudio.ui.theme.LightSurface
 
-//Misure comuni della card delle modalità
-private val optionPadding = 10.dp
-private val previewHeight = 64.dp
-private val previewLineTop = 10.dp
-private val previewLineGap = 5.dp
-private val previewLineHeight = 7.dp
-private val previewLineRadius = 4.dp
+//Misure comuni della card delle modalità, sono considerate costanti di Compose, quindi si possono
+//scrivere in maiuscolo oppure in Pascal Case.
+private val OptionPadding = 10.dp
+private val PreviewHeight = 64.dp
+private val PreviewLineTop = 10.dp
+private val PreviewLineGap = 5.dp
+private val PreviewLineHeight = 7.dp
+private val PreviewLineRadius = 4.dp
 
 //Larghezza delle righe dell'anteprima delle modalità dei temi
-private val previewLinesWidth = listOf(29.dp, 36.dp, 18.dp)
+private val PreviewLinesWidth = listOf(29.dp, 36.dp, 18.dp)
 
 //Scelta della modalità del sistema
 @Composable
@@ -80,7 +81,7 @@ fun AModeOption(
                 onClick = onClick,
                 role = Role.RadioButton
             )
-            .padding(optionPadding),
+            .padding(OptionPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.sm)
     ) {
@@ -89,7 +90,7 @@ fun AModeOption(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(previewHeight)
+                .height(PreviewHeight)
                 .clip(MaterialTheme.shapes.medium)
                 .border(
                     width = BorderSizes.normal,
@@ -98,10 +99,20 @@ fun AModeOption(
                 )
         ) {
             //Metà del testo a sinistra
-
+            HalfPreview(
+                isDark = isLeftDark,
+                startPadding = Spacing.sm,
+                endPadding = Spacing.xs,
+                modifier = Modifier.weight(1f)
+            )
 
             //Metà del testo a destra
-
+            HalfPreview(
+                isDark = isRightDark,
+                startPadding = Spacing.sm,
+                endPadding = Spacing.xs,
+                modifier = Modifier.weight(1f)
+            )
         }
 
         //Nome della rispettiva modalità
@@ -146,23 +157,23 @@ private fun HalfPreview(
             .padding(
                 start = startPadding,
                 end = endPadding,
-                top = previewLineTop
+                top = PreviewLineTop
             ),
-        verticalArrangement = Arrangement.spacedBy(previewLineGap)
+        verticalArrangement = Arrangement.spacedBy(PreviewLineGap)
     ) {
         //Dimostrazioni dei colori della modalità del tema, la prima è ben in risalto, le altre sono
         //grigie o comunque più scure
-        previewLinesWidth.forEachIndexed { index, width ->
+        PreviewLinesWidth.forEachIndexed { index, width ->
             Box(
                 Modifier
-                    .size(width = width, height = previewLineHeight)
+                    .size(width = width, height = PreviewLineHeight)
                     .background(
                         color = if (index == 0) {
                             primaryPreviewColor
                         } else {
                             linePreviewColor
                         },
-                        shape = RoundedCornerShape(previewLineRadius)
+                        shape = RoundedCornerShape(PreviewLineRadius)
                     )
             )
         }
