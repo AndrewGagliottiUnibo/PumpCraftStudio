@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
 
     //La prima schermata dell'app è inizialmente nulla perché non si sa ancora cosa bisogna caricare
-    //sarà poi datastore ha dare l'indicazione e Compose richiama automaticamente la pagina corretta
+    //sarà poi datastore a dare l'indicazione e Compose richiama automaticamente la pagina corretta
     //tramite setContent.
     private var startDestination by mutableStateOf<Any?>(null)
 
