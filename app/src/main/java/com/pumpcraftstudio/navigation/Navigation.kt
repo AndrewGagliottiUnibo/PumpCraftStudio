@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 //schermate che non ricevono dei dati per poter funzionare e sono fisse nel loro funzionamento.
 //Tutorial al primo avvio
 @Serializable
-object TutorialRoute
+object PreviewRoute
 
 //Pagina di Login
 @Serializable
@@ -43,7 +43,7 @@ fun AppNavHost(
     //La prima schermata la si decide in base al contenuto di Datastore
     startDestination: Any,
     //Se il tutorial è finito, si salva il completamento così non si ripete ad ogni avvio
-    onTutorialFinished: () -> Unit,
+    onPreviewFinished: () -> Unit,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
@@ -55,16 +55,16 @@ fun AppNavHost(
         modifier = modifier
     ) {
         //Tutorial
-        composable<TutorialRoute> {
+        composable<PreviewRoute> {
             PreviewPage(
                 onFinish = {
                     //Finito il tutorial, si passa al login, salva lo stato
-                    onTutorialFinished()
+                    onPreviewFinished()
                     navController.navigate(LoginRoute) {
                         //Una volta visualizzato il tutorial, viene rimosso dalla pila di schermate
                         //presenti perché al primo avvio deve essere visualizzato solo e soltanto
                         //una volta. Premere indietro da Login chiuderà l'applicazione.
-                        popUpTo<TutorialRoute> { inclusive = true }
+                        popUpTo<PreviewRoute> { inclusive = true }
                     }
                 }
             )

@@ -16,7 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.pumpcraftstudio.data.UserPreferences
 import com.pumpcraftstudio.navigation.AppNavHost
 import com.pumpcraftstudio.navigation.LoginRoute
-import com.pumpcraftstudio.navigation.TutorialRoute
+import com.pumpcraftstudio.navigation.PreviewRoute
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                 if (tutorialSeen) {
                     LoginRoute
                 } else {
-                    TutorialRoute
+                    PreviewRoute
                 }
         }
 
@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
                     startDestination?.let { start ->
                         AppNavHost(
                             startDestination = start,
-                            onTutorialFinished = {
+                            onPreviewFinished = {
                                 lifecycleScope.launch { preferences.setTutorialSeen() }
                             },
                             modifier = Modifier.padding(innerPadding)
