@@ -16,6 +16,7 @@ object Spacing {
 }
 
 object Margin {
+    val topBar = 20.dp
     val top = 56.dp
     val bar = 120.dp
 }
