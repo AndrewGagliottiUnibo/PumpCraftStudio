@@ -17,14 +17,14 @@ class UserPreferences(private val context: Context) {
     private val tutorialSeenKey = booleanPreferencesKey("tutorial_seen")
 
     //Il Flow mi permette di tenere traccia se il tutorial è stato o meno visto
-    val tutorialSeen: Flow<Boolean> = context.datastore.data.map {
-        preferences -> preferences[tutorialSeenKey] ?: false
+    val tutorialSeen: Flow<Boolean> = context.datastore.data.map { preferences ->
+        preferences[tutorialSeenKey] ?: false
     }
 
     //Tutorial segnato come visto, visibile poi solo dalle impostazioni
     suspend fun setTutorialSeen() {
-        context.datastore.edit {
-            settings -> settings[tutorialSeenKey] = true
+        context.datastore.edit { settings ->
+            settings[tutorialSeenKey] = true
         }
     }
 }
