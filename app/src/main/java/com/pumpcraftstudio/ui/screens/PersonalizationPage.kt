@@ -123,7 +123,7 @@ fun PersonalizationPage(
                                 verticalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 //Altre dimostrazioni dei colori
-                                
+
                             }
 
                             //Sezione destra dimostrativa dei colori del tema
@@ -141,8 +141,14 @@ fun PersonalizationPage(
                             ) {
                                 //Altre dimostrazioni dei colori
                             }
-
                         }
+
+                        //Nome della rispettiva modalità
+                        Text(
+                            text = stringResource(R.string.mode_light),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             }
