@@ -1,0 +1,39 @@
+package com.pumpcraftstudio.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import kotlinx.serialization.Serializable
+
+//Per la navigazione, uso un object per tutorial e login perché nel ciclo di vita della app sono
+//schermate che non ricevono dei dati per poter funzionare e sono fisse nel loro funzionamento.
+
+//Tutorial al primo avvio
+@Serializable
+object TutorialRoute
+
+//Pagina di Login
+@Serializable
+object LoginRoute
+
+//Creo la mappa di navigazione
+@Composable
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController()
+) {
+    //NavHost che si occupa della gestione delle schermate e tiene traccia della pila di queste
+    NavHost(
+        navController = navController,
+        startDestination = TutorialRoute,
+        modifier = modifier
+    ) {
+        //Tutorial
+
+        //Login
+        composable<LoginRoute> { LoginRoute }
+    }
+}
