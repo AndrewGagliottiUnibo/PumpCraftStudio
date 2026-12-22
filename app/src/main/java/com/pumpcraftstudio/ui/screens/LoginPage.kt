@@ -31,8 +31,8 @@ import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AHeader
 import com.pumpcraftstudio.ui.components.ALinkedTextButton
 import com.pumpcraftstudio.ui.components.AOutlinedButton
-import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.APasswordField
+import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -41,6 +41,7 @@ import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 @Composable
 fun LoginPage(
     onRegistration: () -> Unit,
+    onGoogleLogin: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -144,7 +145,7 @@ fun LoginPage(
             //Login button per gli account google
             AOutlinedButton(
                 text = stringResource(R.string.login_google),
-                onClick = { /* TODO Accesso con Google */ },
+                onClick = onGoogleLogin,
                 modifier = Modifier.fillMaxWidth(),
                 icon = R.drawable.ic_google,
                 isColored = true
@@ -171,7 +172,7 @@ fun LoginPage(
 private fun LoginScreenPreview() {
     PumpCraftStudioTheme {
         Surface {
-            LoginPage(onRegistration = { })
+            LoginPage(onRegistration = { }, onGoogleLogin = { })
         }
     }
 }
