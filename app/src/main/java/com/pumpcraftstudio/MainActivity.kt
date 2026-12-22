@@ -35,8 +35,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        //Lo Splashscreen rimane attiva fino a quando non si sa quale schermata deve essere
+        //Lo Splashscreen rimane attivo fino a quando non si sa quale schermata deve essere
         //caricata, si aspetta quindi il datastore
+        splashScreen.setKeepOnScreenCondition { startDestination == null }
         val preferences = UserPreferences(applicationContext)
 
         //Controllo se nel datastore il tutorial è stato letto
