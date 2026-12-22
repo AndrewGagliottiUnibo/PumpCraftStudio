@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.pumpcraftstudio.ui.screens.LoginPage
 import com.pumpcraftstudio.ui.screens.PreviewPage
 import kotlinx.serialization.Serializable
 
@@ -48,6 +49,6 @@ fun AppNavHost(
         }
 
         //Login
-        composable<LoginRoute> { LoginRoute }
+        composable<LoginRoute> { LoginPage() }
     }
 }
