@@ -21,6 +21,10 @@ object TutorialRoute
 @Serializable
 object LoginRoute
 
+//Pagina di Login
+@Serializable
+object RegistrationRoute
+
 //Creo la mappa di navigazione
 @Composable
 fun AppNavHost(
@@ -30,6 +34,7 @@ fun AppNavHost(
     //NavHost che si occupa della gestione delle schermate e tiene traccia della pila di queste
     NavHost(
         navController = navController,
+        //Prima schermata
         startDestination = TutorialRoute,
         modifier = modifier
     ) {
@@ -42,6 +47,7 @@ fun AppNavHost(
                         //Una volta visualizzato il tutorial, viene rimosso dalla pila di schermate
                         //presenti perché al primo avvio deve essere visualizzato solo e soltanto
                         //una volta. Premere indietro da Login chiuderà l'applicazione.
+                        // TODO ciclo di vita in cui non compare più se non dalle impostazioni
                         popUpTo<TutorialRoute> { inclusive = true }
                     }
                 }
