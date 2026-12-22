@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,6 +23,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,6 +32,7 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.LightSurface
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, avatar e unità di misura
@@ -60,7 +64,12 @@ fun PersonalizationPage(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.sm, bottom = Spacing.uxl),
+                .padding(
+                    start = Spacing.xl,
+                    end = Spacing.xl,
+                    top = Spacing.sm,
+                    bottom = Spacing.uxl
+                ),
             verticalArrangement = Arrangement.spacedBy(Spacing.xl)
         ) {
             //Sezione dedicata alla modalità della app: chiaro, scuro, sistema
@@ -89,8 +98,51 @@ fun PersonalizationPage(
                     ) {
                         //Card illustrativa dei colori della modalità, mostrato come anteprima
                         Row(
-                            
-                        ) { }
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(64.dp)
+                                .clip(MaterialTheme.shapes.medium)
+                                .border(
+                                    width = 1.dp,
+                                    MaterialTheme.colorScheme.outlineVariant,
+                                    shape = MaterialTheme.shapes.large
+                                )
+                        ) {
+
+                            //Sezione sinistra dimostrativa dei colori del tema
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .background(LightSurface)
+                                    .padding(
+                                        start = Spacing.sm,
+                                        end = Spacing.xs,
+                                        top = 10.dp
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                //Altre dimostrazioni dei colori
+                                
+                            }
+
+                            //Sezione destra dimostrativa dei colori del tema
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .background(LightSurface)
+                                    .padding(
+                                        start = Spacing.xs,
+                                        end = Spacing.sm,
+                                        top = 10.dp
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                //Altre dimostrazioni dei colori
+                            }
+
+                        }
                     }
                 }
             }
