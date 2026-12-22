@@ -39,7 +39,10 @@ import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 @Composable
-fun LoginPage(modifier: Modifier = Modifier) {
+fun LoginPage(
+    onRegistration: () -> Unit,
+    modifier: Modifier = Modifier
+) {
 
     //Variabili usate per il login
     val email = rememberTextFieldState()
@@ -154,7 +157,8 @@ fun LoginPage(modifier: Modifier = Modifier) {
             ALinkedTextButton(
                 text = stringResource(R.string.login_no_account),
                 link = stringResource(R.string.login_register),
-                linkClick = {/* TODO registrazione in locale */ },
+                //Route alla registrazione
+                linkClick = onRegistration,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -167,7 +171,7 @@ fun LoginPage(modifier: Modifier = Modifier) {
 private fun LoginScreenPreview() {
     PumpCraftStudioTheme {
         Surface {
-            LoginPage()
+            LoginPage(onRegistration = { })
         }
     }
 }
