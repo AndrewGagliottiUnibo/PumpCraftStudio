@@ -109,8 +109,8 @@ fun AModeOption(
             //Metà del testo a destra
             HalfPreview(
                 isDark = isRightDark,
-                startPadding = Spacing.sm,
-                endPadding = Spacing.xs,
+                startPadding = Spacing.xs,
+                endPadding = Spacing.sm,
                 modifier = Modifier.weight(1f)
             )
         }
