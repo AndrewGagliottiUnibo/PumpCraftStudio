@@ -6,6 +6,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.pumpcraftstudio.ui.screens.CompleteProfilePage
 import com.pumpcraftstudio.ui.screens.LoginPage
 import com.pumpcraftstudio.ui.screens.PreviewPage
 import com.pumpcraftstudio.ui.screens.RegistrationPage
@@ -67,7 +69,17 @@ fun AppNavHost(
         //Login
         composable<LoginRoute> {
             LoginPage(
-                onRegistration = { navController.navigate(RegistrationRoute) }
+                onRegistration = { navController.navigate(RegistrationRoute) },
+                onGoogleLogin = {
+                    navController.navigate(
+                        /* TODO Login reale con Google da implementare */
+                        CompleteProfileRoute(
+                            email = "test@gmail.com",
+                            firstName = "Mario",
+                            lastName = "Rossi"
+                        )
+                    )
+                }
             )
         }
 
@@ -76,6 +88,17 @@ fun AppNavHost(
             RegistrationPage(
                 //Lo rimuovo dallo stack per evitare circoli viziosi, torno indietro
                 onLogin = { navController.popBackStack() }
+            )
+        }
+
+        //Completa profilo legge i dati in ingresso e poi compone la schermata: non passo la pagina
+        //già pronta perché in caso di anomalie Android deve essere in grado di rigenerarla
+        composable<CompleteProfileRoute> { backStackEntry ->
+            val route: CompleteProfileRoute = backStackEntry.toRoute()
+            CompleteProfilePage(
+                gMail = route.email,
+                gFirstName = route.firstName,
+                gLastName = route.lastName
             )
         }
     }
