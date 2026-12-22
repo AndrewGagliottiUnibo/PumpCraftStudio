@@ -54,7 +54,7 @@
 
     <!-- Personalization page -->
     <string name="personalization_title">Personalizzazione</string>
-    <string name="personalization_mode">Modalità</string>
+    <string name="personalization_mode_title">Modalità</string>
     <string name="mode_light">Chiaro</string>
     <string name="mode_dark">Scuro</string>
     <string name="mode_system">Sistema</string>

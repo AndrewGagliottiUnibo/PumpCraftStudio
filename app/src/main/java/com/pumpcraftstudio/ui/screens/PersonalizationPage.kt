@@ -1,20 +1,34 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.ASectionTitle
+import com.pumpcraftstudio.ui.structure.Margin
+import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, avatar e unità di misura
@@ -23,8 +37,6 @@ fun PersonalizationPage(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-
-    //Colonna isolata della TopBar
     Column(modifier = modifier.fillMaxSize()) {
 
         //Top bar in cui ci sono titolo e tasto per tornare indietro
@@ -38,10 +50,52 @@ fun PersonalizationPage(
                     )
                 }
             },
-            //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity
-            windowInsets = WindowInsets(0)
-
+            //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity,
+            //qui mi limito a dare poco più spazio sopra
+            windowInsets = WindowInsets(top = Margin.topBar)
         )
+
+        //Contenuto della pagina vero e proprio
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.sm, bottom = Spacing.uxl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xl)
+        ) {
+            //Sezione dedicata alla modalità della app: chiaro, scuro, sistema
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                ASectionTitle(title = stringResource(R.string.personalization_mode_title))
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.md)
+                ) {
+                    //Card della modalità di tema
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                shape = MaterialTheme.shapes.large
+                            )
+                            .border(
+                                width = 1.dp,
+                                MaterialTheme.colorScheme.outlineVariant,
+                                shape = MaterialTheme.shapes.large
+                            )
+                            .padding(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                    ) {
+                        //Card illustrativa dei colori della modalità, mostrato come anteprima
+                        Row(
+                            
+                        ) { }
+                    }
+                }
+            }
+        }
+
     }
 }
 
