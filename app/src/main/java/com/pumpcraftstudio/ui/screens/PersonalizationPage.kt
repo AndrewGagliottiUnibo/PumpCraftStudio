@@ -1,43 +1,36 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.data.ThemeMode
+import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
-import com.pumpcraftstudio.ui.theme.LightOutlineVariant
-import com.pumpcraftstudio.ui.theme.LightPrimary
-import com.pumpcraftstudio.ui.theme.LightSurface
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
@@ -46,6 +39,10 @@ fun PersonalizationPage(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    //Variabile che rappresenta la scelta della modalità del tema - temporanea perché poi
+    //il salvataggio vero e proprio avverrà nel DataStore
+    var selectedMode by rememberSaveable { mutableStateOf(ThemeMode.SYSTEM) }
+
     Column(modifier = modifier.fillMaxSize()) {
 
         //Top bar in cui ci sono titolo e tasto per tornare indietro
@@ -82,123 +79,36 @@ fun PersonalizationPage(
                 ASectionTitle(title = stringResource(R.string.personalization_mode_title))
 
                 Row(
+                    //Gruppo di oggetti selezionabili, aiuta anche l'accessibilità
+                    modifier = Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.md)
                 ) {
-                    //Card della modalità di tema
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .background(
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                shape = MaterialTheme.shapes.large
-                            )
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant,
-                                shape = MaterialTheme.shapes.large
-                            )
-                            .padding(10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
-                    ) {
-                        //Card illustrativa dei colori della modalità, mostrato come anteprima
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(64.dp)
-                                .clip(MaterialTheme.shapes.medium)
-                                .border(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.outlineVariant,
-                                    shape = MaterialTheme.shapes.medium
-                                )
-                        ) {
+                    //Modalità tema chiaro
+                    AModeOption(
+                        label = stringResource(R.string.mode_light),
+                        isSelected = selectedMode == ThemeMode.LIGHT,
+                        onClick = { selectedMode = ThemeMode.LIGHT },
+                        modifier = Modifier.weight(1f)
+                    )
 
-                            //Sezione sinistra dimostrativa dei colori del tema
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .background(LightSurface)
-                                    .padding(
-                                        start = Spacing.sm,
-                                        end = Spacing.xs,
-                                        top = 10.dp
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                //Altre dimostrazioni dei colori
-                                Box(
-                                    Modifier
-                                        .size(width = 29.dp, height = 7.dp)
-                                        .background(
-                                            LightPrimary,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                                Box(
-                                    Modifier
-                                        .size(width = 36.dp, height = 7.dp)
-                                        .background(
-                                            LightOutlineVariant,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                                Box(
-                                    Modifier
-                                        .size(width = 18.dp, height = 7.dp)
-                                        .background(
-                                            LightOutlineVariant,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                            }
+                    //Modalità tema scuro
+                    AModeOption(
+                        label = stringResource(R.string.mode_dark),
+                        isSelected = selectedMode == ThemeMode.DARK,
+                        onClick = { selectedMode = ThemeMode.DARK },
+                        modifier = Modifier.weight(1f),
+                        isLeftDark = true,
+                        isRightDark = true
+                    )
 
-                            //Sezione destra dimostrativa dei colori del tema
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight()
-                                    .background(LightSurface)
-                                    .padding(
-                                        start = Spacing.xs,
-                                        end = Spacing.sm,
-                                        top = 10.dp
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                //Altre dimostrazioni dei colori
-                                Box(
-                                    Modifier
-                                        .size(width = 29.dp, height = 7.dp)
-                                        .background(LightPrimary, RoundedCornerShape(4.dp))
-                                )
-                                Box(
-                                    Modifier
-                                        .size(width = 36.dp, height = 7.dp)
-                                        .background(
-                                            LightOutlineVariant,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                                Box(
-                                    Modifier
-                                        .size(width = 18.dp, height = 7.dp)
-                                        .background(
-                                            LightOutlineVariant,
-                                            RoundedCornerShape(4.dp)
-                                        )
-                                )
-                            }
-                        }
-
-                        //Nome della rispettiva modalità
-                        Text(
-                            text = stringResource(R.string.mode_light),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
+                    //Modalità tema sistema, segue la scelta a livello di sistema
+                    AModeOption(
+                        label = stringResource(R.string.mode_system),
+                        isSelected = selectedMode == ThemeMode.SYSTEM,
+                        onClick = { selectedMode = ThemeMode.SYSTEM },
+                        modifier = Modifier.weight(1f),
+                        isRightDark = true
+                    )
                 }
             }
         }
