@@ -22,10 +22,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.DarkOutlineVariant
@@ -214,11 +216,20 @@ fun AThemeOption(
         ) {
             when(state) {
                 //Stato del tema: in uso, contornato da un colore diverso dalle altre card
-                ThemeState.IN_USE -> TODO()
+                ThemeState.IN_USE -> Text(
+                    text = stringResource(R.string.theme_in_use),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 //Stato del tema: sbloccato contrassegnato dalla keyword "Disponibile"
-                ThemeState.UNLOCKED -> TODO()
+                ThemeState.UNLOCKED -> Text(
+                    text = stringResource(R.string.theme_unlocked),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 //Stato del tema: bloccato, simbolo del lucchetto per informazione aggiuntiva
                 ThemeState.LOCKED -> TODO()
+                )
             }
         }
 
