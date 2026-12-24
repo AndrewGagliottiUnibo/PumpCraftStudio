@@ -1,6 +1,5 @@
 package com.pumpcraftstudio.ui.components
 
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -160,11 +162,13 @@ fun AThemeOption(
     Column(
         modifier = modifier
             //Se è sbloccata o meno, la card ha una opacità diversa
-            .alpha(if (isLocked) {
-                LockedThemeModifier
-            } else {
-                1f
-            })
+            .alpha(
+                if (isLocked) {
+                    LockedThemeModifier
+                } else {
+                    1f
+                }
+            )
             .clip(MaterialTheme.shapes.medium)
             .border(
                 width = if (isUsed) {
@@ -192,13 +196,17 @@ fun AThemeOption(
     ) {
 
         //Anteprima del tema, i due colori principali che lo contraddistinguono ne danno l'anteprima
-        Row( horizontalArrangement = Arrangement.spacedBy(Spacing.xs) ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
 
             //Colore secondario dei container
-            Box( Modifier.size(ThemeCardDotSize).background(containerColor, CircleShape) )
+            Box(Modifier
+                .size(ThemeCardDotSize)
+                .background(containerColor, CircleShape))
 
             //Colore principale del tema
-            Box( Modifier.size(ThemeCardDotSize).background(primaryColor, CircleShape) )
+            Box(Modifier
+                .size(ThemeCardDotSize)
+                .background(primaryColor, CircleShape))
         }
 
         //Nome del tema
@@ -214,7 +222,7 @@ fun AThemeOption(
             modifier = Modifier.height(ThemeStateHeight),
             contentAlignment = Alignment.Center
         ) {
-            when(state) {
+            when (state) {
                 //Stato del tema: in uso, contornato da un colore diverso dalle altre card
                 ThemeState.IN_USE -> Text(
                     text = stringResource(R.string.theme_in_use),
@@ -228,14 +236,16 @@ fun AThemeOption(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 //Stato del tema: bloccato, simbolo del lucchetto per informazione aggiuntiva
-                ThemeState.LOCKED -> TODO()
+                ThemeState.LOCKED -> Icon(
+                    painter = painterResource(R.drawable.ic_lock),
+                    contentDescription = stringResource(R.string.theme_locked),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(ThemeCardLockSize)
                 )
             }
         }
-
-
-        //Stato del tema: bloccato
     }
+
 
 }
 
