@@ -58,6 +58,18 @@
     <string name="mode_light">Chiaro</string>
     <string name="mode_dark">Scuro</string>
     <string name="mode_system">Sistema</string>
+    <string name="personalization_theme">Tema</string>
+    <string name="personalization_unlock_shop">Sblocca nel negozio</string>
+    <string name="personalization_theme_note">Con i temi solo scuri e solo chiari la modalità di tema scelta in cima alla pagina non si applica.</string>
+    <string name="theme_in_use">In uso</string>
+    <string name="theme_locked">Bloccato</string>
+    <string name="theme_base">Base</string>
+    <string name="theme_crimson_red">Crimson Red</string>
+    <string name="theme_forest_green">Forest Green</string>
+    <string name="theme_midnight_purple">Midnight Purple (solo Scuro)</string>
+    <string name="theme_yellow_sun">Yellow Sun (solo Scuro)</string>
+    <string name="theme_grey_shade">Grey Shade (solo Chiaro)</string>
+    <string name="theme_basic_white">Basic White (solo Chiaro)</string>
 
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
