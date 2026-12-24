@@ -61,7 +61,7 @@ private val ThemeCardLockSize = 12.dp
 private val ThemeStateHeight = 16.dp
 
 //Modificatore di chiarezza per i temi che sono ancora bloccati
-private const val LockedThemeModifier = 0.75f
+private const val LockedThemeAlphaModifier = 0.75f
 
 //Scelta della modalità del sistema
 @Composable
@@ -164,7 +164,7 @@ fun AThemeOption(
             //Se è sbloccata o meno, la card ha una opacità diversa
             .alpha(
                 if (isLocked) {
-                    LockedThemeModifier
+                    LockedThemeAlphaModifier
                 } else {
                     1f
                 }
