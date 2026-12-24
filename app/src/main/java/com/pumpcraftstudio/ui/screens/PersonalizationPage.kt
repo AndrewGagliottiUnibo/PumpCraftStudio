@@ -55,7 +55,8 @@ fun PersonalizationPage(
     //TODO - preferenza in DataStore
     var selectedTheme by rememberSaveable { mutableStateOf(AppTheme.BASE) }
 
-    //Temi acquistati
+    //Temi acquistati - per adesso solo in test
+    //TODO - gestione temi
     val ownedThemes = setOf(AppTheme.BASE)
 
     Column(modifier = modifier.fillMaxSize()) {
@@ -152,42 +153,41 @@ fun PersonalizationPage(
                     modifier = Modifier.selectableGroup(),
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
-                    //Righe dei temi
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    //Per ogni entry dei temi esistenti...
+                    AppTheme.entries.chunked(3).forEach { rowThemes ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                            rowThemes.forEach { theme ->
 
-                        //Per ogni entry dei temi esistenti...
-                        AppTheme.entries.chunked(3).forEach { rowThemes ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                                rowThemes.forEach { theme ->
-
-                                    //Per ogni tema esistente, controllo se in uso o se è sbloccato
-                                    //poi in base a questo se ne decide lo stile della card
-                                    val state = when {
-                                        theme == selectedTheme -> ThemeState.IN_USE
-                                        theme in ownedThemes -> ThemeState.UNLOCKED
-                                        else -> ThemeState.LOCKED
-                                    }
-
-                                    AThemeOption(
-                                        name = stringResource(theme.themeName),
-                                        containerColor = theme.previewContainer,
-                                        primaryColor = theme.previewPrimary,
-                                        state = state,
-                                        onClick = { selectedTheme = theme },
-                                        modifier = Modifier.weight(1f)
-                                    )
+                                //Per ogni tema esistente, controllo se è in uso o se è sbloccato
+                                //poi in base a questo se ne decide lo stile della card
+                                val state = when {
+                                    theme == selectedTheme -> ThemeState.IN_USE
+                                    theme in ownedThemes -> ThemeState.UNLOCKED
+                                    else -> ThemeState.LOCKED
                                 }
 
-                                repeat(3 - rowThemes.size) {
-                                    Spacer(Modifier.weight(1f))
-                                }
+                                //...ne disegno la card
+                                AThemeOption(
+                                    name = stringResource(theme.themeName),
+                                    containerColor = theme.previewContainer,
+                                    primaryColor = theme.previewPrimary,
+                                    state = state,
+                                    onClick = { selectedTheme = theme },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+
+                            //Creo spazi vuoti per evitare che la card o le card finali che avanzano
+                            //e che lasciano una riga incompleta, si stretchino in modo incorretto
+                            repeat(3 - rowThemes.size) {
+                                Spacer(Modifier.weight(1f))
                             }
                         }
                     }
                 }
             }
 
-            //Note informative aggiuntive sui temi
+            //Note informative aggiuntive e generali sui temi
             Text(
                 text = stringResource(R.string.personalization_theme_note),
                 style = MaterialTheme.typography.labelMedium,
