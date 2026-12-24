@@ -24,4 +24,9 @@ enum class AppTheme(
     BASIC_WHITE(R.string.theme_basic_white, Color(0xFFF2F2F2), Color(0xFF13294B)),
 }
 
-enum class ThemeState
+//Stato del tema per l'utente: in uso, sbloccato, blocccato
+enum class ThemeState {
+    IN_USE,
+    UNLOCKED,
+    LOCKED
+}

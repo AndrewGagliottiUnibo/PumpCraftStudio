@@ -34,6 +34,7 @@ import com.pumpcraftstudio.ui.theme.DarkSurface
 import com.pumpcraftstudio.ui.theme.LightOutlineVariant
 import com.pumpcraftstudio.ui.theme.LightPrimary
 import com.pumpcraftstudio.ui.theme.LightSurface
+import com.pumpcraftstudio.ui.theme.ThemeState
 
 //Misure comuni della card delle modalità, sono considerate costanti di Compose, quindi si possono
 //scrivere in maiuscolo oppure in Pascal Case.
@@ -51,6 +52,9 @@ private val PreviewLinesWidth = listOf(29.dp, 36.dp, 18.dp)
 private val ThemeCardGap = 6.dp
 private val ThemeCardDotSize = 22.dp
 private val ThemeCardLockSize = 12.dp
+
+//Altezza della riga di stato
+private val ThemeStateHeight = 16.dp
 
 //Modificatore di chiarezza per i temi che sono ancora bloccati
 private const val LockedThemeModifier = 0.75f
@@ -143,13 +147,14 @@ fun AThemeOption(
     name: String,
     containerColor: Color,
     primaryColor: Color,
-    isSelected: Boolean,
-    isLocked: Boolean,
+    state: ThemeState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isUsed = state == ThemeState.IN_USE
+    val isLocked = state == ThemeState.LOCKED
 
-    //Creazione della card: queste regole di stile valgono anche per la card
+    //Creazione della card
     Column(
         modifier = modifier
             //Se è sbloccata o meno, la card ha una opacità diversa
@@ -160,12 +165,12 @@ fun AThemeOption(
             })
             .clip(MaterialTheme.shapes.medium)
             .border(
-                width = if (isSelected) {
+                width = if (isUsed) {
                     BorderSizes.selected
                 } else {
                     BorderSizes.normal
                 },
-                color = if (isSelected) {
+                color = if (isUsed) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.outlineVariant
@@ -173,7 +178,7 @@ fun AThemeOption(
                 shape = MaterialTheme.shapes.medium
             )
             .selectable(
-                selected = isSelected,
+                selected = isUsed,
                 //Un tema bloccato non è selezionabile e deve essere sbloccato nel negozio
                 enabled = !isLocked,
                 onClick = onClick,
@@ -202,7 +207,21 @@ fun AThemeOption(
             textAlign = TextAlign.Center
         )
 
-        //Stato del tema: in uso
+        //Rappresentazione diversa in base allo stato del tema
+        Box(
+            modifier = Modifier.height(ThemeStateHeight),
+            contentAlignment = Alignment.Center
+        ) {
+            when(state) {
+                //Stato del tema: in uso, contornato da un colore diverso dalle altre card
+                ThemeState.IN_USE -> TODO()
+                //Stato del tema: sbloccato contrassegnato dalla keyword "Disponibile"
+                ThemeState.UNLOCKED -> TODO()
+                //Stato del tema: bloccato, simbolo del lucchetto per informazione aggiuntiva
+                ThemeState.LOCKED -> TODO()
+            }
+        }
+
 
         //Stato del tema: bloccato
     }

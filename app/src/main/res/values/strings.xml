@@ -62,6 +62,7 @@
     <string name="personalization_unlock_shop">Sblocca nel negozio</string>
     <string name="personalization_theme_note">Con i temi solo scuri e solo chiari la modalità di tema scelta in cima alla pagina non si applica.</string>
     <string name="theme_in_use">In uso</string>
+    <string name="theme_unlocked">Disponibile</string>
     <string name="theme_locked">Bloccato</string>
     <string name="theme_base">Base</string>
     <string name="theme_crimson_red">Crimson Red</string>
