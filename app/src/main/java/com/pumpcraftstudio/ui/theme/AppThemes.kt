@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Color
 import com.pumpcraftstudio.R
 
 enum class AppTheme(
-    @StringRes val name: Int,
+    @StringRes val themeName: Int,
     val previewContainer: Color,
     val previewPrimary: Color
 ) {
