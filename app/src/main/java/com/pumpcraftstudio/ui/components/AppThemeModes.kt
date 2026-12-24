@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.ui.structure.BorderSizes
@@ -148,7 +149,7 @@ fun AThemeOption(
     modifier: Modifier = Modifier
 ) {
 
-    //Creazione della card
+    //Creazione della card: queste regole di stile valgono anche per la card
     Column(
         modifier = modifier
             //Se è sbloccata o meno, la card ha una opacità diversa
@@ -192,6 +193,18 @@ fun AThemeOption(
             //Colore principale del tema
             Box( Modifier.size(ThemeCardDotSize).background(primaryColor, CircleShape) )
         }
+
+        //Nome del tema
+        Text(
+            text = name,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center
+        )
+
+        //Stato del tema: in uso
+
+        //Stato del tema: bloccato
     }
 
 }

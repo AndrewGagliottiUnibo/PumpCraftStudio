@@ -23,3 +23,5 @@ enum class AppTheme(
     GREY_SHADE(R.string.theme_grey_shade, Color(0xFFDBE2F5), Color(0xFF404756)),
     BASIC_WHITE(R.string.theme_basic_white, Color(0xFFF2F2F2), Color(0xFF13294B)),
 }
+
+enum class ThemeState
