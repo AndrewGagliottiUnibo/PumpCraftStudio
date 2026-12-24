@@ -3,11 +3,14 @@ package com.pumpcraftstudio.ui.screens
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
@@ -155,7 +158,10 @@ fun PersonalizationPage(
                 ) {
                     //Per ogni entry dei temi esistenti...
                     AppTheme.entries.chunked(3).forEach { rowThemes ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Row(
+                            modifier = Modifier.height(IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
+                        ) {
                             rowThemes.forEach { theme ->
 
                                 //Per ogni tema esistente, controllo se è in uso o se è sbloccato
@@ -173,7 +179,9 @@ fun PersonalizationPage(
                                     primaryColor = theme.previewPrimary,
                                     state = state,
                                     onClick = { selectedTheme = theme },
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
                                 )
                             }
 
@@ -185,15 +193,14 @@ fun PersonalizationPage(
                         }
                     }
                 }
+
+                //Note informative aggiuntive e generali sui temi
+                Text(
+                    text = stringResource(R.string.personalization_theme_note),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-
-            //Note informative aggiuntive e generali sui temi
-            Text(
-                text = stringResource(R.string.personalization_theme_note),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
         }
     }
 }
