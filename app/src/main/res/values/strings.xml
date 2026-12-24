@@ -71,6 +71,16 @@
     <string name="theme_yellow_sun">Yellow Sun (solo Scuro)</string>
     <string name="theme_grey_shade">Grey Shade (solo Chiaro)</string>
     <string name="theme_basic_white">Basic White (solo Chiaro)</string>
+    <string name="personalization_units">Unità di misura</string>
+    <string name="unit_weight">Peso</string>
+    <string name="unit_distance">Distanza</string>
+    <string name="unit_distance_hint">Per gli esercizi di corsa</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_km">km</string>
+    <string name="unit_mi">mi</string>
+    <string name="personalization_sounds">Avvisi sonori</string>
+    <string name="personalization_sounds_hint">Bip ai cambi di fase dell\'allenamento</string>
 
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
