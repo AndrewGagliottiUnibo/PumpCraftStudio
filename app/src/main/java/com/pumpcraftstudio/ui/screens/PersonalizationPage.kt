@@ -146,8 +146,13 @@ fun PersonalizationPage(
 
                 //Griglia dei temi
                 Column(
-
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+
+                        
+                    }
 
                 }
             }
