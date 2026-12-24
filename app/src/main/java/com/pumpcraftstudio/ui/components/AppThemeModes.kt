@@ -1,5 +1,6 @@
 package com.pumpcraftstudio.ui.components
 
+import android.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +43,14 @@ private val PreviewLineRadius = 4.dp
 
 //Larghezza delle righe dell'anteprima delle modalità dei temi
 private val PreviewLinesWidth = listOf(29.dp, 36.dp, 18.dp)
+
+//Misure della card Opzione Tema
+private val ThemeCardGap = 6.dp
+private val ThemeCardDotSize = 22.dp
+private val ThemeCardLockSize = 12.dp
+
+//Modificatore di chiarezza per i temi che sono ancora bloccati
+private const val LockedThemeModifier = 0.75f
 
 //Scelta della modalità del sistema
 @Composable
@@ -122,6 +131,20 @@ fun AModeOption(
             color = MaterialTheme.colorScheme.onSurface
         )
     }
+}
+
+//La card di un tema composta da due pallini con dei colori principali, nome, descrizione e stato
+//I temi bloccati devono essere più trasparenti degli altri
+fun AThemeOption(
+    name: String,
+    containerColor: Color,
+    primaryColor: Color,
+    isSelected: Boolean,
+    isLocked: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+
 }
 
 //Funzione composable che gestisce e crea una metà della anteprima del testo e dei colori presenti
