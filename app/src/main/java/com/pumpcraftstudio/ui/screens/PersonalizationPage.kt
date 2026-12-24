@@ -13,6 +13,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -31,17 +32,26 @@ import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.AppTheme
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
 @Composable
 fun PersonalizationPage(
     onBack: () -> Unit,
+    onShopClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     //Variabile che rappresenta la scelta della modalità del tema - temporanea perché poi
     //il salvataggio vero e proprio avverrà nel DataStore
     var selectedMode by rememberSaveable { mutableStateOf(ThemeMode.SYSTEM) }
+
+    //Tema selezionato
+    //TODO - preferenza in DataStore
+    var selectedTheme by rememberSaveable { mutableStateOf(AppTheme.BASE) }
+
+    //Temi acquistati
+    val ownedThemes = setOf(AppTheme.BASE)
 
     Column(modifier = modifier.fillMaxSize()) {
 
@@ -111,6 +121,32 @@ fun PersonalizationPage(
                     )
                 }
             }
+
+            //Sezione dedicata alla scelta del tema
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                //Titolo della sezione Temi, link testuale al negozio
+                Row(
+
+                ) {
+
+                }
+
+                //Griglia dei temi
+                Column(
+
+                ) {
+
+                }
+            }
+
+            //Note informative aggiuntive sui temi
+            Text(
+                text = stringResource(R.string.personalization_theme_note),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
         }
     }
 }
@@ -121,7 +157,7 @@ fun PersonalizationPage(
 private fun PersonalizationPagePreview() {
     PumpCraftStudioTheme {
         Surface {
-            PersonalizationPage(onBack = {})
+            PersonalizationPage(onBack = {}, onShopClick = {})
         }
     }
 }
