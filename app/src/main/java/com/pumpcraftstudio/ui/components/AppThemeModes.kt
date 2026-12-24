@@ -245,8 +245,6 @@ fun AThemeOption(
             }
         }
     }
-
-
 }
 
 //Funzione composable che gestisce e crea una metà della anteprima del testo e dei colori presenti
