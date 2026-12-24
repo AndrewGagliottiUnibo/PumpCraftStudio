@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -135,6 +136,7 @@ fun AModeOption(
 
 //La card di un tema composta da due pallini con dei colori principali, nome, descrizione e stato
 //I temi bloccati devono essere più trasparenti degli altri
+@Composable
 fun AThemeOption(
     name: String,
     containerColor: Color,
@@ -144,6 +146,43 @@ fun AThemeOption(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+
+    //Creazione della card
+    Column(
+        modifier = modifier
+            //Se è sbloccata o meno, la card ha una opacità diversa
+            .alpha(if (isLocked) {
+                LockedThemeModifier
+            } else {
+                1f
+            })
+            .clip(MaterialTheme.shapes.medium)
+            .border(
+                width = if (isSelected) {
+                    BorderSizes.selected
+                } else {
+                    BorderSizes.normal
+                },
+                color = if (isSelected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant
+                },
+                shape = MaterialTheme.shapes.medium
+            )
+            .selectable(
+                selected = isSelected,
+                //Un tema bloccato non è selezionabile e deve essere sbloccato nel negozio
+                enabled = !isLocked,
+                onClick = onClick,
+                role = Role.RadioButton
+            )
+            .padding(OptionPadding),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(ThemeCardGap)
+    ) {
+        
+    }
 
 }
 
