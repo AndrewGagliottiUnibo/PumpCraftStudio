@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,10 +33,12 @@ import com.pumpcraftstudio.data.ThemeMode
 import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.AThemeOption
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import com.pumpcraftstudio.ui.theme.ThemeState
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
 @Composable
@@ -149,11 +152,38 @@ fun PersonalizationPage(
                     modifier = Modifier.selectableGroup(),
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
+                    //Righe dei temi
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
 
-                        
-                    }
+                        //Per ogni entry dei temi esistenti...
+                        AppTheme.entries.chunked(3).forEach { rowThemes ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                                rowThemes.forEach { theme ->
 
+                                    //Per ogni tema esistente, controllo se in uso o se è sbloccato
+                                    //poi in base a questo se ne decide lo stile della card
+                                    val state = when {
+                                        theme == selectedTheme -> ThemeState.IN_USE
+                                        theme in ownedThemes -> ThemeState.UNLOCKED
+                                        else -> ThemeState.LOCKED
+                                    }
+
+                                    AThemeOption(
+                                        name = stringResource(theme.themeName),
+                                        containerColor = theme.previewContainer,
+                                        primaryColor = theme.previewPrimary,
+                                        state = state,
+                                        onClick = { selectedTheme = theme },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+
+                                repeat(3 - rowThemes.size) {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
