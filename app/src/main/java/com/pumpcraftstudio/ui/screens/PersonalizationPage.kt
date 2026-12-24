@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -30,6 +31,7 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.ThemeMode
 import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
+import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
@@ -127,9 +129,19 @@ fun PersonalizationPage(
 
                 //Titolo della sezione Temi, link testuale al negozio
                 Row(
-
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
 
+                    //Titolo sezione temi
+                    ASectionTitle(title = stringResource(R.string.personalization_theme))
+
+                    //Link al negozio
+                    ATextButton(
+                        text = stringResource(R.string.personalization_unlock_shop),
+                        onClick = onShopClick
+                    )
                 }
 
                 //Griglia dei temi
