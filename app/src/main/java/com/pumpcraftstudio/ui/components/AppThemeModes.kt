@@ -1,6 +1,6 @@
 package com.pumpcraftstudio.ui.components
 
-import android.graphics.Color
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -181,7 +182,16 @@ fun AThemeOption(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(ThemeCardGap)
     ) {
-        
+
+        //Anteprima del tema, i due colori principali che lo contraddistinguono ne danno l'anteprima
+        Row( horizontalArrangement = Arrangement.spacedBy(Spacing.xs) ) {
+
+            //Colore secondario dei container
+            Box( Modifier.size(ThemeCardDotSize).background(containerColor, CircleShape) )
+
+            //Colore principale del tema
+            Box( Modifier.size(ThemeCardDotSize).background(primaryColor, CircleShape) )
+        }
     }
 
 }
