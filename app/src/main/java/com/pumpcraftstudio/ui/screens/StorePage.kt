@@ -2,11 +2,26 @@ package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
@@ -20,11 +35,37 @@ private enum class ShopTab (@StringRes val label: Int) {
 
 //Pagina del negozio
 @Composable
-context(onBack: () -> Unit, onGoalsClick: () -> Unit)
 fun StorePage(
-
+    onBack: () -> Unit,
+    //Collegamento di navigazione che apre la schermata degli obiettivi
+    onGoalsClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
+    // TODO - gestire saldo con Room
+    val credits = 1000
 
+    //Scheda del negozio aperta
+    var selectedTab by rememberSaveable { mutableStateOf(ShopTab.THEMES) }
+
+    //Colonna della pagina
+    Column(modifier = modifier.fillMaxSize()) {
+
+        //TopBar di navigazione
+        TopAppBar(
+            title = { Text(text = stringResource(R.string.shop_title)) },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_left),
+                        contentDescription = stringResource(R.string.back)
+                    )
+                }
+            },
+            //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity,
+            //qui mi limito a dare poco più spazio sopra
+            windowInsets = WindowInsets(top = Margin.topBar)
+        )
+    }
 }
 
 @Preview(name = "Light", showSystemUi = true)
