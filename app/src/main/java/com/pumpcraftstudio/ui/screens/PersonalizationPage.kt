@@ -245,8 +245,44 @@ fun PersonalizationPage(
                             stringResource(R.string.unit_kg),
                             stringResource(R.string.unit_lb)
                         ),
+
+                        //La logica della scelta si basa sull'index della list di scelte in input
                         selectedIndex = weightUnit.ordinal,
                         onSelected = { index -> weightUnit = WeightUnit.entries[index] }
+                    )
+                }
+
+                //Selettore dell'unità di distanza preferita
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            shape = MaterialTheme.shapes.large
+                        )
+                        .padding(
+                            start = Spacing.lg,
+                            end = Spacing.sm,
+                            top = Spacing.sm,
+                            bottom = Spacing.sm,
+                        ),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.unit_distance),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    ASliderSelector(
+                        option = listOf(
+                            stringResource(R.string.unit_km),
+                            stringResource(R.string.unit_mi)
+                        ),
+                        //La logica della scelta si basa sull'index della list di scelte in input
+                        selectedIndex = distanceUnit.ordinal,
+                        onSelected = { index -> distanceUnit = DistanceUnit.entries[index] }
                     )
                 }
 
