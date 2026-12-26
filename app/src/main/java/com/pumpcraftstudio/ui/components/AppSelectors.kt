@@ -50,7 +50,7 @@ fun ASliderSelector(
 
             //Box che contiene le opzioni
             Box(
-contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .height(SegmentHeight)
                     .defaultMinSize(minWidth = SegmentMinWidth)
