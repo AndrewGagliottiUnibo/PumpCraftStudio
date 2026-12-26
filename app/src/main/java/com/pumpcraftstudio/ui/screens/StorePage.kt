@@ -142,6 +142,7 @@ fun StorePage(
                         )
                     }
                 }
+                //Indicazione su come guadagnare crediti
                 TextButton(
                     onClick = onGoalsClick,
                     colors = ButtonDefaults.textButtonColors(
@@ -150,13 +151,12 @@ fun StorePage(
                 ) {
                     Text(text = stringResource(R.string.shop_how_to_earn))
                 }
-
             }
 
             //Scheda temi e Scheda avatar: contenuto dinamico della pagina
             PrimaryTabRow(
                 selectedTabIndex = selectedTab.ordinal,
-                //Questo modificator mi permette di allargare la sottolineatura della tabella
+                //Questo modificatore mi permette di allargare la sottolineatura della tabella
                 //evidenziata nella sua interezza
                 indicator = {
                     TabRowDefaults.PrimaryIndicator(
