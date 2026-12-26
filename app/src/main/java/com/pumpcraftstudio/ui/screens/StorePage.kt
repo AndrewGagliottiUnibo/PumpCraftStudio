@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -33,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
@@ -140,7 +142,7 @@ fun StorePage(
                         )
                     }
                 }
-                TextButton (
+                TextButton(
                     onClick = onGoalsClick,
                     colors = ButtonDefaults.textButtonColors(
                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -152,20 +154,32 @@ fun StorePage(
             }
 
             //Scheda temi e Scheda avatar: contenuto dinamico della pagina
-            PrimaryTabRow(selectedTabIndex = selectedTab.ordinal) {
+            PrimaryTabRow(
+                selectedTabIndex = selectedTab.ordinal,
+                //Questo modificator mi permette di allargare la sottolineatura della tabella
+                //evidenziata nella sua interezza
+                indicator = {
+                    TabRowDefaults.PrimaryIndicator(
+                        //Modifico il comportamento della indicazione della scheda
+                        modifier = Modifier.tabIndicatorOffset(
+                            selectedTab.ordinal,
+                            //false = larga quanto tutto il container della scheda
+                            matchContentSize = false
+                        ),
+                        //La larghezza viene decisa sopra, quindi non bisogna dare nessuna misura
+                        width = Dp.Unspecified
+                    )
+                }
+            ) {
                 ShopTab.entries.forEach { tab ->
                     Tab(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab == tab },
+                        onClick = { selectedTab = tab },
                         text = { Text(text = stringResource(tab.label)) },
                         unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
-
-
-
-
 
 
         }
