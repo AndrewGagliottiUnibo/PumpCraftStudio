@@ -87,6 +87,13 @@
     <string name="shop_how_to_earn">Come guadagnare crediti</string>
     <string name="shop_tab_themes">Temi</string>
     <string name="shop_tab_avatars">Avatar</string>
+    <string name="shop_theme_base">Tema base</string>
+    <string name="shop_only_light">Solo chiaro</string>
+    <string name="shop_only_dark">Solo scuro</string>
+    <string name="shop_midnight_purple">Midnight Purple</string>
+    <string name="shop_yellow_sun">Yellow Sun</string>
+    <string name="shop_grey_shade">Grey Shade</string>
+    <string name="shop_basic_white">Basic White</string>
 
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
