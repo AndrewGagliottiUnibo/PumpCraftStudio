@@ -1,6 +1,7 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -32,7 +33,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.data.DistanceUnit
 import com.pumpcraftstudio.data.ThemeMode
+import com.pumpcraftstudio.data.WeightUnit
 import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ATextButton
@@ -61,6 +64,11 @@ fun PersonalizationPage(
     //Temi acquistati - per adesso solo in test
     //TODO - gestione temi
     val ownedThemes = setOf(AppTheme.BASE)
+
+    //Unità di misura e avvisi sonori
+    var weightUnit by rememberSaveable { mutableStateOf(WeightUnit.KG) }
+    var distanceUnit by rememberSaveable { mutableStateOf(DistanceUnit.KM) }
+    var soundsEnabled by rememberSaveable { mutableStateOf(true) }
 
     Column(modifier = modifier.fillMaxSize()) {
 
@@ -200,6 +208,33 @@ fun PersonalizationPage(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            //Sezione di scelta delle unità di misura e degli avvisi sonori
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                //Titolo della sezione
+                ASectionTitle(title = stringResource(R.string.personalization_units))
+
+                //Selettore dell'unità di peso preferita
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            shape = MaterialTheme.shapes.large
+                        )
+                        .padding(
+                            start = Spacing.lg,
+                            end = Spacing.sm,
+                            top = Spacing.sm,
+                            bottom = Spacing.sm,
+                        ),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) { }
+
+
             }
         }
     }
