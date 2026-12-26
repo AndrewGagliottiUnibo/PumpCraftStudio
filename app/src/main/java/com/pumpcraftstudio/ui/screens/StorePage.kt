@@ -2,11 +2,19 @@ package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -15,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -22,13 +31,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
+import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
 private val CoinSize = 26.dp
 
 //Creo una enum locale per gestire le due tab Temi e Avatar
-private enum class ShopTab (@StringRes val label: Int) {
+private enum class ShopTab(@StringRes val label: Int) {
     THEMES(R.string.shop_tab_themes),
     AVATAR(R.string.shop_tab_avatars)
 }
@@ -65,6 +75,51 @@ fun StorePage(
             //qui mi limito a dare poco più spazio sopra
             windowInsets = WindowInsets(top = Margin.topBar)
         )
+
+        //Contenuto della pagina vero e proprio
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    start = Spacing.xl,
+                    end = Spacing.xl,
+                    top = Spacing.sm,
+                    bottom = Spacing.uxl
+                ),
+            verticalArrangement = Arrangement.spacedBy(Spacing.lg)
+        ) {
+
+            //Card riportante il saldo dell'account
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        shape = MaterialTheme.shapes.large
+                    )
+                    .padding(Spacing.xl),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+
+                //In sequenza ci sono: Etichetta, moneta e numero uno di fianco all'altro
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    //Etichetta di saldo
+                    Text(
+
+                    )
+
+                    //Saldo e icona crediti
+                    Row(
+
+                    ) {
+
+                    }
+                }
+            }
+
+        }
     }
 }
 
