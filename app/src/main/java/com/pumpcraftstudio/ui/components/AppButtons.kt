@@ -32,7 +32,7 @@ import com.pumpcraftstudio.ui.structure.Spacing
 //Altezza dei pulsanti
 private val ButtonHeight = 52.dp
 
-//Area di tocca minima per i bottoni testuali
+//Area di tocco minima per i bottoni testuali
 private val TextButtonMinHeight = 44.dp
 
 //I bottoni più comuni dell'app hanno quasi tutte le stesse caratteristiche in comune - bottone
