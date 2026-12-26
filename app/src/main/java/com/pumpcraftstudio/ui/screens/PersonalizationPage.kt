@@ -38,6 +38,7 @@ import com.pumpcraftstudio.data.ThemeMode
 import com.pumpcraftstudio.data.WeightUnit
 import com.pumpcraftstudio.ui.components.AModeOption
 import com.pumpcraftstudio.ui.components.ASectionTitle
+import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AThemeOption
 import com.pumpcraftstudio.ui.structure.Margin
@@ -232,7 +233,27 @@ fun PersonalizationPage(
                         ),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
-                ) { }
+                ) {
+                    Text(
+                        text = stringResource(R.string.unit_weight),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    ASliderSelector(
+                        option = listOf(
+                            stringResource(R.string.unit_kg),
+                            stringResource(R.string.unit_lb)
+                        ),
+                        selectedIndex = weightUnit.ordinal,
+                        onSelected = { index -> weightUnit = WeightUnit.entries[index] }
+                    )
+                }
+
+
+
+
+
 
 
             }
