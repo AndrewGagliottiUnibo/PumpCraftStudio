@@ -57,6 +57,8 @@
 
 - Layouts e states: https://developer.android.com/develop/ui/compose/state
 
+- PrimaryTabRow: https://developer.android.com/reference/kotlin/androidx/compose/material3/PrimaryTabRow.composable
+
 
 
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
