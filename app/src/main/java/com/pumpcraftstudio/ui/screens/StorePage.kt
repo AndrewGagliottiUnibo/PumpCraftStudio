@@ -141,7 +141,7 @@ fun StorePage(
                 TextButton (
                     onClick = onGoalsClick,
                     colors = ButtonDefaults.textButtonColors(
-                        containerColor = MaterialTheme.colorScheme.onTertiaryContainer
+                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 ) {
                     Text(text = stringResource(R.string.shop_how_to_earn))
