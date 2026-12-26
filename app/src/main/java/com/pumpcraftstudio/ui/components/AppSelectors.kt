@@ -1,0 +1,59 @@
+package com.pumpcraftstudio.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+//Dimensioni del selettore slider
+private val SelectorPadding = 3.dp
+private val SegmentHeight = 38.dp
+private val SegmentMinWidth = 64.dp
+
+//Selettore slider per ottimizzare la creazione di opzioni di scelta che hanno 2 valori disponibili
+@Composable
+fun ASliderSelector(
+    option: List<String>,
+    selectedIndex: Int,
+    onSelected: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    //Riga container delle opzioni da scegliere
+    Row(
+        modifier = modifier
+            .background(
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                shape = CircleShape
+            )
+            .padding(SelectorPadding)
+            .selectableGroup()
+    ) {
+        //Per ognuna delle opzioni date in input, ne creo etichetta e radioButton
+        option.forEachIndexed { index, option ->
+            val isSelected = index == selectedIndex
+
+            //Box che contiene le opzioni
+            Box(
+
+            ) {
+                //Testo delle opzioni dinamico che cambia a seconda che le opzioni vengano scelte
+                Text(
+                    text = option,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (isSelected) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+        }
+    }
+}
