@@ -81,6 +81,13 @@
     <string name="personalization_sounds">Avvisi sonori</string>
     <string name="personalization_sounds_hint">Bip ai cambi di fase dell\'allenamento</string>
 
+    <!-- Negozio -->
+    <string name="shop_title">Negozio</string>
+    <string name="shop_balance">Il tuo saldo</string>
+    <string name="shop_how_to_earn">Come guadagnare crediti</string>
+    <string name="shop_tab_themes">Temi</string>
+    <string name="shop_tab_avatars">Avatar</string>
+
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
     <string name="tutorial_next">Avanti</string>
