@@ -29,6 +29,12 @@ import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.IconSizes
 import com.pumpcraftstudio.ui.structure.Spacing
 
+//Altezza dei pulsanti
+private val ButtonHeight = 52.dp
+
+//Area di tocca minima per i bottoni testuali
+private val TextButtonMinHeight = 44.dp
+
 //I bottoni più comuni dell'app hanno quasi tutte le stesse caratteristiche in comune - bottone
 //tutto colorato pieno con testo bianco o opposto
 @Composable
@@ -41,7 +47,7 @@ fun AFilledButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(ButtonHeight),
         //Controlla se è interagibile o meno
         enabled = isEnabled
     ) {
@@ -63,7 +69,7 @@ fun AOutlinedButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.height(52.dp),
+        modifier = modifier.height(ButtonHeight),
         //Controlla se è interattivo o meno
         enabled = isEnabled,
 
@@ -119,7 +125,7 @@ fun ATextButton(
     TextButton(
         onClick = onClick,
         //Dichiaro un minimo per l'area di interazione, cercando di limitarla al testo stesso
-        modifier = modifier.heightIn(min = 44.dp),
+        modifier = modifier.heightIn(TextButtonMinHeight),
         contentPadding = PaddingValues(horizontal = Spacing.sm)
     ) {
         //Adattamento per possibilità di inserire link testuali usando anche solo immagini
