@@ -46,6 +46,9 @@ import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
+//Dimensioni logo Google nella card dell'account
+private val GoogleIconSize = 26.dp
+
 //Chi effettua l'accesso con google dovrà fornire solamente data di nascita e peso, perché tutti
 //gli altri dati vengono recuperati dal profilo Google
 @Composable
@@ -109,7 +112,7 @@ fun CompleteProfilePage(
                 contentDescription = null,
                 //Così rimane staccata rispetto al design dell'app
                 tint = Color.Unspecified,
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(GoogleIconSize)
             )
 
             //Questa card contiene al suo interno due testi: la conferma di accesso con account
