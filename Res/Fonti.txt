@@ -53,14 +53,13 @@
 
 - Coroutines: https://developer.android.com/topic/libraries/architecture/coroutines?hl=it#lifecyclescope
 
-- Iteratori e le loro proprietà: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/chunked.html
+- Collections e le loro proprietà: https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/chunked.html
 
-- Layouts e states: https://developer.android.com/develop/ui/compose/layouts/flow
-    https://developer.android.com/develop/ui/compose/state
+- Layouts e states: https://developer.android.com/develop/ui/compose/state
 
 
 
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
-	https://kotlinlang.org/docs/coding-conventions.html#names-for-test-methods
+    https://kotlinlang.org/docs/coding-conventions.html
 	https://developer.android.com/develop/ui/compose/accessibility/semantics
 	https://developer.android.com/develop/ui/compose/layouts/basics
