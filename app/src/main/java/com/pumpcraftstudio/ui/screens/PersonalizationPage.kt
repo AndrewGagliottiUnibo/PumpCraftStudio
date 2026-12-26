@@ -172,6 +172,7 @@ fun PersonalizationPage(
                     //Per ogni entry dei temi esistenti...
                     AppTheme.entries.chunked(3).forEach { rowThemes ->
                         Row(
+                            //Dico a material di fare le card alte quanto la loro card più alta
                             modifier = Modifier.height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                         ) {
