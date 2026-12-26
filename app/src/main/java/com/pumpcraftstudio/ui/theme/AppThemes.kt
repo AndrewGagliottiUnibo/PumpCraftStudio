@@ -4,6 +4,8 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.pumpcraftstudio.R
 
+private const val ThemePrice = 2500
+
 enum class AppTheme(
     @StringRes val themeName: Int,
     val previewContainer: Color,
@@ -12,6 +14,50 @@ enum class AppTheme(
     //Di seguito tutti i temi presenti nella applicazione, queste variabili aiutano a evitare
     //errori nel codice
     BASE(R.string.theme_base, Color(0xFFE9E1FB), Color(0xFF34197A)),
+    CRIMSON_RED(R.string.theme_crimson_red, Color(0xFFFEDAD7), Color(0xFF930021)),
+    FOREST_GREEN(R.string.theme_forest_green, Color(0xFFAFF3B6), Color(0xFF0A5221)),
+
+    //Temi solo in dark mode
+    MIDNIGHT_PURPLE(R.string.theme_midnight_purple, Color(0xFF3600BD), Color(0xFFC69EFE)),
+    YELLOW_SUN(R.string.theme_yellow_sun, Color(0xFF584400), Color(0xFFF1C101)),
+
+    //Temi solo in light mode
+    GREY_SHADE(R.string.theme_grey_shade, Color(0xFFDBE2F5), Color(0xFF404756)),
+    BASIC_WHITE(R.string.theme_basic_white, Color(0xFFF2F2F2), Color(0xFF13294B))
+}
+
+//Temi in vendita nel negozio, con varianti dei colori separati fra loro
+enum class StoreTheme(
+    @StringRes val themeName: Int,
+    @StringRes val variant: Int,
+    //Colori della card in anteprima
+    val previewBackground: Color,
+    val previewSurface: Color,
+    val previewContainer: Color,
+    val previewPrimary: Color,
+    val price: Int = ThemePrice
+) {
+    //Temi base gratuiti con variante light e dark
+    BASE_LIGHT(
+        R.string.mode_light,
+        R.string.shop_theme_base,
+        LightSurfaceContainerLow,
+        LightSurface,
+        LightPrimaryContainer,
+        LightPrimary,
+        price = 0
+    ),
+    BASE_DARK(
+        R.string.mode_dark,
+        R.string.shop_theme_base,
+        DarkSurfaceContainerLow,
+        DarkSurface,
+        DarkPrimaryContainer,
+        DarkPrimary,
+        price = 0
+    ),
+
+    //Temi con variante light e dark
     CRIMSON_RED(R.string.theme_crimson_red, Color(0xFFFEDAD7), Color(0xFF930021)),
     FOREST_GREEN(R.string.theme_forest_green, Color(0xFFAFF3B6), Color(0xFF0A5221)),
 
