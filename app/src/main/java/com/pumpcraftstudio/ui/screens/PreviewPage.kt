@@ -33,6 +33,11 @@ import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import kotlinx.coroutines.launch
 
+//Misure della pagina tutorial
+private val IllustrationSize = 260.dp
+private val DotSize = 8.dp
+private val ActiveDotWidth = 24.dp
+
 //Pagina del tutorial dell'app in cui si mostrano le funzioni e le caratteristiche principali
 @Composable
 fun PreviewPage(
@@ -104,7 +109,7 @@ fun PreviewPage(
                 Image(
                     painter = painterResource(images[page]),
                     contentDescription = null,
-                    modifier = Modifier.size(260.dp)
+                    modifier = Modifier.size(IllustrationSize)
                 )
 
                 //Testi del tutorial che spiegano come funziona la app
@@ -150,11 +155,11 @@ fun PreviewPage(
                         .size(
                             width =
                                 if (isActive) {
-                                    24.dp
+                                    ActiveDotWidth
                                 } else {
-                                    8.dp
+                                    DotSize
                                 },
-                            height = 8.dp
+                            height = DotSize
                         )
                         .background(
                             color =
