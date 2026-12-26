@@ -57,7 +57,7 @@ fun LoginPage(
         //Massimi spazi di tutta la pagina per centrare il contenuto: se il contenuto non ci sta
         //si attiva la barra di scorrimento
         Column(
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .heightIn(min = maxHeight)
