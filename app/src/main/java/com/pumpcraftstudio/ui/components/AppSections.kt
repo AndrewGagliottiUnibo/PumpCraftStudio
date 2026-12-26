@@ -26,6 +26,13 @@ import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Spacing
 
+//Misure dell'intestazione
+private val LogoBoxSize = 88.dp
+private val LogoIconSize = 52.dp
+//Misure della foto profilo
+private val ProfilePhotoSize = 96.dp
+private val ProfileIconSize = 40.dp
+
 //Alcune pagine presentano una intestazione principale che ha quasi sempre la stessa struttura
 @Composable
 fun AHeader(
@@ -43,7 +50,7 @@ fun AHeader(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(88.dp)
+                .size(LogoBoxSize)
                 .background(
                     color = MaterialTheme.colorScheme.primary,
                     shape = MaterialTheme.shapes.extraLarge
@@ -54,7 +61,7 @@ fun AHeader(
                 painter = painterResource(R.drawable.ic_logo),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(52.dp)
+                modifier = Modifier.size(LogoIconSize)
             )
         }
 
@@ -142,7 +149,7 @@ fun AProfilePhoto(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(96.dp)
+                .size(ProfilePhotoSize)
                 .background(
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     shape = CircleShape
@@ -153,7 +160,7 @@ fun AProfilePhoto(
                 painter = painterResource(R.drawable.ic_user),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(40.dp)
+                modifier = Modifier.size(ProfileIconSize)
             )
         }
 
