@@ -57,7 +57,7 @@ fun ASliderSelector(
                     .clip(CircleShape)
                     .background(
                         if (isSelected) {
-                            MaterialTheme.colorScheme.onSurface
+                            MaterialTheme.colorScheme.surface
                         } else {
                             Color.Transparent
                         }
