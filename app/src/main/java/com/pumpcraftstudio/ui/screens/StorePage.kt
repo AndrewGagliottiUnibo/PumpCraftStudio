@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -33,6 +34,7 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import java.text.NumberFormat
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
 private val CoinSize = 26.dp
@@ -107,16 +109,35 @@ fun StorePage(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                     //Etichetta di saldo
                     Text(
-
+                        text = stringResource(R.string.shop_balance),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
 
                     //Saldo e icona crediti
                     Row(
-
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                     ) {
+                        //Icona dei PumpCrediti
+                        Icon(
+                            painter = painterResource(R.drawable.ic_coin),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.size(CoinSize)
+                        )
 
+                        //Saldo effettivo rimanente con formattazione a seconda della lingua
+                        //TODO - Lettura saldo da Room
+                        Text(
+                            text = NumberFormat.getIntegerInstance().format(credits),
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
                     }
                 }
+
+                //Scheda temi e Scheda avatar: contenuto dinamico della pagina
             }
 
         }
