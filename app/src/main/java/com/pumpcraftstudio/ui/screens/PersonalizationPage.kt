@@ -289,50 +289,50 @@ fun PersonalizationPage(
                         onSelected = { index -> distanceUnit = DistanceUnit.entries[index] }
                     )
                 }
+            }
 
-                //Selettore degli avvisi sonori: cambia la logica che diventa Sì/No
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.large)
-                        .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
-                        //La logica del cambio di preferenza si gestisce poi in Datastore
-                        // TODO
-                        .toggleable(
-                            value = isSoundsEnabled,
-                            onValueChange = { isSoundsEnabled = it },
-                            //Uso uno switch button che meglio si presta alla logica del sì/no
-                            role = Role.Switch
-                        )
-                        .padding(Spacing.lg),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-                    verticalAlignment = Alignment.CenterVertically
+            //Selettore degli avvisi sonori: cambia la logica che diventa Sì/No
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.large)
+                    .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
+                    //La logica del cambio di preferenza si gestisce poi in Datastore
+                    // TODO
+                    .toggleable(
+                        value = isSoundsEnabled,
+                        onValueChange = { isSoundsEnabled = it },
+                        //Uso uno switch button che meglio si presta alla logica del sì/no
+                        role = Role.Switch
+                    )
+                    .padding(Spacing.lg),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                 ) {
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                    ) {
-                        //Cosa cambi con il selettore
-                        Text(
-                            text = stringResource(R.string.personalization_sounds),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
+                    //Cosa cambi con il selettore
+                    Text(
+                        text = stringResource(R.string.personalization_sounds),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
 
-                        //A cosa servono i suoni
-                        Text(
-                            text = stringResource(R.string.personalization_sounds_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    //Il tocco altera visivamente lo stato da on/off
-                    Switch(
-                        checked = isSoundsEnabled,
-                        onCheckedChange = null
+                    //A cosa servono i suoni
+                    Text(
+                        text = stringResource(R.string.personalization_sounds_hint),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+
+                //Il tocco altera visivamente lo stato da on/off
+                Switch(
+                    checked = isSoundsEnabled,
+                    onCheckedChange = null
+                )
             }
         }
     }
