@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -53,6 +55,9 @@ private val CoinSize = 26.dp
 //Misure delle card dei temi
 private val PreviewHeight = 96.dp
 private val PreviewDotSize = 30.dp
+
+//Valore di aggruppamento delle card dei temi e degli avatar
+private const val CHUNK_SIZE = 2
 
 //Creo una enum locale per gestire le due tab Temi e Avatar
 private enum class ShopTab(@StringRes val label: Int) {
@@ -206,7 +211,7 @@ fun StorePage(
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
 
                         //Leggo i temi a coppie e li gestisco a coppie incolonnandoli nella pagina
-                        StoreTheme.entries.chunked(2).forEach { rowThemes ->
+                        StoreTheme.entries.chunked(CHUNK_SIZE).forEach { rowThemes ->
 
                             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
 
@@ -245,6 +250,41 @@ fun StorePage(
                                         verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                                     ) {
 
+                                        //Anteprima dei colori effettivi del tema
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(PreviewHeight)
+                                                .background(
+                                                    color = theme.previewBackground,
+                                                    shape = MaterialTheme.shapes.medium
+                                                ),
+                                            horizontalArrangement = Arrangement.Center,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+
+                                            //Inserimento dei 3 pallini di anteprima, con i colori
+                                            listOf(
+                                                theme.previewSurface,
+                                                theme.previewContainer,
+                                                theme.previewPrimary
+                                            ).forEach {
+
+                                                //Per ognuno dei colori creo un pallino dimostrativo
+                                                    color ->
+                                                Box(
+                                                    Modifier
+                                                        .size(PreviewDotSize)
+                                                        .background(color, CircleShape)
+                                                        .border(
+                                                            width = BorderSizes.selected,
+                                                            color = theme.previewSurface,
+                                                            shape = CircleShape
+                                                        )
+                                                )
+                                            }
+                                        }
+
                                         //Nome del tema
                                         Text(
                                             text = stringResource(theme.themeName),
@@ -264,6 +304,7 @@ fun StorePage(
                             }
                         }
                     }
+//--------------------------------------------------------------------------------------------------
 
                 //Se sto visualizzando gli avatar
                 ShopTab.AVATAR -> {
