@@ -118,6 +118,23 @@ val ForestDarkOutlineVariant = Color(0xFF3E4A3F)
 val ForestDarkError = Color(0xFFFFB4A5)
 
 //Tema scuro Midnight Purple
+val MidnightPrimary = Color(0xFFC69EFE)
+val MidnightOnPrimary = Color(0xFF160069)
+val MidnightPrimaryContainer = Color(0xFF3600BD)
+val MidnightOnPrimaryContainer = Color(0xFFF0E3FF)
+val MidnightSecondaryContainer = Color(0xFF3C2E51)
+val MidnightOnSecondaryContainer = Color(0xFFF0E3FF)
+val MidnightTertiary = Color(0xFFEDC073)
+val MidnightTertiaryContainer = Color(0xFF5E4200)
+val MidnightOnTertiaryContainer = Color(0xFFFFDEAC)
+val MidnightSurface = Color(0xFF000000)
+val MidnightSurfaceContainer = Color(0xFF1B1522)
+val MidnightSurfaceContainerLow = Color(0xFF150E1A)
+val MidnightSurfaceContainerHighest = Color(0xFF31283C)
+val MidnightOnSurface = Color(0xFFE5E1E8)
+val MidnightOnSurfaceVariant = Color(0xFFCBC4D4)
+val MidnightOutlineVariant = Color(0xFF433A4E)
+val MidnightError = Color(0xFFFFB4A5)
 
 //Tema scuro Yellow Sun
 
