@@ -137,6 +137,23 @@ val MidnightOutlineVariant = Color(0xFF433A4E)
 val MidnightError = Color(0xFFFFB4A5)
 
 //Tema scuro Yellow Sun
+val YellowSunPrimary = Color(0xFFF1C101)
+val YellowSunOnPrimary = Color(0xFF3D2F00)
+val YellowSunPrimaryContainer = Color(0xFF584400)
+val YellowSunOnPrimaryContainer = Color(0xFFFFDF98)
+val YellowSunSecondaryContainer = Color(0xFF50462E)
+val YellowSunOnSecondaryContainer = Color(0xFFF0E1C4)
+val YellowSunTertiary = Color(0xFFB9C3FF)
+val YellowSunTertiaryContainer = Color(0xFF1F448A)
+val YellowSunOnTertiaryContainer = Color(0xFFDDE1FE)
+val YellowSunSurface = Color(0xFF16130C)
+val YellowSunSurfaceContainer = Color(0xFF221F1A)
+val YellowSunSurfaceContainerLow = Color(0xFF1E1B16)
+val YellowSunSurfaceContainerHighest = Color(0xFF37342F)
+val YellowSunOnSurface = Color(0xFFE6E2DB)
+val YellowSunOnSurfaceVariant = Color(0xFFCEC6B6)
+val YellowSunOutlineVariant = Color(0xFF4D4639)
+val YellowSunError = Color(0xFFFFB4A5)
 
 //Tema chiaro Grey Shade
 
