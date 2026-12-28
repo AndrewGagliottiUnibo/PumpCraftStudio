@@ -99,3 +99,28 @@ val ForestLightOutlineVariant = Color(0xFFCAD8CA)
 val ForestLightError = Color(0xFFAC3327)
 
 //Tema scuro Forest Green
+val ForestDarkPrimary = Color(0xFF93D69B)
+val ForestDarkOnPrimary = Color(0xFF003911)
+val ForestDarkPrimaryContainer = Color(0xFF0A5221)
+val ForestDarkOnPrimaryContainer = Color(0xFFAFF3B6)
+val ForestDarkSecondaryContainer = Color(0xFF364C38)
+val ForestDarkOnSecondaryContainer = Color(0xFFCFE9D1)
+val ForestDarkTertiary = Color(0xFFEDC073)
+val ForestDarkTertiaryContainer = Color(0xFF5E4200)
+val ForestDarkOnTertiaryContainer = Color(0xFFFFDEAC)
+val ForestDarkSurface = Color(0xFF0F150F)
+val ForestDarkSurfaceContainer = Color(0xFF1C211C)
+val ForestDarkSurfaceContainerLow = Color(0xFF181D18)
+val ForestDarkSurfaceContainerHighest = Color(0xFF313631)
+val ForestDarkOnSurface = Color(0xFFDEE4DE)
+val ForestDarkOnSurfaceVariant = Color(0xFFBCCABD)
+val ForestDarkOutlineVariant = Color(0xFF3E4A3F)
+val ForestDarkError = Color(0xFFFFB4A5)
+
+//Tema scuro Midnight Purple
+
+//Tema scuro Yellow Sun
+
+//Tema chiaro Grey Shade
+
+//Tema chiaro Basic White
