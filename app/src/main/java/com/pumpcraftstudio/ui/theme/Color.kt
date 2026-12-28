@@ -59,3 +59,26 @@ val CrimsonLightOnSurface = Color(0xFF211A19)
 val CrimsonLightOnSurfaceVariant = Color(0xFF624E4C)
 val CrimsonLightOutlineVariant = Color(0xFFE7CFCD)
 val CrimsonLightError = Color(0xFFAC3327)
+
+//Tema scuro CrimsonRed
+val CrimsonDarkPrimary = Color(0xFFFFB3AF)
+val CrimsonDarkOnPrimary = Color(0xFF690014)
+val CrimsonDarkPrimaryContainer = Color(0xFF930021)
+val CrimsonDarkOnPrimaryContainer = Color(0xFFFEDAD7)
+val CrimsonDarkSecondaryContainer = Color(0xFF5F3E3C)
+val CrimsonDarkOnSecondaryContainer = Color(0xFFFEDAD7)
+val CrimsonDarkTertiary = Color(0xFFEDC073)
+val CrimsonDarkTertiaryContainer = Color(0xFF5E4200)
+val CrimsonDarkOnTertiaryContainer = Color(0xFFFFDEAC)
+val CrimsonDarkSurface = Color(0xFF1A1110)
+val CrimsonDarkSurfaceContainer = Color(0xFF251E1D)
+val CrimsonDarkSurfaceContainerLow = Color(0xFF211A19)
+val CrimsonDarkSurfaceContainerHighest = Color(0xFF3B3332)
+val CrimsonDarkOnSurface = Color(0xFFEBE0DF)
+val CrimsonDarkOnSurfaceVariant = Color(0xFFD9C1BF)
+val CrimsonDarkOutlineVariant = Color(0xFF554241)
+val CrimsonDarkError = Color(0xFFFFB4A5)
+
+//Tema chiaro ForestGreen
+
+//Tema scuro Forest Green
