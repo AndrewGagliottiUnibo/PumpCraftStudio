@@ -57,11 +57,11 @@ enum class StoreTheme(
         price = 0
     ),
 
-    
+
     //Temi con variante light e dark
     CRIMSON_RED_LIGHT(
         R.string.theme_crimson_red,
-        R.string.theme_crimson_red,
+        R.string.mode_light,
         CrimsonLightSurfaceContainerLow,
         CrimsonLightSurface,
         CrimsonLightPrimaryContainer,
@@ -69,15 +69,16 @@ enum class StoreTheme(
     ),
     CRIMSON_RED_DARK(
         R.string.theme_crimson_red,
-        R.string.theme_crimson_red,
+        R.string.mode_dark,
         CrimsonDarkSurfaceContainerLow,
         CrimsonDarkSurface,
         CrimsonDarkPrimaryContainer,
         CrimsonDarkPrimary,
     ),
+
     FOREST_GREEN_LIGHT(
         R.string.theme_forest_green,
-        R.string.theme_forest_green,
+        R.string.mode_light,
         ForestLightSurfaceContainerLow,
         ForestLightSurface,
         ForestLightPrimaryContainer,
@@ -85,16 +86,35 @@ enum class StoreTheme(
     ),
     FOREST_GREEN_DARK(
         R.string.theme_forest_green,
-        R.string.theme_forest_green,
+        R.string.mode_dark,
         ForestDarkSurfaceContainerLow,
         ForestDarkSurface,
         ForestDarkPrimaryContainer,
         ForestDarkPrimary,
     ),
 
+
     //Temi solo in dark mode
-//    MIDNIGHT_PURPLE(R.string.theme_midnight_purple, Color(0xFF3600BD), Color(0xFFC69EFE)),
-//    YELLOW_SUN(R.string.theme_yellow_sun, Color(0xFF584400), Color(0xFFF1C101)),
+    MIDNIGHT_PURPLE(
+        R.string.theme_midnight_purple,
+        R.string.shop_midnight_purple,
+
+        ForestDarkSurfaceContainerLow,
+        ForestDarkSurface,
+        ForestDarkPrimaryContainer,
+        ForestDarkPrimary,
+    ),
+
+    YELLOW_SUN(
+        R.string.theme_yellow_sun,
+        R.string.shop_yellow_sun,
+
+        ForestDarkSurfaceContainerLow,
+        ForestDarkSurface,
+        ForestDarkPrimaryContainer,
+        ForestDarkPrimary,
+    ),
+
 
     //Temi solo in light mode
 //    GREY_SHADE(R.string.theme_grey_shade, Color(0xFFDBE2F5), Color(0xFF404756)),
