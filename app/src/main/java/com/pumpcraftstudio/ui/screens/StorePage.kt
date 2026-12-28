@@ -199,44 +199,71 @@ fun StorePage(
             }
 
             //La scheda aperta ha il suo rispettivo contenuto
-            when(selectedTab) {
+            when (selectedTab) {
 
                 //Se sto visualizzando i temi
                 ShopTab.THEMES ->
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
 
-                    //Leggo i temi a coppie e li gestisco a coppie incolonnandoli nella pagina
-                    StoreTheme.entries.chunked(2).forEach { rowThemes ->
+                        //Leggo i temi a coppie e li gestisco a coppie incolonnandoli nella pagina
+                        StoreTheme.entries.chunked(2).forEach { rowThemes ->
 
-                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
 
-                            //Per ogni tema nella riga...
-                            rowThemes.forEach { theme ->
+                                //Per ogni tema nella riga...
+                                rowThemes.forEach { theme ->
 
-                                //...controllo se è in uso, sbloccato o bloccato
-                                val state = when {
-                                    theme == selectedTheme -> ThemeState.IN_USE
-                                    theme in ownedThemes -> ThemeState.UNLOCKED
-                                    else -> ThemeState.LOCKED
+                                    //...controllo se è in uso, sbloccato o bloccato
+                                    val state = when {
+                                        theme == selectedTheme -> ThemeState.IN_USE
+                                        theme in ownedThemes -> ThemeState.UNLOCKED
+                                        else -> ThemeState.LOCKED
+                                    }
+
+                                    //mi salvo preventivamente il valore vero o falso del tema in uso
+                                    //in un'altra variabile per gestirne l'aspetto grafico
+                                    val isUsed = state == ThemeState.IN_USE
+
+                                    //La card di ogni tema: in uso evidenziata, altrimenti no
+                                    Column(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .border(
+                                                width = if (isUsed) {
+                                                    BorderSizes.selected
+                                                } else {
+                                                    BorderSizes.normal
+                                                },
+                                                color = if (isUsed) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.outlineVariant
+                                                },
+                                                shape = MaterialTheme.shapes.large
+                                            )
+                                            .padding(Spacing.md),
+                                        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                                    ) {
+
+                                        //Nome del tema
+                                        Text(
+                                            text = stringResource(theme.themeName),
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+
+                                        //Tipo variante del tema
+                                        Text(
+                                            text = stringResource(theme.variant),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+
+                                        )
+                                    }
                                 }
-
-                                //mi salvo preventivamente il valore vero o falso del tema in uso
-                                //in un'altra variabile per gestirne l'aspetto grafico
-                                val isUsed = state == ThemeState.IN_USE
-
-                               
-
-
-
-
-
-
-
                             }
                         }
                     }
-
-                }
 
                 //Se sto visualizzando gli avatar
                 ShopTab.AVATAR -> {
