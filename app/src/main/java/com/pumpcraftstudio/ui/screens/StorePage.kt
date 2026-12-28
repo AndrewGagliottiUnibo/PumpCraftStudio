@@ -3,12 +3,14 @@ package com.pumpcraftstudio.ui.screens
 import android.content.res.Configuration
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -37,14 +39,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import com.pumpcraftstudio.ui.theme.StoreTheme
+import com.pumpcraftstudio.ui.theme.ThemeState
 import java.text.NumberFormat
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
 private val CoinSize = 26.dp
+
+//Misure delle card dei temi
+private val PreviewHeight = 96.dp
+private val PreviewDotSize = 30.dp
 
 //Creo una enum locale per gestire le due tab Temi e Avatar
 private enum class ShopTab(@StringRes val label: Int) {
@@ -66,8 +74,12 @@ fun StorePage(
     //Scheda del negozio aperta
     var selectedTab by rememberSaveable { mutableStateOf(ShopTab.THEMES) }
 
+    //Tema selezionato
+    //TODO Datastore per la preferenza del tema in uso
+    var selectedTheme by rememberSaveable { mutableStateOf(StoreTheme.BASE_LIGHT) }
+
     //Temi posseduti
-    //TODO salvataggio dati in Room per gli acquisti e Datastore per la preferenza del tema in uso
+    //TODO salvataggio dati in Room per gli acquisti
     val ownedThemes = setOf(StoreTheme.BASE_LIGHT, StoreTheme.BASE_DARK)
 
     //Colonna della pagina
@@ -186,7 +198,52 @@ fun StorePage(
                 }
             }
 
+            //La scheda aperta ha il suo rispettivo contenuto
+            when(selectedTab) {
 
+                //Se sto visualizzando i temi
+                ShopTab.THEMES ->
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                    //Leggo i temi a coppie e li gestisco a coppie incolonnandoli nella pagina
+                    StoreTheme.entries.chunked(2).forEach { rowThemes ->
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                            //Per ogni tema nella riga...
+                            rowThemes.forEach { theme ->
+
+                                //...controllo se è in uso, sbloccato o bloccato
+                                val state = when {
+                                    theme == selectedTheme -> ThemeState.IN_USE
+                                    theme in ownedThemes -> ThemeState.UNLOCKED
+                                    else -> ThemeState.LOCKED
+                                }
+
+                                //mi salvo preventivamente il valore vero o falso del tema in uso
+                                //in un'altra variabile per gestirne l'aspetto grafico
+                                val isUsed = state == ThemeState.IN_USE
+
+                               
+
+
+
+
+
+
+
+                            }
+                        }
+                    }
+
+                }
+
+                //Se sto visualizzando gli avatar
+                ShopTab.AVATAR -> {
+                    //TODO
+
+                }
+            }
         }
     }
 }
