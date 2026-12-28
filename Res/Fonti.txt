@@ -59,7 +59,7 @@
 
 - PrimaryTabRow: https://developer.android.com/reference/kotlin/androidx/compose/material3/PrimaryTabRow.composable
 
-
+- Temi e colori: https://material-foundation.github.io/material-theme-builder/
 
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
     https://kotlinlang.org/docs/coding-conventions.html
