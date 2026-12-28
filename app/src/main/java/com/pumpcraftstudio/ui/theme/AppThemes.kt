@@ -115,8 +115,22 @@ enum class StoreTheme(
 
 
     //Temi solo in light mode
-//    GREY_SHADE(R.string.theme_grey_shade, R.string.shop_only_light, Color(0xFFDBE2F5), Color(0xFF404756)),
-//    BASIC_WHITE(R.string.theme_basic_white, R.string.shop_only_light, Color(0xFFF2F2F2), Color(0xFF13294B))
+    GREY_SHADE(
+        R.string.shop_grey_shade,
+        R.string.shop_only_light,
+        GreyShadeSurfaceContainerLow,
+        GreyShadeSurface,
+        GreyShadePrimaryContainer,
+        GreyShadePrimary,
+    ),
+    BASIC_WHITE(
+        R.string.shop_basic_white,
+        R.string.shop_only_light,
+        BasicWhiteSurfaceContainerLow,
+        BasicWhiteSurface,
+        BasicWhitePrimaryContainer,
+        BasicWhitePrimary,
+    )
 }
 
 //Stato del tema per l'utente: in uso, sbloccato, bloccato
