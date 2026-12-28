@@ -40,4 +40,22 @@ val DarkOnSurfaceVariant = Color(0xFFCBC4D4)
 val DarkOutlineVariant = Color(0xFF4A4452)
 val DarkError = Color(0xFFFFB4A5)
 
-//Altri a seguire - vedi Mockup temi
+
+//Tema chiaro CrimsonRed
+val CrimsonLightPrimary = Color(0xFF930021)
+val CrimsonLightOnPrimary = Color(0xFFFFFFFF)
+val CrimsonLightPrimaryContainer = Color(0xFFFEDAD7)
+val CrimsonLightOnPrimaryContainer = Color(0xFF430000)
+val CrimsonLightSecondaryContainer = Color(0xFFFDD3D0)
+val CrimsonLightOnSecondaryContainer = Color(0xFF2F1312)
+val CrimsonLightTertiary = Color(0xFF7A590D)
+val CrimsonLightTertiaryContainer = Color(0xFFFFDEAC)
+val CrimsonLightOnTertiaryContainer = Color(0xFF261A00)
+val CrimsonLightSurface = Color(0xFFFEFCFB)
+val CrimsonLightSurfaceContainer = Color(0xFFF6EBEA)
+val CrimsonLightSurfaceContainerLow = Color(0xFFFCF1F0)
+val CrimsonLightSurfaceContainerHighest = Color(0xFFEBE0DF)
+val CrimsonLightOnSurface = Color(0xFF211A19)
+val CrimsonLightOnSurfaceVariant = Color(0xFF624E4C)
+val CrimsonLightOutlineVariant = Color(0xFFE7CFCD)
+val CrimsonLightError = Color(0xFFAC3327)
