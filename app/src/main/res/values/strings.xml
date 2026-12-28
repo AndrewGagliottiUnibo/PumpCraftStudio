@@ -80,7 +80,7 @@
     <string name="personalization_sounds">Avvisi sonori</string>
     <string name="personalization_sounds_hint">Bip ai cambi di fase dell\'allenamento</string>
 
-    <!-- Negozio -->
+    <!-- Store -->
     <string name="shop_title">Negozio</string>
     <string name="shop_balance">Il tuo saldo</string>
     <string name="shop_how_to_earn">Come guadagnare crediti</string>
