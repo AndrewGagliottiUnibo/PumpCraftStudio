@@ -96,29 +96,27 @@ enum class StoreTheme(
 
     //Temi solo in dark mode
     MIDNIGHT_PURPLE(
-        R.string.theme_midnight_purple,
         R.string.shop_midnight_purple,
-
-        ForestDarkSurfaceContainerLow,
-        ForestDarkSurface,
-        ForestDarkPrimaryContainer,
-        ForestDarkPrimary,
+        R.string.shop_only_dark,
+        MidnightSurfaceContainerLow,
+        MidnightSurface,
+        MidnightPrimaryContainer,
+        MidnightPrimary,
     ),
 
     YELLOW_SUN(
-        R.string.theme_yellow_sun,
         R.string.shop_yellow_sun,
-
-        ForestDarkSurfaceContainerLow,
-        ForestDarkSurface,
-        ForestDarkPrimaryContainer,
-        ForestDarkPrimary,
+        R.string.shop_only_dark,
+        YellowSunSurfaceContainerLow,
+        YellowSunSurface,
+        YellowSunPrimaryContainer,
+        YellowSunPrimary,
     ),
 
 
     //Temi solo in light mode
-//    GREY_SHADE(R.string.theme_grey_shade, Color(0xFFDBE2F5), Color(0xFF404756)),
-//    BASIC_WHITE(R.string.theme_basic_white, Color(0xFFF2F2F2), Color(0xFF13294B))
+//    GREY_SHADE(R.string.theme_grey_shade, R.string.shop_only_light, Color(0xFFDBE2F5), Color(0xFF404756)),
+//    BASIC_WHITE(R.string.theme_basic_white, R.string.shop_only_light, Color(0xFFF2F2F2), Color(0xFF13294B))
 }
 
 //Stato del tema per l'utente: in uso, sbloccato, bloccato
