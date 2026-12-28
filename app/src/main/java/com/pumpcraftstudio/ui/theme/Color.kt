@@ -175,4 +175,22 @@ val GreyShadeOnSurfaceVariant = Color(0xFF505259)
 val GreyShadeOutlineVariant = Color(0xFFD1D4DC)
 val GreyShadeError = Color(0xFFAC3327)
 
-//Tema chiaro Basic White
+//Tema chiaro Basic White - non segue le palette classiche, è un tema ad alto contrasto di solo
+//bianco, nero e blu
+val BasicWhitePrimary = Color(0xFF13294B)
+val BasicWhiteOnPrimary = Color(0xFFFFFFFF)
+val BasicWhitePrimaryContainer = Color(0xFFF2F2F2)
+val BasicWhiteOnPrimaryContainer = Color(0xFF000000)
+val BasicWhiteSecondaryContainer = Color(0xFFE6E6E6)
+val BasicWhiteOnSecondaryContainer = Color(0xFF000000)
+val BasicWhiteTertiary = Color(0xFF000000)
+val BasicWhiteTertiaryContainer = Color(0xFFF2F2F2)
+val BasicWhiteOnTertiaryContainer = Color(0xFF000000)
+val BasicWhiteSurface = Color(0xFFFFFFFF)
+val BasicWhiteSurfaceContainer = Color(0xFFF5F5F5)
+val BasicWhiteSurfaceContainerLow = Color(0xFFFAFAFA)
+val BasicWhiteSurfaceContainerHighest = Color(0xFFEBEBEB)
+val BasicWhiteOnSurface = Color(0xFF000000)
+val BasicWhiteOnSurfaceVariant = Color(0xFF5C5C5C)
+val BasicWhiteOutlineVariant = Color(0xFFD9D9D9)
+val BasicWhiteError = Color(0xFFB3261E)
