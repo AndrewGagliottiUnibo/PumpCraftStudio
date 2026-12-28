@@ -28,9 +28,9 @@ private val SegmentMinWidth = 64.dp
 //Selettore slider per ottimizzare la creazione di opzioni di scelta che hanno 2 valori disponibili
 @Composable
 fun ASliderSelector(
-    option: List<String>,
+    options: List<String>,
     selectedIndex: Int,
-    //Evento "dato" che ha in questo caso come parametro la scelta effettuata
+    //Evento "dato" che ha in questo caso come parametro la scelta effettuata (State Hoisting)
     onSelected: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -45,7 +45,7 @@ fun ASliderSelector(
             .selectableGroup()
     ) {
         //Per ognuna delle opzioni date in input, ne creo etichetta e radioButton
-        option.forEachIndexed { index, option ->
+        options.forEachIndexed { index, option ->
             val isSelected = index == selectedIndex
 
             //Box che contiene le opzioni

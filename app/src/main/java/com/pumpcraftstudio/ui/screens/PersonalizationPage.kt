@@ -172,7 +172,7 @@ fun PersonalizationPage(
                     //Per ogni entry dei temi esistenti...
                     AppTheme.entries.chunked(3).forEach { rowThemes ->
                         Row(
-                            //Dico a material di fare le card alte quanto la loro card più alta
+                            //Dico a Compose di fare le card alte quanto la loro card più alta
                             modifier = Modifier.height(IntrinsicSize.Min),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                         ) {
@@ -246,7 +246,7 @@ fun PersonalizationPage(
                     )
 
                     ASliderSelector(
-                        option = listOf(
+                        options = listOf(
                             stringResource(R.string.unit_kg),
                             stringResource(R.string.unit_lb)
                         ),
@@ -281,7 +281,7 @@ fun PersonalizationPage(
                     )
 
                     ASliderSelector(
-                        option = listOf(
+                        options = listOf(
                             stringResource(R.string.unit_km),
                             stringResource(R.string.unit_mi)
                         ),
