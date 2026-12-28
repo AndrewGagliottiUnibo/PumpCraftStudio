@@ -40,6 +40,7 @@ import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import com.pumpcraftstudio.ui.theme.StoreTheme
 import java.text.NumberFormat
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
@@ -64,6 +65,10 @@ fun StorePage(
 
     //Scheda del negozio aperta
     var selectedTab by rememberSaveable { mutableStateOf(ShopTab.THEMES) }
+
+    //Temi posseduti
+    //TODO salvataggio dati in Room per gli acquisti e Datastore per la preferenza del tema in uso
+    val ownedThemes = setOf(StoreTheme.BASE_LIGHT, StoreTheme.BASE_DARK)
 
     //Colonna della pagina
     Column(modifier = modifier.fillMaxSize()) {
