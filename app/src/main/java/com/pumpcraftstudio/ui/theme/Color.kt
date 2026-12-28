@@ -79,6 +79,23 @@ val CrimsonDarkOnSurfaceVariant = Color(0xFFD9C1BF)
 val CrimsonDarkOutlineVariant = Color(0xFF554241)
 val CrimsonDarkError = Color(0xFFFFB4A5)
 
-//Tema chiaro ForestGreen
+//Tema chiaro Forest Green
+val ForestLightPrimary = Color(0xFF0A5221)
+val ForestLightOnPrimary = Color(0xFFFFFFFF)
+val ForestLightPrimaryContainer = Color(0xFFAFF3B6)
+val ForestLightOnPrimaryContainer = Color(0xFF002200)
+val ForestLightSecondaryContainer = Color(0xFFC9E4CB)
+val ForestLightOnSecondaryContainer = Color(0xFF0C200D)
+val ForestLightTertiary = Color(0xFF7A590D)
+val ForestLightTertiaryContainer = Color(0xFFFFDEAC)
+val ForestLightOnTertiaryContainer = Color(0xFF261A00)
+val ForestLightSurface = Color(0xFFF7FEF8)
+val ForestLightSurfaceContainer = Color(0xFFE9F0E9)
+val ForestLightSurfaceContainerLow = Color(0xFFEFF5EF)
+val ForestLightSurfaceContainerHighest = Color(0xFFDEE4DE)
+val ForestLightOnSurface = Color(0xFF181D18)
+val ForestLightOnSurfaceVariant = Color(0xFF49564A)
+val ForestLightOutlineVariant = Color(0xFFCAD8CA)
+val ForestLightError = Color(0xFFAC3327)
 
 //Tema scuro Forest Green
