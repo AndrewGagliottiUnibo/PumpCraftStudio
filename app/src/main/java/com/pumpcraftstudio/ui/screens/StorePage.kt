@@ -268,10 +268,9 @@ fun StorePage(
                                                 theme.previewSurface,
                                                 theme.previewContainer,
                                                 theme.previewPrimary
-                                            ).forEach {
+                                            ).forEach { color ->
 
                                                 //Per ognuno dei colori creo un pallino dimostrativo
-                                                    color ->
                                                 Box(
                                                     Modifier
                                                         .size(PreviewDotSize)
