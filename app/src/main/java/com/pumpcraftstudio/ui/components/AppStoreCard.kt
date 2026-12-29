@@ -136,12 +136,68 @@ private fun AStoreButton(
     when (state) {
 
         //Se il tema è in uso, si fornisce una info
-        PreferenceState.IN_USE -> null
+        PreferenceState.IN_USE -> Button(
+            onClick = { },
+            enabled = false,
+            modifier = buttonModifier,
+            //Il pulsante così acquista i colori del tema in uso
+            colors = ButtonDefaults.buttonColors(
+                disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.theme_in_use),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
 
         //Se il tema è già stato acquistato ma non è in uso
-        PreferenceState.UNLOCKED -> null
+        PreferenceState.UNLOCKED -> Button(
+            //TODO - Aggiornamento preferenza in datastore
+            onClick = onApply,
+            modifier = buttonModifier,
+            contentPadding = PaddingValues(horizontal = Spacing.sm),
+            border = BorderStroke(
+                BorderSizes.normal,
+                MaterialTheme.colorScheme.outlineVariant
+            ),
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.shop_apply),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
 
         //Se il tema deve essere ancora acquistato
-        PreferenceState.LOCKED -> null
+        PreferenceState.LOCKED -> Button(
+            // TODO - gestire acquisto in room
+            onClick = onBuy,
+            modifier = buttonModifier,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+            )
+        ) {
+            //Icona del costo
+            Icon(
+                painter = painterResource(R.drawable.ic_coin),
+                contentDescription = null,
+                modifier = Modifier.size(PriceCoinSize)
+            )
+
+            //Spazio orizzontale tra icona crediti e costo
+            Spacer(Modifier.width(Spacing.xs))
+
+            //Costo monetario del tema
+            Text(
+                text = NumberFormat.getIntegerInstance()
+                    .format(price),
+                style = MaterialTheme.typography.labelMedium
+            )
+        }
     }
 }
