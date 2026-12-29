@@ -38,7 +38,7 @@ import com.pumpcraftstudio.ui.theme.DarkSurface
 import com.pumpcraftstudio.ui.theme.LightOutlineVariant
 import com.pumpcraftstudio.ui.theme.LightPrimary
 import com.pumpcraftstudio.ui.theme.LightSurface
-import com.pumpcraftstudio.ui.theme.ThemeState
+import com.pumpcraftstudio.ui.theme.PreferenceState
 
 //Misure comuni della card delle modalità, sono considerate costanti di Compose, quindi si possono
 //scrivere in maiuscolo oppure in Pascal Case.
@@ -151,12 +151,12 @@ fun AThemeOption(
     name: String,
     containerColor: Color,
     primaryColor: Color,
-    state: ThemeState,
+    state: PreferenceState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isUsed = state == ThemeState.IN_USE
-    val isLocked = state == ThemeState.LOCKED
+    val isUsed = state == PreferenceState.IN_USE
+    val isLocked = state == PreferenceState.LOCKED
 
     //Creazione della card
     Column(
@@ -224,19 +224,19 @@ fun AThemeOption(
         ) {
             when (state) {
                 //Stato del tema: in uso, contornato da un colore diverso dalle altre card
-                ThemeState.IN_USE -> Text(
+                PreferenceState.IN_USE -> Text(
                     text = stringResource(R.string.theme_in_use),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 //Stato del tema: sbloccato contrassegnato dalla keyword "Disponibile"
-                ThemeState.UNLOCKED -> Text(
+                PreferenceState.UNLOCKED -> Text(
                     text = stringResource(R.string.theme_unlocked),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 //Stato del tema: bloccato, simbolo del lucchetto per informazione aggiuntiva
-                ThemeState.LOCKED -> Icon(
+                PreferenceState.LOCKED -> Icon(
                     painter = painterResource(R.drawable.ic_lock),
                     contentDescription = stringResource(R.string.theme_locked),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

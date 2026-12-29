@@ -49,7 +49,7 @@ import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
-import com.pumpcraftstudio.ui.theme.ThemeState
+import com.pumpcraftstudio.ui.theme.PreferenceState
 
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
 @Composable
@@ -181,9 +181,9 @@ fun PersonalizationPage(
                                 //Per ogni tema esistente, controllo se è in uso o se è sbloccato
                                 //poi in base a questo se ne decide lo stile della card
                                 val state = when {
-                                    theme == selectedTheme -> ThemeState.IN_USE
-                                    theme in ownedThemes -> ThemeState.UNLOCKED
-                                    else -> ThemeState.LOCKED
+                                    theme == selectedTheme -> PreferenceState.IN_USE
+                                    theme in ownedThemes -> PreferenceState.UNLOCKED
+                                    else -> PreferenceState.LOCKED
                                 }
 
                                 //...ne disegno la card

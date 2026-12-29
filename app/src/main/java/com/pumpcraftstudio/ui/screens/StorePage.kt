@@ -51,7 +51,7 @@ import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import com.pumpcraftstudio.ui.theme.StoreTheme
-import com.pumpcraftstudio.ui.theme.ThemeState
+import com.pumpcraftstudio.ui.theme.PreferenceState
 import java.text.NumberFormat
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
@@ -229,14 +229,14 @@ fun StorePage(
 
                                     //...controllo se è in uso, sbloccato o bloccato
                                     val state = when {
-                                        theme == selectedTheme -> ThemeState.IN_USE
-                                        theme in ownedThemes -> ThemeState.UNLOCKED
-                                        else -> ThemeState.LOCKED
+                                        theme == selectedTheme -> PreferenceState.IN_USE
+                                        theme in ownedThemes -> PreferenceState.UNLOCKED
+                                        else -> PreferenceState.LOCKED
                                     }
 
                                     //mi salvo preventivamente il valore vero o falso del tema in uso
                                     //in un'altra variabile per gestirne l'aspetto grafico
-                                    val isUsed = state == ThemeState.IN_USE
+                                    val isUsed = state == PreferenceState.IN_USE
 
                                     //La card di ogni tema: in uso evidenziata, altrimenti no
                                     Column(
@@ -313,7 +313,7 @@ fun StorePage(
                                         when (state) {
 
                                             //Se il tema è in uso, si fornisce una info
-                                            ThemeState.IN_USE -> Button(
+                                            PreferenceState.IN_USE -> Button(
                                                 onClick = { },
                                                 enabled = false,
                                                 modifier = Modifier
@@ -332,7 +332,7 @@ fun StorePage(
                                             }
 
                                             //Se il tema è già stato acquistato ma non è in uso
-                                            ThemeState.UNLOCKED -> Button(
+                                            PreferenceState.UNLOCKED -> Button(
                                                 onClick = { selectedTheme = theme },
                                                 modifier = Modifier
                                                     .fillMaxWidth()
@@ -353,7 +353,7 @@ fun StorePage(
                                             }
 
                                             //Se il tema deve essere ancora acquistato
-                                            ThemeState.LOCKED -> Button(
+                                            PreferenceState.LOCKED -> Button(
                                                 // TODO - gestire acquisto in room
                                                 onClick = { },
                                                 modifier = Modifier

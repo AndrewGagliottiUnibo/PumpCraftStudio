@@ -159,8 +159,8 @@ enum class StoreTheme(
     )
 }
 
-//Stato del tema per l'utente: in uso, sbloccato, bloccato
-enum class ThemeState {
+//Stato del tema/avatar per l'utente: in uso, sbloccato, bloccato
+enum class PreferenceState {
     IN_USE,
     UNLOCKED,
     LOCKED
