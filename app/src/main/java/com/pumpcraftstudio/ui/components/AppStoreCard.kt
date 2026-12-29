@@ -79,12 +79,16 @@ fun AStoreCard(
     onBuy: () -> Unit,
     modifier: Modifier = Modifier,
 
-    //Parametri per le card degli avatar
+    //Parametri per gestire le card degli avatar
     variant: String? = null,
 
     //Anteprima di cosa si sta acquistando
     preview: @Composable () -> Unit
-    ) {
+) {
+
+    //mi salvo preventivamente il valore vero o falso dell'articolo in uso
+    //in un'altra variabile per gestirne l'aspetto grafico
+    val isUsed = state == ThemeState.IN_USE
 
     //La card di ogni tema: in uso evidenziata, altrimenti no
     Column(
@@ -106,131 +110,107 @@ fun AStoreCard(
         verticalArrangement = Arrangement.spacedBy(Spacing.sm)
     ) {
 
-        //Anteprima dei colori effettivi del tema
-        Row(
+        //Anteprima del contenuto della card: avatar o i 3 pallini
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(PreviewHeight)
-                .background(
-                    color = theme.previewBackground,
-                    shape = MaterialTheme.shapes.medium
-                ),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+                .background(backgroundPreview, MaterialTheme.shapes.medium),
+            contentAlignment = Alignment.Center
         ) {
-
-            //Inserimento dei 3 pallini di anteprima, con i colori
-            listOf(
-                theme.previewSurface,
-                theme.previewContainer,
-                theme.previewPrimary
-            ).forEach { color ->
-
-                //Per ognuno dei colori creo un pallino dimostrativo
-                Box(
-                    Modifier
-                        .size(PreviewDotSize)
-                        .background(color, CircleShape)
-                        .border(
-                            width = BorderSizes.selected,
-                            color = theme.previewSurface,
-                            shape = CircleShape
-                        )
-                )
-            }
+            preview()
         }
 
-        //Nome del tema
+        //Nome articolo in vendita
         Text(
-            text = stringResource(theme.themeName),
+            text = name,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        //Tipo variante del tema
-        Text(
-            text = stringResource(theme.variant),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        //Tipo variante dell'articolo - ma solo se esiste
+        if (variant != null) {
+            Text(
+                text = variant,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
 
-        )
-
-        //Anche il pulsante di acquisto cambia seconda dello stato
-        //del tema
-        when (state) {
-
-            //Se il tema è in uso, si fornisce una info
-            ThemeState.IN_USE -> Button(
-                onClick = { },
-                enabled = false,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(CardButtonHeight),
-                //Il pulsante così acquista i colori del tema in uso
-                colors = ButtonDefaults.buttonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.theme_in_use),
-                    style = MaterialTheme.typography.labelMedium
-                )
-            }
-
-            //Se il tema è già stato acquistato ma non è in uso
-            ThemeState.UNLOCKED -> Button(
-                onClick = { selectedTheme = theme },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(CardButtonHeight),
-                contentPadding = PaddingValues(horizontal = Spacing.sm),
-                border = BorderStroke(
-                    BorderSizes.normal,
-                    MaterialTheme.colorScheme.outlineVariant
-                ),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            ) {
-                Text(
-                    text = stringResource(R.string.shop_apply),
-                    style = MaterialTheme.typography.labelMedium
-                )
-            }
-
-            //Se il tema deve essere ancora acquistato
-            ThemeState.LOCKED -> Button(
-                // TODO - gestire acquisto in room
-                onClick = { },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(CardButtonHeight),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                )
-            ) {
-                //Icona del costo
-                Icon(
-                    painter = painterResource(R.drawable.ic_coin),
-                    contentDescription = null,
-                    modifier = Modifier.size(PriceCoinSize)
-                )
-
-                //Spazio orizzontale tra icona crediti e costo
-                Spacer(Modifier.width(Spacing.xs))
-
-                //Costo monetario del tema
-                Text(
-                    text = NumberFormat.getIntegerInstance()
-                        .format(theme.price),
-                    style = MaterialTheme.typography.labelMedium
-                )
-            }
+            )
         }
+
+        //Delego la gestione del pulsante di acquisto/di opzione del tema a un altro composable
+        AStoreButton(state = state, price =  price, onApply = onApply, onBuy =onBuy)
     }
 }
 
 //Pulsante di acquisto e di interazione con le card
+@Composable
+fun AStoreButton(
+    state: ThemeState,
+    price: Int,
+    onApply: () -> Unit,
+    onBuy: () -> Unit
+) {
+
+
+
+
+    //Se il tema è in uso, si fornisce una info
+
+    //Il pulsante così acquista i colori del tema in uso
+    colors = ButtonDefaults.buttonColors(
+        disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    )
+    ) {
+        Text(
+            text = stringResource(R.string.theme_in_use),
+            style = MaterialTheme.typography.labelMedium
+        )
+    }
+
+    //Se il tema è già stato acquistato ma non è in uso
+
+    border = BorderStroke(
+        BorderSizes.normal,
+        MaterialTheme.colorScheme.outlineVariant
+    ),
+    colors = ButtonDefaults.outlinedButtonColors(
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    ) {
+        Text(
+            text = stringResource(R.string.shop_apply),
+            style = MaterialTheme.typography.labelMedium
+        )
+    }
+
+    //Se il tema deve essere ancora acquistato
+
+    //Icona del costo
+    Icon(
+        painter = painterResource(R.drawable.ic_coin),
+        contentDescription = null,
+        modifier = Modifier.size(PriceCoinSize)
+    )
+
+    //Spazio orizzontale tra icona crediti e costo
+    Spacer(Modifier.width(Spacing.xs))
+
+    //Costo monetario del tema
+    Text(
+        text = NumberFormat.getIntegerInstance()
+            .format(theme.price),
+        style = MaterialTheme.typography.labelMedium
+    )
+}
+}
+}
+
+
+
+
+
+
+}
 
