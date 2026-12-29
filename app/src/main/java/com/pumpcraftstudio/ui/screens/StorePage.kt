@@ -2,26 +2,20 @@ package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,12 +40,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.components.AStoreCard
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.PreferenceState
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import com.pumpcraftstudio.ui.theme.StoreTheme
-import com.pumpcraftstudio.ui.theme.PreferenceState
 import java.text.NumberFormat
 
 //Dimensioni icona usata di fianco al saldo numerico dell'account
@@ -234,43 +229,25 @@ fun StorePage(
                                         else -> PreferenceState.LOCKED
                                     }
 
-                                    //mi salvo preventivamente il valore vero o falso del tema in uso
-                                    //in un'altra variabile per gestirne l'aspetto grafico
-                                    val isUsed = state == PreferenceState.IN_USE
+                                    //Card dello store che definisce le sue proprietà grafiche e
+                                    //crea il contenuto in base ai parametri: vedi preview()
+                                    AStoreCard(
+                                        name = stringResource(theme.themeName),
+                                        variant = stringResource(theme.variant),
+                                        backgroundPreview = theme.previewBackground,
+                                        state = state,
+                                        price = theme.price,
 
-                                    //La card di ogni tema: in uso evidenziata, altrimenti no
-                                    Column(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .border(
-                                                width = if (isUsed) {
-                                                    BorderSizes.selected
-                                                } else {
-                                                    BorderSizes.normal
-                                                },
-                                                color = if (isUsed) {
-                                                    MaterialTheme.colorScheme.primary
-                                                } else {
-                                                    MaterialTheme.colorScheme.outlineVariant
-                                                },
-                                                shape = MaterialTheme.shapes.large
-                                            )
-                                            .padding(Spacing.md),
-                                        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                                        //TODO - Aggiornamento preferenza in datastore
+                                        onApply = { selectedTheme = theme },
+
+                                        // TODO - gestire acquisto in room
+                                        onBuy = { },
+                                        modifier = Modifier.weight(1f)
                                     ) {
 
                                         //Anteprima dei colori effettivi del tema
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .height(PreviewHeight)
-                                                .background(
-                                                    color = theme.previewBackground,
-                                                    shape = MaterialTheme.shapes.medium
-                                                ),
-                                            horizontalArrangement = Arrangement.Center,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
+                                        Row {
 
                                             //Inserimento dei 3 pallini di anteprima, con i colori
                                             listOf(
@@ -289,96 +266,6 @@ fun StorePage(
                                                             color = theme.previewSurface,
                                                             shape = CircleShape
                                                         )
-                                                )
-                                            }
-                                        }
-
-                                        //Nome del tema
-                                        Text(
-                                            text = stringResource(theme.themeName),
-                                            style = MaterialTheme.typography.titleSmall,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-
-                                        //Tipo variante del tema
-                                        Text(
-                                            text = stringResource(theme.variant),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-
-                                        )
-
-                                        //Anche il pulsante di acquisto cambia seconda dello stato
-                                        //del tema
-                                        when (state) {
-
-                                            //Se il tema è in uso, si fornisce una info
-                                            PreferenceState.IN_USE -> Button(
-                                                onClick = { },
-                                                enabled = false,
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(CardButtonHeight),
-                                                //Il pulsante così acquista i colori del tema in uso
-                                                colors = ButtonDefaults.buttonColors(
-                                                    disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                                    disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                                                )
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.theme_in_use),
-                                                    style = MaterialTheme.typography.labelMedium
-                                                )
-                                            }
-
-                                            //Se il tema è già stato acquistato ma non è in uso
-                                            PreferenceState.UNLOCKED -> Button(
-                                                onClick = { selectedTheme = theme },
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(CardButtonHeight),
-                                                contentPadding = PaddingValues(horizontal = Spacing.sm),
-                                                border = BorderStroke(
-                                                    BorderSizes.normal,
-                                                    MaterialTheme.colorScheme.outlineVariant
-                                                ),
-                                                colors = ButtonDefaults.outlinedButtonColors(
-                                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.shop_apply),
-                                                    style = MaterialTheme.typography.labelMedium
-                                                )
-                                            }
-
-                                            //Se il tema deve essere ancora acquistato
-                                            PreferenceState.LOCKED -> Button(
-                                                // TODO - gestire acquisto in room
-                                                onClick = { },
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(CardButtonHeight),
-                                                colors = ButtonDefaults.buttonColors(
-                                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                                                )
-                                            ) {
-                                                //Icona del costo
-                                                Icon(
-                                                    painter = painterResource(R.drawable.ic_coin),
-                                                    contentDescription = null,
-                                                    modifier = Modifier.size(PriceCoinSize)
-                                                )
-
-                                                //Spazio orizzontale tra icona crediti e costo
-                                                Spacer(Modifier.width(Spacing.xs))
-
-                                                //Costo monetario del tema
-                                                Text(
-                                                    text = NumberFormat.getIntegerInstance()
-                                                        .format(theme.price),
-                                                    style = MaterialTheme.typography.labelMedium
                                                 )
                                             }
                                         }
