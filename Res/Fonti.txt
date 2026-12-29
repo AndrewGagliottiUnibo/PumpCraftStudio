@@ -61,6 +61,10 @@
 
 - Temi e colori: https://material-foundation.github.io/material-theme-builder/
 
+- Slot based layouts: http://youtube.com/watch?v=UjOVRUSdO14&t=74s
+    https://developer.android.com/develop/ui/compose/layouts/basics#slot-based-layouts
+    https://www.youtube.com/watch?v=BQLdOLAtN2w
+
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
     https://kotlinlang.org/docs/coding-conventions.html
 	https://developer.android.com/develop/ui/compose/accessibility/semantics
