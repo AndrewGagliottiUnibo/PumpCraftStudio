@@ -1,6 +1,7 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import android.widget.Button
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +57,10 @@ private val CoinSize = 26.dp
 //Misure delle card dei temi
 private val PreviewHeight = 96.dp
 private val PreviewDotSize = 30.dp
+
+//Valori e dimensioni del pulsante delle card di acquisto
+private val CardButtonHeight = 48.dp
+private val PriceCoinSize = 16.dp
 
 //Valore di aggruppamento delle card dei temi e degli avatar
 private const val CHUNK_SIZE = 2
@@ -298,6 +304,34 @@ fun StorePage(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
 
                                         )
+
+                                        //Anche il pulsante di acquisto cambia seconda dello stato
+                                        //del tema
+                                        when(state) {
+
+                                            //Se il tema è in uso, si fornisce una info
+                                            ThemeState.IN_USE -> Button(
+                                                onClick = { },
+                                                enabled = false,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(CardButtonHeight),
+                                                colors = ButtonDefaults.buttonColors(
+                                                    disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                                    disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                                ) ) {
+                                                    Text(
+                                                        text = stringResource(R.string.theme_in_use),
+                                                        style = MaterialTheme.typography.labelMedium
+                                                    )
+                                                }
+
+                                            //Se il tema è già stato acquistato ma non è in uso
+                                            ThemeState.UNLOCKED -> null
+
+
+                                            else -> null
+                                        }
                                     }
                                 }
                             }
