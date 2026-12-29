@@ -347,7 +347,7 @@ fun StorePage(
                                                 )
                                             ) {
                                                 Text(
-                                                    text = stringResource(R.string.shop_free_apply),
+                                                    text = stringResource(R.string.shop_apply),
                                                     style = MaterialTheme.typography.labelMedium
                                                 )
                                             }
@@ -360,8 +360,8 @@ fun StorePage(
                                                     .fillMaxWidth()
                                                     .height(CardButtonHeight),
                                                 colors = ButtonDefaults.buttonColors(
-                                                    disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                                                    disabledContentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
                                                 )
                                             ) {
                                                 //Icona del costo
