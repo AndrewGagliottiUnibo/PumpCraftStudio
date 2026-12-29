@@ -1,13 +1,14 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
-import android.widget.Button
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -331,17 +332,33 @@ fun StorePage(
                                             }
 
                                             //Se il tema è già stato acquistato ma non è in uso
-                                            ThemeState.UNLOCKED -> null
+                                            ThemeState.UNLOCKED -> Button(
+                                                onClick = { selectedTheme = theme },
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(CardButtonHeight),
+                                                contentPadding = PaddingValues(horizontal = Spacing.sm),
+                                                border = BorderStroke(
+                                                    BorderSizes.normal,
+                                                    MaterialTheme.colorScheme.outlineVariant
+                                                ),
+                                                colors = ButtonDefaults.outlinedButtonColors(
+                                                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.shop_free_apply),
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
 
                                             //Se il tema deve essere ancora acquistato
                                             ThemeState.LOCKED -> Button(
                                                 // TODO - gestire acquisto in room
                                                 onClick = { },
-                                                enabled = false,
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .height(CardButtonHeight),
-                                                //Il pulsante così acquista i colori del tema in uso
                                                 colors = ButtonDefaults.buttonColors(
                                                     disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
                                                     disabledContentColor = MaterialTheme.colorScheme.onTertiaryContainer
@@ -359,7 +376,8 @@ fun StorePage(
 
                                                 //Costo monetario del tema
                                                 Text(
-                                                    text = NumberFormat.getIntegerInstance().format(theme.price),
+                                                    text = NumberFormat.getIntegerInstance()
+                                                        .format(theme.price),
                                                     style = MaterialTheme.typography.labelMedium
                                                 )
                                             }
