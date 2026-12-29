@@ -46,6 +46,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.ui.screens.CardButtonHeight
+import com.pumpcraftstudio.ui.screens.PreviewDotSize
+import com.pumpcraftstudio.ui.screens.PreviewHeight
+import com.pumpcraftstudio.ui.screens.PriceCoinSize
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -64,7 +68,152 @@ private val PriceCoinSize = 16.dp
 
 
 //Card articolo del negozio, composable riutilizzabile sia per i temi che per gli avatar
+fun AStoreCard() {
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .border(
+                width = if (isUsed) {
+                    BorderSizes.selected
+                } else {
+                    BorderSizes.normal
+                },
+                color = if (isUsed) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant
+                },
+                shape = MaterialTheme.shapes.large
+            )
+            .padding(Spacing.md),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+    ) {
 
+        //Anteprima dei colori effettivi del tema
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(PreviewHeight)
+                .background(
+                    color = theme.previewBackground,
+                    shape = MaterialTheme.shapes.medium
+                ),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            //Inserimento dei 3 pallini di anteprima, con i colori
+            listOf(
+                theme.previewSurface,
+                theme.previewContainer,
+                theme.previewPrimary
+            ).forEach { color ->
+
+                //Per ognuno dei colori creo un pallino dimostrativo
+                Box(
+                    Modifier
+                        .size(PreviewDotSize)
+                        .background(color, CircleShape)
+                        .border(
+                            width = BorderSizes.selected,
+                            color = theme.previewSurface,
+                            shape = CircleShape
+                        )
+                )
+            }
+        }
+
+        //Nome del tema
+        Text(
+            text = stringResource(theme.themeName),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+
+        //Tipo variante del tema
+        Text(
+            text = stringResource(theme.variant),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+
+        )
+
+        //Anche il pulsante di acquisto cambia seconda dello stato
+        //del tema
+        when (state) {
+
+            //Se il tema è in uso, si fornisce una info
+            ThemeState.IN_USE -> Button(
+                onClick = { },
+                enabled = false,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(CardButtonHeight),
+                //Il pulsante così acquista i colori del tema in uso
+                colors = ButtonDefaults.buttonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.theme_in_use),
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+
+            //Se il tema è già stato acquistato ma non è in uso
+            ThemeState.UNLOCKED -> Button(
+                onClick = { selectedTheme = theme },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(CardButtonHeight),
+                contentPadding = PaddingValues(horizontal = Spacing.sm),
+                border = BorderStroke(
+                    BorderSizes.normal,
+                    MaterialTheme.colorScheme.outlineVariant
+                ),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.shop_apply),
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+
+            //Se il tema deve essere ancora acquistato
+            ThemeState.LOCKED -> Button(
+                // TODO - gestire acquisto in room
+                onClick = { },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(CardButtonHeight),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+            ) {
+                //Icona del costo
+                Icon(
+                    painter = painterResource(R.drawable.ic_coin),
+                    contentDescription = null,
+                    modifier = Modifier.size(PriceCoinSize)
+                )
+
+                //Spazio orizzontale tra icona crediti e costo
+                Spacer(Modifier.width(Spacing.xs))
+
+                //Costo monetario del tema
+                Text(
+                    text = NumberFormat.getIntegerInstance()
+                        .format(theme.price),
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+        }
+    }
+}
 
 //Pulsante di acquisto e di interazione con le card
 
