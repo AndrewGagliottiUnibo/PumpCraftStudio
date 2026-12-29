@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -307,7 +309,7 @@ fun StorePage(
 
                                         //Anche il pulsante di acquisto cambia seconda dello stato
                                         //del tema
-                                        when(state) {
+                                        when (state) {
 
                                             //Se il tema è in uso, si fornisce una info
                                             ThemeState.IN_USE -> Button(
@@ -316,21 +318,51 @@ fun StorePage(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .height(CardButtonHeight),
+                                                //Il pulsante così acquista i colori del tema in uso
                                                 colors = ButtonDefaults.buttonColors(
                                                     disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                                                     disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                                                ) ) {
-                                                    Text(
-                                                        text = stringResource(R.string.theme_in_use),
-                                                        style = MaterialTheme.typography.labelMedium
-                                                    )
-                                                }
+                                                )
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.theme_in_use),
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
 
                                             //Se il tema è già stato acquistato ma non è in uso
                                             ThemeState.UNLOCKED -> null
 
+                                            //Se il tema deve essere ancora acquistato
+                                            ThemeState.LOCKED -> Button(
+                                                // TODO - gestire acquisto in room
+                                                onClick = { },
+                                                enabled = false,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(CardButtonHeight),
+                                                //Il pulsante così acquista i colori del tema in uso
+                                                colors = ButtonDefaults.buttonColors(
+                                                    disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                                                    disabledContentColor = MaterialTheme.colorScheme.onTertiaryContainer
+                                                )
+                                            ) {
+                                                //Icona del costo
+                                                Icon(
+                                                    painter = painterResource(R.drawable.ic_coin),
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(PriceCoinSize)
+                                                )
 
-                                            else -> null
+                                                //Spazio orizzontale tra icona crediti e costo
+                                                Spacer(Modifier.width(Spacing.xs))
+
+                                                //Costo monetario del tema
+                                                Text(
+                                                    text = NumberFormat.getIntegerInstance().format(theme.price),
+                                                    style = MaterialTheme.typography.labelMedium
+                                                )
+                                            }
                                         }
                                     }
                                 }
