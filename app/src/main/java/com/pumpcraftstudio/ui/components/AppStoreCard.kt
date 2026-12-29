@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -68,10 +69,26 @@ private val PriceCoinSize = 16.dp
 
 
 //Card articolo del negozio, composable riutilizzabile sia per i temi che per gli avatar
-fun AStoreCard() {
+@Composable
+fun AStoreCard(
+    name: String,
+    backgroundPreview: Color,
+    state: ThemeState,
+    price: Int,
+    onApply: () -> Unit,
+    onBuy: () -> Unit,
+    modifier: Modifier = Modifier,
+
+    //Parametri per le card degli avatar
+    variant: String? = null,
+
+    //Anteprima di cosa si sta acquistando
+    preview: @Composable () -> Unit
+    ) {
+
+    //La card di ogni tema: in uso evidenziata, altrimenti no
     Column(
         modifier = Modifier
-            .weight(1f)
             .border(
                 width = if (isUsed) {
                     BorderSizes.selected
