@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Spacing
-import com.pumpcraftstudio.ui.theme.ThemeState
+import com.pumpcraftstudio.ui.theme.PreferenceState
 import java.text.NumberFormat
 
 
@@ -45,7 +45,7 @@ private val PriceCoinSize = 16.dp
 fun AStoreCard(
     name: String,
     backgroundPreview: Color,
-    state: ThemeState,
+    state: PreferenceState,
     price: Int,
     onApply: () -> Unit,
     onBuy: () -> Unit,
@@ -60,7 +60,7 @@ fun AStoreCard(
 
     //mi salvo preventivamente il valore vero o falso dell'articolo in uso
     //in un'altra variabile per gestirne l'aspetto grafico
-    val isUsed = state == ThemeState.IN_USE
+    val isUsed = state == PreferenceState.IN_USE
 
     //La card di ogni tema: in uso evidenziata, altrimenti no
     Column(
@@ -121,10 +121,27 @@ fun AStoreCard(
 //Pulsante di acquisto e di interazione con le card
 @Composable
 private fun AStoreButton(
-    state: ThemeState,
+    state: PreferenceState,
     price: Int,
     onApply: () -> Unit,
     onBuy: () -> Unit
 ) {
 
+    //Misure comuni a tutti i pulsanti
+    val buttonModifier = Modifier
+        .fillMaxWidth()
+        .height(CardButtonHeight)
+
+    //A seconda che il tema sia in uso, sbloccato o bloccato, creo un bottone diverso
+    when (state) {
+
+        //Se il tema è in uso, si fornisce una info
+        PreferenceState.IN_USE -> null
+
+        //Se il tema è già stato acquistato ma non è in uso
+        PreferenceState.UNLOCKED -> null
+
+        //Se il tema deve essere ancora acquistato
+        PreferenceState.LOCKED -> null
+    }
 }
