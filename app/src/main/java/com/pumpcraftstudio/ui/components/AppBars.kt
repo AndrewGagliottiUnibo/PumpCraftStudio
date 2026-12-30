@@ -31,7 +31,7 @@ fun ATopBar(
                 )
             }
         },
-        //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity,
+        //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActivity,
         //qui mi limito a dare poco più spazio sopra
         windowInsets = WindowInsets(top = Margin.topBar)
     )
