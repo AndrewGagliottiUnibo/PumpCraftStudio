@@ -65,6 +65,8 @@
     https://developer.android.com/develop/ui/compose/layouts/basics#slot-based-layouts
     https://www.youtube.com/watch?v=BQLdOLAtN2w
 
+- Avatar 3D: Material 3 Design Kit di Google, licenza CC BY 4.0
+
 - Best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
     https://kotlinlang.org/docs/coding-conventions.html
 	https://developer.android.com/develop/ui/compose/accessibility/semantics
