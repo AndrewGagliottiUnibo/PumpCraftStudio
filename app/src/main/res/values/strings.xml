@@ -106,6 +106,27 @@
     <string name="avatar_skater">Skater</string>
     <string name="avatar_cyclist">Ciclista</string>
 
+    <!-- Account page strings -->
+    <string name="account_title">Account e dati personali</string>
+    <string name="account_photo">Foto</string>
+    <string name="account_avatar">Avatar</string>
+    <string name="account_choose_avatar">Scegli tra i tuoi avatar</string>
+    <string name="account_from_google">da Google</string>
+    <string name="account_weight">Peso attuale</string>
+    <string name="account_weight_value">%1$.1f kg</string>
+    <plurals name="account_weight_days">
+        <item quantity="one">registrato %1$d giorno fa</item>
+        <item quantity="other">registrato %1$d giorni fa</item>
+    </plurals>
+    <string name="account_register_weight">Registra peso</string>
+    <string name="account_weight_reward">+%1$d a settimana</string>
+    <string name="account_health_connect">Health Connect</string>
+    <string name="account_health_connect_hint">Passi, calorie e peso dallo smartwatch</string>
+    <string name="account_delete">Cancella profilo</string>
+    <string name="account_delete_note">Elimina l\'account e tutti i dati salvati.</string>
+    <string name="account_delete_title">Cancellare il profilo?</string>
+    <string name="account_delete_text">L\'account e tutti i dati salvati verranno eliminati per sempre.</string>
+
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
     <string name="tutorial_next">Avanti</string>
