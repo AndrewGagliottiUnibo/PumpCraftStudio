@@ -80,7 +80,7 @@ fun RegistrationPage(
             modifier = Modifier.fillMaxWidth()
         )
 
-        //Sezione foto profilo e didascalia, gestione aggiunta foto da galleria o scattata
+        //Sezione foto profilo, gestione aggiunta foto da galleria o scattata
         //sul momento
         AProfilePhoto(
             onAddPhoto = { /* TODO photo pick da galleria oppure scattata al momento */ },
