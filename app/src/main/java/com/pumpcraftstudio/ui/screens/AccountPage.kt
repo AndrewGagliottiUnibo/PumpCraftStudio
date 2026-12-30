@@ -1,19 +1,48 @@
 package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
+import com.pumpcraftstudio.ui.components.ATopBar
+import com.pumpcraftstudio.ui.structure.Spacing
 
-private enum class ProfileImage { PHOTO, AVATAR  }
+//Misure della immagine di profilo
+private val ProfileImageSize = 112.dp
+private val ProfileIconSize = 52.dp
+
+
+//Tipi di immagine di profilo
+private enum class ProfileImage { PHOTO, AVATAR }
 
 @Composable
 fun AccountPage(
@@ -42,8 +71,67 @@ fun AccountPage(
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
     //Contenuto della pagina
-    //TODO
+    Column(modifier = modifier.fillMaxSize()) {
 
+        //Top bar di navigazione con titolo
+        ATopBar(pageTitle = stringResource(R.string.account_title), onBack = onBack)
+
+        //Contenuto scorrevole della pagina
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(
+                    start = Spacing.xl,
+                    end = Spacing.xl,
+                    top = Spacing.lg,
+                    bottom = Spacing.uxl
+                ),
+
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxl)
+        ) {
+
+            //Immagine del profilo dell'utente
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
+            ) {
+
+                //Il contenitore della immagine di profilo
+                Box(
+                    modifier = Modifier
+                        .size(ProfileImageSize)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    //Una foto profilo o è un avatar...
+                    if (profileImage == ProfileImage.AVATAR) {
+                        Image(
+                            painter = painterResource(avatar.image),
+                            contentDescription = stringResource(avatar.avatarName),
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        //...o è una immagine caricata dall'utente
+                        //TODO - foto caricata dall'utente
+                        Icon(
+                            painter = painterResource(R.drawable.ic_user),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.size(ProfileIconSize)
+                        )
+                    }
+                }
+
+
+
+
+            }
+        }
+    }
 
 }
 
