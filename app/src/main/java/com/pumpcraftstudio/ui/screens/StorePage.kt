@@ -52,13 +52,7 @@ import java.text.NumberFormat
 //Dimensioni icona usata di fianco al saldo numerico dell'account
 private val CoinSize = 26.dp
 
-//Misure delle card dei temi
-private val PreviewHeight = 96.dp
 private val PreviewDotSize = 30.dp
-
-//Valori e dimensioni del pulsante delle card di acquisto
-private val CardButtonHeight = 48.dp
-private val PriceCoinSize = 16.dp
 
 //Valore di aggruppamento delle card dei temi e degli avatar
 private const val CHUNK_SIZE = 2
