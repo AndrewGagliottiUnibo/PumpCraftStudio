@@ -95,6 +95,15 @@
     <string name="shop_basic_white">Basic White</string>
     <string name="shop_apply">Applica</string>
 
+    <!-- Avatar Store -->
+    <string name="avatar_puppy">Animaletto</string>
+    <string name="avatar_earphones">Cuffiette</string>
+    <string name="avatar_tai_chi">Tai Chi</string>
+    <string name="avatar_cold_drink">Bibita fresca</string>
+    <string name="avatar_guide_dog">Cane guida</string>
+    <string name="avatar_skater">Skater</string>
+    <string name="avatar_cyclist">Ciclista</string>
+
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
     <string name="tutorial_next">Avanti</string>
