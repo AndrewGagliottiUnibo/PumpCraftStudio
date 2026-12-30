@@ -3,8 +3,7 @@ package com.pumpcraftstudio.ui.theme
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.pumpcraftstudio.R
-
-private const val THEME_PRICE = 2500
+import com.pumpcraftstudio.data.Prices
 
 enum class AppTheme(
     @StringRes val themeName: Int,
@@ -61,7 +60,7 @@ enum class StoreTheme(
     val previewSurface: Color,
     val previewContainer: Color,
     val previewPrimary: Color,
-    val price: Int = THEME_PRICE
+    val price: Int = Prices.THEME
 ) {
     //Temi base gratuiti con variante light e dark
     BASE_LIGHT(
@@ -71,7 +70,7 @@ enum class StoreTheme(
         LightSurface,
         LightPrimaryContainer,
         LightPrimary,
-        price = 0
+        price = Prices.FREE
     ),
     BASE_DARK(
         R.string.mode_dark,
@@ -80,7 +79,7 @@ enum class StoreTheme(
         DarkSurface,
         DarkPrimaryContainer,
         DarkPrimary,
-        price = 0
+        price = Prices.FREE
     ),
 
 

@@ -51,6 +51,9 @@ import com.pumpcraftstudio.ui.theme.AppTheme
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import com.pumpcraftstudio.ui.theme.PreferenceState
 
+//Costante nella gestione delle card dei temi
+private const val CHUNK_SIZE = 3
+
 //Schermata di personalizzazione, in cui l'utente interagisce con temi, suoni e unità di misura
 @Composable
 fun PersonalizationPage(
@@ -170,7 +173,7 @@ fun PersonalizationPage(
                     verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
                     //Per ogni entry dei temi esistenti...
-                    AppTheme.entries.chunked(3).forEach { rowThemes ->
+                    AppTheme.entries.chunked(CHUNK_SIZE).forEach { rowThemes ->
                         Row(
                             //Dico a Compose di fare le card alte quanto la loro card più alta
                             modifier = Modifier.height(IntrinsicSize.Min),
@@ -201,7 +204,7 @@ fun PersonalizationPage(
 
                             //Creo spazi vuoti per evitare che la card o le card finali che avanzano
                             //e che lasciano una riga incompleta, si stretchino in modo incorretto
-                            repeat(3 - rowThemes.size) {
+                            repeat(CHUNK_SIZE - rowThemes.size) {
                                 Spacer(Modifier.weight(1f))
                             }
                         }
