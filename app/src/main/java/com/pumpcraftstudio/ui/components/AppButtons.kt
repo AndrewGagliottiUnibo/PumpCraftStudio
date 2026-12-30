@@ -65,7 +65,10 @@ fun AOutlinedButton(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
     isEnabled: Boolean = true,
-    isColored: Boolean = false
+    isColored: Boolean = false,
+
+    //Azioni pericolose richiedono bordo e testo rossi
+    isDangerous: Boolean = false
 ) {
     OutlinedButton(
         onClick = onClick,
@@ -75,11 +78,19 @@ fun AOutlinedButton(
 
         //Override delle caratteristiche che material da alle icone su testo e bordo
         colors = ButtonDefaults.outlinedButtonColors(
-            contentColor = MaterialTheme.colorScheme.onSurface
+            contentColor = if(isDangerous) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            }
         ),
         border = BorderStroke(
             BorderSizes.normal,
-            MaterialTheme.colorScheme.outlineVariant
+            if(isDangerous) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            }
         )
     ) {
         //Rimando la specifica delle proprietà comuni a un'altra funzione
