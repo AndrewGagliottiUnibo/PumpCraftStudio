@@ -58,9 +58,6 @@ private val ProfileIconSize = 52.dp
 private val EmailBoxHeight = 52.dp
 private val RewardCoinSize = 14.dp
 
-//Variabile per il massimo numero di linee del campo email
-private const val MAX_N_LINES = 1
-
 //Tipi di immagine di profilo
 private enum class ProfileImage { PHOTO, AVATAR }
 
@@ -211,6 +208,8 @@ fun AccountPage(
 
                 //E-mail
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+
+                    //Etichetta campo e-mail
                     Text(
                         text = stringResource(R.string.email_label),
                         style = MaterialTheme.typography.bodySmall,
@@ -231,13 +230,13 @@ fun AccountPage(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
 
-                        //Etichetta campo email
+                        //Indirizzo e-mail
                         Text(
                             text = email,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             //Se una email è troppo lunga, viene troncata con dei puntini
-                            maxLines = MAX_N_LINES,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
