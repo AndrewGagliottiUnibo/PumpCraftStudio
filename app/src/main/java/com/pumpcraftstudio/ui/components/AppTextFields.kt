@@ -218,7 +218,7 @@ fun ADateField(
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text(stringResource(R.string.date_picker_cancel))
+                    Text(stringResource(R.string.cancel))
                 }
             }
         ) {
