@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
 import com.pumpcraftstudio.ui.components.AStoreCard
+import com.pumpcraftstudio.ui.components.ATopBar
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
@@ -102,20 +103,7 @@ fun StorePage(
     Column(modifier = modifier.fillMaxSize()) {
 
         //TopBar di navigazione
-        TopAppBar(
-            title = { Text(text = stringResource(R.string.shop_title)) },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_left),
-                        contentDescription = stringResource(R.string.back)
-                    )
-                }
-            },
-            //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity,
-            //qui mi limito a dare poco più spazio sopra
-            windowInsets = WindowInsets(top = Margin.topBar)
-        )
+        ATopBar(pageTitle = stringResource(R.string.shop_title), onBack = onBack)
 
         //Contenuto della pagina vero e proprio
         Column(
@@ -217,7 +205,7 @@ fun StorePage(
             //La scheda aperta ha il suo rispettivo contenuto
             when (selectedTab) {
 //--------------------------------------------------------------------------------------------------
-                
+
                 //Se sto visualizzando i temi
                 ShopTab.THEMES ->
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {

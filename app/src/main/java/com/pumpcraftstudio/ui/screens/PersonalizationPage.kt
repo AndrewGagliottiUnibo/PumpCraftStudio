@@ -45,6 +45,7 @@ import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AThemeOption
+import com.pumpcraftstudio.ui.components.ATopBar
 import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
@@ -80,21 +81,8 @@ fun PersonalizationPage(
 
     Column(modifier = modifier.fillMaxSize()) {
 
-        //Top bar in cui ci sono titolo e tasto per tornare indietro
-        TopAppBar(
-            title = { Text(text = stringResource(R.string.personalization_title)) },
-            navigationIcon = {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_left),
-                        contentDescription = stringResource(R.string.back)
-                    )
-                }
-            },
-            //Lo spazio per la barra di stato del telefono lo gestisce la scaffold della MainActity,
-            //qui mi limito a dare poco più spazio sopra
-            windowInsets = WindowInsets(top = Margin.topBar)
-        )
+        //TopBar di navigazione
+        ATopBar(pageTitle = stringResource(R.string.personalization_title), onBack = onBack)
 
         //Contenuto della pagina vero e proprio
         Column(
