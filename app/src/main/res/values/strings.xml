@@ -35,7 +35,7 @@
     <string name="weight_placeholder">75</string>
     <string name="date_picker_open">Scegli la data</string>
     <string name="date_picker_confirm">OK</string>
-    <string name="date_picker_cancel">Annulla</string>
+    <string name="cancel">Annulla</string>
     <string name="registration_button">Registrati</string>
     <string name="have_account">Hai già un account?</string>
     <string name="to_login">Accedi</string>
