@@ -8,24 +8,33 @@ import com.pumpcraftstudio.data.Prices
 enum class AppTheme(
     @StringRes val themeName: Int,
     val previewContainer: Color,
-    val previewPrimary: Color
+    val previewPrimary: Color,
+
+    //Variante di tema: ne basta possederne una per sbloccare la card
+    vararg val variants: StoreTheme
 ) {
     //Di seguito tutti i temi presenti nella applicazione, queste variabili aiutano a evitare
     //errori nel codice
     BASE(
         R.string.theme_base,
         LightPrimaryContainer,
-        LightPrimary
+        LightPrimary,
+        StoreTheme.BASE_LIGHT,
+        StoreTheme.BASE_DARK
     ),
     CRIMSON_RED(
         R.string.theme_crimson_red,
         CrimsonLightPrimaryContainer,
-        CrimsonLightPrimary
+        CrimsonLightPrimary,
+        StoreTheme.CRIMSON_RED_LIGHT,
+        StoreTheme.CRIMSON_RED_DARK
     ),
     FOREST_GREEN(
         R.string.theme_forest_green,
         ForestLightPrimaryContainer,
-        ForestLightPrimary
+        ForestLightPrimary,
+        StoreTheme.FOREST_GREEN_LIGHT,
+        StoreTheme.FOREST_GREEN_DARK
     ),
 
     //Temi solo in dark mode
@@ -33,21 +42,25 @@ enum class AppTheme(
         R.string.theme_midnight_purple,
         MidnightPrimaryContainer,
         MidnightPrimary,
+        StoreTheme.MIDNIGHT_PURPLE
     ),
     YELLOW_SUN(
         R.string.theme_yellow_sun, YellowSunPrimaryContainer,
         YellowSunPrimary,
+        StoreTheme.YELLOW_SUN
     ),
 
     //Temi solo in light mode
     GREY_SHADE(
         R.string.theme_grey_shade,
         GreyShadePrimaryContainer,
-        GreyShadePrimary
+        GreyShadePrimary,
+        StoreTheme.GREY_SHADE
     ),
     BASIC_WHITE(
         R.string.theme_basic_white, BasicWhitePrimaryContainer,
         BasicWhitePrimary,
+        StoreTheme.BASIC_WHITE
     )
 }
 
