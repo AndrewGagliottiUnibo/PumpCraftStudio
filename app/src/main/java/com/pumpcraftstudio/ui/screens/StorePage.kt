@@ -263,6 +263,11 @@ fun StorePage(
                                         }
                                     }
                                 }
+
+                                //Se una riga dello store non è piena, gestisco gli spazi vuoti
+                                repeat(CHUNK_SIZE - rowThemes.size) {
+                                    Spacer(Modifier.weight(1f))
+                                }
                             }
                         }
                     }
