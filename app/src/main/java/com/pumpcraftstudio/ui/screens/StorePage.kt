@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -326,6 +327,11 @@ fun StorePage(
                                             modifier = Modifier.size(PreviewAvatarSize)
                                         )
                                     }
+                                }
+
+                                //Se una riga dello store non è piena, gestisco gli spazi vuoti
+                                repeat(CHUNK_SIZE - rowAvatars.size) {
+                                    Spacer(Modifier.weight(1f))
                                 }
                             }
                         }
