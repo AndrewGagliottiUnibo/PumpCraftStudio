@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -30,11 +32,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
+import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
+import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.components.ATopBar
 import com.pumpcraftstudio.ui.structure.Spacing
 
@@ -154,7 +160,43 @@ fun AccountPage(
             }
 
             //Sezione dei dati personali
-            
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                    //Campo destinato al nome
+                    ATextField(
+                        state = firstName,
+                        label = stringResource(R.string.first_name_label),
+                        placeholder = stringResource(R.string.first_name_placeholder),
+                        modifier = Modifier.weight(1f),
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Words,
+                            imeAction = ImeAction.Next
+                        )
+                    )
+
+                    //Campo destinato al cognome
+                    ATextField(
+                        state = lastName,
+                        label = stringResource(R.string.last_name_label),
+                        placeholder = stringResource(R.string.last_name_placeholder),
+                        modifier = Modifier.weight(1f),
+                        keyboardOptions = KeyboardOptions(
+                            capitalization = KeyboardCapitalization.Words,
+                            imeAction = ImeAction.Done
+                        )
+                    )
+                }
+
+                //Campo destinato alla data di nascita
+                ADateField(
+                    selectedDate = birthDate,
+                    onDate = { birthDate = it },
+                    label = stringResource(R.string.birth_date_label),
+                    placeholder = stringResource(R.string.birth_date_placeholder)
+
+                )
+            }
 
 
 
