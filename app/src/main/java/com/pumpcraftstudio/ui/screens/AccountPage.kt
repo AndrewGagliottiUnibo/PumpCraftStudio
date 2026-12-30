@@ -33,6 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
+import com.pumpcraftstudio.ui.components.ASliderSelector
+import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATopBar
 import com.pumpcraftstudio.ui.structure.Spacing
 
@@ -120,19 +122,45 @@ fun AccountPage(
                         Icon(
                             painter = painterResource(R.drawable.ic_user),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primaryContainer,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.size(ProfileIconSize)
                         )
                     }
                 }
 
+                //Selettore preferenza della foto profilo
+                ASliderSelector(
+                    options = listOf(
+                        stringResource(R.string.account_photo),
+                        stringResource(R.string.account_avatar)
+                    ),
+                    selectedIndex = profileImage.ordinal,
+                    onSelected = { index -> profileImage = ProfileImage.entries[index] }
+                )
 
-
-
+                //A seconda del selettore, appare un testo dinamico che aiuta nella scelta
+                if(profileImage == ProfileImage.AVATAR) {
+                    ATextButton(
+                        text = stringResource(R.string.account_choose_avatar),
+                        onClick = onAvatarClick
+                    )
+                } else {
+                    ATextButton(
+                        text = stringResource(R.string.registration_add_photo),
+                        onClick = { /* TODO - foto da galleria */ },
+                        icon = R.drawable.ic_camera
+                    )
+                }
             }
+
+            //Sezione dei dati personali
+            
+
+
+
+
         }
     }
-
 }
 
 
