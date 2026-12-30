@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,13 +16,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -46,11 +41,10 @@ import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.AThemeOption
 import com.pumpcraftstudio.ui.components.ATopBar
-import com.pumpcraftstudio.ui.structure.Margin
 import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
-import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import com.pumpcraftstudio.ui.theme.PreferenceState
+import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Costante nella gestione delle card dei temi
 private const val CHUNK_SIZE = 3
