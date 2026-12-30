@@ -19,8 +19,8 @@ enum class Avatar(
     PUPPY(R.string.avatar_puppy, R.drawable.avatar_puppy, FREE),
 
     //Avatar acquistabili
-    EARPHONES(R.string.avatar_puppy, R.drawable.avatar_puppy),
-    TAI_CHI(R.string.avatar_earphones, R.drawable.avatar_earphones),
+    EARPHONES(R.string.avatar_earphones, R.drawable.avatar_earphones),
+    TAI_CHI(R.string.avatar_tai_chi, R.drawable.avatar_tai_chi),
     DRINK(R.string.avatar_cold_drink, R.drawable.avatar_cold_drink),
     DOG(R.string.avatar_guide_dog, R.drawable.avatar_guide_dog),
     SKATER(R.string.avatar_skater, R.drawable.avatar_skater),
