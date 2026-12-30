@@ -40,6 +40,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
+import com.pumpcraftstudio.data.Avatar
 import com.pumpcraftstudio.ui.components.AStoreCard
 import com.pumpcraftstudio.ui.structure.BorderSizes
 import com.pumpcraftstudio.ui.structure.Margin
@@ -52,7 +53,9 @@ import java.text.NumberFormat
 //Dimensioni icona usata di fianco al saldo numerico dell'account
 private val CoinSize = 26.dp
 
+//Dimensione delle anteprime di temi e avatar
 private val PreviewDotSize = 30.dp
+private val PreviewAvatarSize = 80.dp
 
 //Valore di aggruppamento delle card dei temi e degli avatar
 private const val CHUNK_SIZE = 2
@@ -84,6 +87,14 @@ fun StorePage(
     //Temi posseduti
     //TODO salvataggio dati in Room per gli acquisti
     val ownedThemes = setOf(StoreTheme.BASE_LIGHT, StoreTheme.BASE_DARK)
+
+    //Avatar selezionato
+    //TODO Datastore per la preferenza dell'avatar in uso
+    val selectedAvatar by rememberSaveable { mutableStateOf(Avatar.PUPPY) }
+
+    //Avatar posseduti
+    //TODO salvataggio dati in Room per gli acquisti
+    val ownedAvatars = setOf(Avatar.PUPPY)
 
     //Colonna della pagina
     Column(modifier = modifier.fillMaxSize()) {
