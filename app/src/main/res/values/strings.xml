@@ -96,10 +96,10 @@
     <string name="shop_apply">Applica</string>
 
     <!-- Avatar Store -->
-    <string name="avatar_puppy">Animaletto</string>
-    <string name="avatar_earphones">Cuffiette</string>
+    <string name="avatar_puppy">Cucciolo</string>
+    <string name="avatar_earphones">Cuffie</string>
     <string name="avatar_tai_chi">Tai Chi</string>
-    <string name="avatar_cold_drink">Bibita fresca</string>
+    <string name="avatar_cold_drink">Pausa Relax</string>
     <string name="avatar_guide_dog">Cane guida</string>
     <string name="avatar_skater">Skater</string>
     <string name="avatar_cyclist">Ciclista</string>
