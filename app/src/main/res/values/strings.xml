@@ -126,6 +126,7 @@
     <string name="account_delete_note">Elimina l\'account e tutti i dati salvati.</string>
     <string name="account_delete_title">Cancellare il profilo?</string>
     <string name="account_delete_text">L\'account e tutti i dati salvati verranno eliminati per sempre.</string>
+    <string name="account_save">Salva modifiche</string>
 
     <!-- Tutorial -->
     <string name="tutorial_skip">Salta</string>
