@@ -4,19 +4,15 @@ import com.pumpcraftstudio.R
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 
-//Costanti per il prezzo degli avatar negli store
-private const val AVATAR_PRICE = 600
-private const val FREE = 0
-
 //Avatar disponibili in app, selezionabili al posto della immagine profilo
 enum class Avatar(
     @StringRes val avatarName: Int,
     @DrawableRes val image: Int,
-    val price: Int = AVATAR_PRICE
+    val price: Int = Prices.AVATAR
 ){
 
     //Avatar gratuito
-    PUPPY(R.string.avatar_puppy, R.drawable.avatar_puppy, FREE),
+    PUPPY(R.string.avatar_puppy, R.drawable.avatar_puppy, Prices.FREE),
 
     //Avatar acquistabili
     EARPHONES(R.string.avatar_earphones, R.drawable.avatar_earphones),
