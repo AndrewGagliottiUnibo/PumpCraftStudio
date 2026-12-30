@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,6 +25,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,10 +36,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
 import com.pumpcraftstudio.ui.components.ADateField
+import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
@@ -48,6 +52,12 @@ import com.pumpcraftstudio.ui.structure.Spacing
 private val ProfileImageSize = 112.dp
 private val ProfileIconSize = 52.dp
 
+//Misure della Row della email
+private val EmailBoxHeight = 52.dp
+private val RewardCoinSize = 14.dp
+
+//Variabile per il massimo numero di linee del campo email
+private const val MAX_N_LINES = 1
 
 //Tipi di immagine di profilo
 private enum class ProfileImage { PHOTO, AVATAR }
@@ -145,7 +155,7 @@ fun AccountPage(
                 )
 
                 //A seconda del selettore, appare un testo dinamico che aiuta nella scelta
-                if(profileImage == ProfileImage.AVATAR) {
+                if (profileImage == ProfileImage.AVATAR) {
                     ATextButton(
                         text = stringResource(R.string.account_choose_avatar),
                         onClick = onAvatarClick
@@ -196,9 +206,61 @@ fun AccountPage(
                     placeholder = stringResource(R.string.birth_date_placeholder)
 
                 )
+
+                //E-mail
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Text(
+                        text = stringResource(R.string.email_label),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    //Contenitore non modificabile della mail
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(EmailBoxHeight)
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                shape = MaterialTheme.shapes.medium
+                            )
+                            .padding(horizontal = Spacing.lg),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        //Etichetta campo email
+                        Text(
+                            text = email,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            //Se una email è troppo lunga, viene troncata con dei puntini
+                            maxLines = MAX_N_LINES,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        //Se l'email viene da Google viene indicato come promemoria all'utente
+                        if (isGoogleAccount) {
+                            Text(
+                                text = stringResource(R.string.account_from_google),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
+                //Bottone per il salvataggio
+                AFilledButton(
+                    text = stringResource(R.string.account_save),
+                    onClick = { /* TODO - update dati in room */ },
+                    modifier = Modifier.fillMaxWidth(),
+                    //Controllo che i campi di nome e cognome non siano vuoti. La data non bisogna
+                    //controllarla per via del tipo di campo
+                    isEnabled = firstName.text.isNotBlank() && lastName.text.isNotBlank()
+                )
             }
-
-
 
 
         }
