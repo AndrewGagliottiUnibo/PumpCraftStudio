@@ -216,7 +216,8 @@ fun StorePage(
 
             //La scheda aperta ha il suo rispettivo contenuto
             when (selectedTab) {
-
+//--------------------------------------------------------------------------------------------------
+                
                 //Se sto visualizzando i temi
                 ShopTab.THEMES ->
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
