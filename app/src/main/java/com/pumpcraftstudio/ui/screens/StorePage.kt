@@ -2,6 +2,7 @@ package com.pumpcraftstudio.ui.screens
 
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -90,7 +91,7 @@ fun StorePage(
 
     //Avatar selezionato
     //TODO Datastore per la preferenza dell'avatar in uso
-    val selectedAvatar by rememberSaveable { mutableStateOf(Avatar.PUPPY) }
+    var selectedAvatar by rememberSaveable { mutableStateOf(Avatar.PUPPY) }
 
     //Avatar posseduti
     //TODO salvataggio dati in Room per gli acquisti
@@ -228,9 +229,9 @@ fun StorePage(
                                 rowThemes.forEach { theme ->
 
                                     //...controllo se è in uso, sbloccato o bloccato
-                                    val state = when {
-                                        theme == selectedTheme -> PreferenceState.IN_USE
-                                        theme in ownedThemes -> PreferenceState.UNLOCKED
+                                    val state = when (theme) {
+                                        selectedTheme -> PreferenceState.IN_USE
+                                        in ownedThemes -> PreferenceState.UNLOCKED
                                         else -> PreferenceState.LOCKED
                                     }
 
@@ -282,10 +283,53 @@ fun StorePage(
 //--------------------------------------------------------------------------------------------------
 
                 //Se sto visualizzando gli avatar
-                ShopTab.AVATAR -> {
-                    //TODO
+                ShopTab.AVATAR ->
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
 
-                }
+                        //Leggo gli avatar a coppie e li incolonno nella pagina
+                        Avatar.entries.chunked(CHUNK_SIZE).forEach { rowAvatars ->
+
+                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+
+                                //Per ogni avatar nella riga...
+                                rowAvatars.forEach { avatar ->
+
+                                    //...controllo se è in uso, sbloccato o bloccato
+                                    val state = when (avatar) {
+                                        selectedAvatar -> PreferenceState.IN_USE
+                                        in ownedAvatars -> PreferenceState.UNLOCKED
+                                        else -> PreferenceState.LOCKED
+                                    }
+
+                                    //Card dello store che incapsula la vendita degli avatar, senza
+                                    //usare il parametro variant, non esiste una variante di un avatar
+                                    AStoreCard(
+                                        name = stringResource(avatar.avatarName),
+                                        backgroundPreview = MaterialTheme.colorScheme.surfaceContainerLow,
+                                        state = state,
+                                        price = avatar.price,
+
+                                        //TODO - Aggiornamento preferenza in datastore
+                                        onApply = { selectedAvatar = avatar },
+
+                                        // TODO - gestire acquisto in room
+                                        onBuy = { },
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+
+                                        //Ogni card contiene l'anteprima dell'avatar, cioè l'avatar
+                                        //stesso
+                                        Image(
+                                            painter = painterResource(avatar.image),
+                                            contentDescription = null,
+                                            //Adatto l'avatar alla grandezza della card
+                                            modifier = Modifier.size(PreviewAvatarSize)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
             }
         }
     }
