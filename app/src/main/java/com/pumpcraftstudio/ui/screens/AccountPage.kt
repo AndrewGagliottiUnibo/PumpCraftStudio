@@ -36,12 +36,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
 import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
+import com.pumpcraftstudio.ui.components.AOutlinedButton
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
@@ -76,7 +78,7 @@ fun AccountPage(
     var birthDate by rememberSaveable { mutableStateOf<Long?>(null) }
     val email = "mario.rossi@gmail.com"
     val isGoogleAccount = true
-    val weight = 75
+    val weight = 75.0
     val daysSinceLastWeightUpdate = 6
 
     //TODO - gestione preferenze in datastore
@@ -262,6 +264,36 @@ fun AccountPage(
                 )
             }
 
+            //Sezione dedicata al peso e all'aggiornamento del peso corporeo personale
+
+
+
+            //Selettore di Health connect
+
+
+
+            //Bottone per l'eliminazione del profilo
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+
+                //Bottone eliminazione profilo
+                AOutlinedButton(
+                    text = stringResource(R.string.account_delete),
+                    onClick = { showDeleteDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = R.drawable.ic_delete,
+                    isDangerous = true
+                )
+
+                Text(
+                    text = stringResource(R.string.account_delete_note),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            //Gestione alert dialog per cancellazione profilo
 
         }
     }
