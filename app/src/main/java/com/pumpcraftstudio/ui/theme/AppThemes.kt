@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import com.pumpcraftstudio.R
 
-private const val ThemePrice = 2500
+private const val THEME_PRICE = 2500
 
 enum class AppTheme(
     @StringRes val themeName: Int,
@@ -61,7 +61,7 @@ enum class StoreTheme(
     val previewSurface: Color,
     val previewContainer: Color,
     val previewPrimary: Color,
-    val price: Int = ThemePrice
+    val price: Int = THEME_PRICE
 ) {
     //Temi base gratuiti con variante light e dark
     BASE_LIGHT(
