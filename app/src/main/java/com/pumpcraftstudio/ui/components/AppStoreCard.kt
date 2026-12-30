@@ -185,7 +185,7 @@ private fun AStoreButton(
             //Icona del costo
             Icon(
                 painter = painterResource(R.drawable.ic_coin),
-                contentDescription = null,
+                contentDescription = stringResource(R.string.shop_buy_for),
                 modifier = Modifier.size(PriceCoinSize)
             )
 
