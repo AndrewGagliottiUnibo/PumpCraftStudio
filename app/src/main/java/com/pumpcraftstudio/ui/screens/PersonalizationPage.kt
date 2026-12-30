@@ -45,6 +45,7 @@ import com.pumpcraftstudio.ui.structure.Spacing
 import com.pumpcraftstudio.ui.theme.AppTheme
 import com.pumpcraftstudio.ui.theme.PreferenceState
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
+import com.pumpcraftstudio.ui.theme.StoreTheme
 
 //Costante nella gestione delle card dei temi
 private const val CHUNK_SIZE = 3
@@ -64,9 +65,14 @@ fun PersonalizationPage(
     //TODO - preferenza in DataStore
     var selectedTheme by rememberSaveable { mutableStateOf(AppTheme.BASE) }
 
-    //Temi acquistati - per adesso solo in test
-    //TODO - gestione temi
-    val ownedThemes = setOf(AppTheme.BASE)
+    //Varianti di temi acquistati - per adesso solo in test
+    //TODO - lettura da Room
+    val ownedVariants = setOf(StoreTheme.BASE_LIGHT, StoreTheme.BASE_DARK)
+
+    //Una card tema è considerata sbloccata se ne si possiede una variante
+    val ownedThemes = AppTheme.entries.filter { theme ->
+        theme.variants.any { it in ownedVariants }
+    }
 
     //Unità di misura e avvisi sonori
     var weightUnit by rememberSaveable { mutableStateOf(WeightUnit.KG) }
@@ -165,9 +171,9 @@ fun PersonalizationPage(
 
                                 //Per ogni tema esistente, controllo se è in uso o se è sbloccato
                                 //poi in base a questo se ne decide lo stile della card
-                                val state = when {
-                                    theme == selectedTheme -> PreferenceState.IN_USE
-                                    theme in ownedThemes -> PreferenceState.UNLOCKED
+                                val state = when (theme) {
+                                    selectedTheme -> PreferenceState.IN_USE
+                                    in ownedThemes -> PreferenceState.UNLOCKED
                                     else -> PreferenceState.LOCKED
                                 }
 
@@ -236,7 +242,7 @@ fun PersonalizationPage(
                             stringResource(R.string.unit_lb)
                         ),
 
-                        //La logica della scelta si basa sull'index della list di scelte in input
+                        //La logica della scelta si basa sull'indice della list di scelte in input
                         selectedIndex = weightUnit.ordinal,
                         onSelected = { index -> weightUnit = WeightUnit.entries[index] }
                     )
