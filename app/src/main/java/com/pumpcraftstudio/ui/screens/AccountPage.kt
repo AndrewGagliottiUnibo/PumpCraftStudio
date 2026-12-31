@@ -23,9 +23,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -370,6 +373,7 @@ fun AccountPage(
                     isDangerous = true
                 )
 
+                //Sotto-etichetta del bottone
                 Text(
                     text = stringResource(R.string.account_delete_note),
                     style = MaterialTheme.typography.labelMedium,
@@ -380,6 +384,35 @@ fun AccountPage(
             }
 
             //Gestione alert dialog per cancellazione profilo
+            if (showDeleteDialog) {
+                AlertDialog(
+                    onDismissRequest = { showDeleteDialog = false },
+                    title = { Text(stringResource(R.string.account_delete_title)) },
+                    text = { Text(stringResource(R.string.account_delete_text)) },
+
+                    //Cancello il profilo
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                // TODO - cancellazione account e dati in room
+                                showDeleteDialog = false
+                            },
+                            colors = ButtonDefaults.textButtonColors(
+                                contentColor = MaterialTheme.colorScheme.error
+                            )
+                        ) {
+                            Text(stringResource(R.string.account_delete))
+                        }
+                    },
+
+                    //Non cancello il profilo
+                    dismissButton = {
+                        TextButton(onClick = { showDeleteDialog = false }) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                    }
+                )
+            }
 
         }
     }
