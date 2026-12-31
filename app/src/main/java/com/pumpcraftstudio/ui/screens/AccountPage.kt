@@ -359,6 +359,7 @@ fun AccountPage(
             }
 
             //Selettore di Health connect
+            // TODO - La logica di preferenza si gestisce poi in Datastore e i dati in room
             APreferenceSwitch(
                 title = stringResource(R.string.account_health_connect),
                 hint = stringResource(R.string.account_health_connect_hint),

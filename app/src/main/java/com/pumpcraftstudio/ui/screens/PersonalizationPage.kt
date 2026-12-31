@@ -281,6 +281,7 @@ fun PersonalizationPage(
             }
 
             //Selettore degli avvisi sonori: cambia la logica che diventa Sì/No
+            // TODO - La logica del cambio di preferenza si gestisce poi in Datastore
             APreferenceSwitch(
                 title = stringResource(R.string.personalization_sounds),
                 hint = stringResource(R.string.personalization_sounds_hint),

@@ -104,11 +104,10 @@ fun APreferenceSwitch(
 
     //Container dello switchButton
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
-            // TODO - La logica del cambio di preferenza si gestisce poi in Datastore
             //Si può interagire con tutta la Row
             .toggleable(
                 value = isChecked,
