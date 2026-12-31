@@ -62,6 +62,8 @@ private val ProfileIconSize = 52.dp
 
 //Misure della Row della email
 private val EmailBoxHeight = 52.dp
+
+//Misura dell'icona dei crediti
 private val RewardCoinSize = 14.dp
 
 //Tipi di immagine di profilo
