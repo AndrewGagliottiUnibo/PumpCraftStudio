@@ -14,11 +14,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,15 +25,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.DistanceUnit
 import com.pumpcraftstudio.data.ThemeMode
 import com.pumpcraftstudio.data.WeightUnit
 import com.pumpcraftstudio.ui.components.AModeOption
+import com.pumpcraftstudio.ui.components.APreferenceSwitch
 import com.pumpcraftstudio.ui.components.ASectionTitle
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
@@ -284,48 +281,12 @@ fun PersonalizationPage(
             }
 
             //Selettore degli avvisi sonori: cambia la logica che diventa Sì/No
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
-                    //La logica del cambio di preferenza si gestisce poi in Datastore
-                    // TODO
-                    .toggleable(
-                        value = isSoundsEnabled,
-                        onValueChange = { isSoundsEnabled = it },
-                        //Uso uno switch button che meglio si presta alla logica del sì/no
-                        role = Role.Switch
-                    )
-                    .padding(Spacing.lg),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                ) {
-                    //Cosa cambi con il selettore
-                    Text(
-                        text = stringResource(R.string.personalization_sounds),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    //A cosa servono i suoni
-                    Text(
-                        text = stringResource(R.string.personalization_sounds_hint),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                //Il tocco altera visivamente lo stato da on/off
-                Switch(
-                    checked = isSoundsEnabled,
-                    onCheckedChange = null
-                )
-            }
+            APreferenceSwitch(
+                title = stringResource(R.string.personalization_sounds),
+                hint = stringResource(R.string.personalization_sounds_hint),
+                isChecked = isSoundsEnabled,
+                onChange = { isSoundsEnabled = it }
+            )
         }
     }
 }

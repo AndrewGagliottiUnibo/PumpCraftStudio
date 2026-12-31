@@ -16,24 +16,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -42,6 +40,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
@@ -49,11 +48,13 @@ import com.pumpcraftstudio.data.Rewards
 import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AOutlinedButton
+import com.pumpcraftstudio.ui.components.APreferenceSwitch
 import com.pumpcraftstudio.ui.components.ASliderSelector
 import com.pumpcraftstudio.ui.components.ATextButton
 import com.pumpcraftstudio.ui.components.ATextField
 import com.pumpcraftstudio.ui.components.ATopBar
 import com.pumpcraftstudio.ui.structure.Spacing
+import com.pumpcraftstudio.ui.theme.PumpCraftStudioTheme
 
 //Misure della immagine di profilo
 private val ProfileImageSize = 112.dp
@@ -358,7 +359,12 @@ fun AccountPage(
             }
 
             //Selettore di Health connect
-
+            APreferenceSwitch(
+                title = stringResource(R.string.account_health_connect),
+                hint = stringResource(R.string.account_health_connect_hint),
+                isChecked = isHealthConnected,
+                onChange = { isHealthConnected = it }
+            )
 
 
             //Bottone per l'eliminazione del profilo
@@ -413,7 +419,6 @@ fun AccountPage(
                     }
                 )
             }
-
         }
     }
 }
