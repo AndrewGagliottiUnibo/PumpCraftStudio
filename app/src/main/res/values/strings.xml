@@ -121,7 +121,7 @@
     <string name="account_register_weight">Registra peso</string>
     <string name="account_weight_reward">+%1$d a settimana</string>
     <string name="account_health_connect">Health Connect</string>
-    <string name="account_health_connect_hint">Passi, calorie e peso dallo smartwatch</string>
+    <string name="account_health_connect_hint">Passi e calorie dallo smartwatch</string>
     <string name="account_delete">Cancella profilo</string>
     <string name="account_delete_note">Elimina l\'account e tutti i dati salvati.</string>
     <string name="account_delete_title">Cancellare il profilo?</string>
