@@ -1,15 +1,20 @@
 package com.pumpcraftstudio.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -84,5 +89,61 @@ fun ASliderSelector(
                 )
             }
         }
+    }
+}
+
+//Composable riutilizzabile del selettore switch button
+@Composable
+fun APreferenceSwitch(
+    title: String,
+    hint: String,
+    isChecked: Boolean,
+    onChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+
+    //Container dello switchButton
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(color = MaterialTheme.colorScheme.surfaceContainerLow)
+            // TODO - La logica del cambio di preferenza si gestisce poi in Datastore
+            //Si può interagire con tutta la Row
+            .toggleable(
+                value = isChecked,
+                onValueChange = onChange,
+                //Uso uno switch button che meglio si presta alla logica del sì/no
+                role = Role.Switch
+            )
+            .padding(Spacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        //Info del selettore + selettore
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+        ) {
+            //Cosa cambi con il selettore
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            //A cosa serve il selettore
+            Text(
+                text = hint,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        //Il tocco altera visivamente lo stato da on/off
+        Switch(
+            checked = isChecked,
+            onCheckedChange = null
+        )
     }
 }
