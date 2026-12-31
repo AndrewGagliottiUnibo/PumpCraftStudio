@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pumpcraftstudio.R
 import com.pumpcraftstudio.data.Avatar
+import com.pumpcraftstudio.data.Rewards
 import com.pumpcraftstudio.ui.components.ADateField
 import com.pumpcraftstudio.ui.components.AFilledButton
 import com.pumpcraftstudio.ui.components.AOutlinedButton
@@ -308,8 +309,50 @@ fun AccountPage(
                     )
                 }
 
-            }
+                //Gestione modifica del peso
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+                ) {
 
+                    //Bottone per registrazione peso
+                    AFilledButton(
+                        text = stringResource(R.string.account_register_weight),
+                        onClick = { /* TODO - logica registrazione peso */ }
+                    )
+
+                    //Promemoria di guadagno dei crediti se si registra il peso ogni settimana
+                    Row(
+                        modifier = Modifier
+                            .background(
+                                color = MaterialTheme.colorScheme.tertiaryContainer,
+                                shape = CircleShape
+                            )
+                            .padding(
+                                horizontal = Spacing.md,
+                                vertical = Spacing.xs
+                            ),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+
+                        //Icona moneta
+                        Icon(
+                            painter = painterResource(R.drawable.ic_coin),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.size(RewardCoinSize)
+                        )
+
+                        //Quanti crediti si guadagnano aggiornando il peso
+                        Text(
+                            text = stringResource(R.string.account_weight_reward, Rewards.WEIGHT),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer
+                        )
+                    }
+                }
+            }
 
             //Selettore di Health connect
 
